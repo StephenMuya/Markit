@@ -4,6 +4,9 @@ import Layout from "./features/navigation/Layout.jsx";
 import GlobalErrorFallback from "./components/GlobalErrorFallback/GlobalErrorFallback.jsx";
 import LandingPage from "./features/landing/LandingPage.jsx";
 
+import ProtectedRoute from "./features/auth/ProtectedRoute.jsx";
+import { AuthProvider } from "./features/auth/AuthContext.jsx";
+
 // Lazy load the new feature pages to ensure code splitting
 const SearchDashboard = lazy(() => import("./features/search/SearchDashboard.jsx"));
 
@@ -20,18 +23,23 @@ const router = createBrowserRouter([
     errorElement: <GlobalErrorFallback />,
     children: [
       {
-        path: "/search",
-        element: (
-          <Suspense
-            fallback={
-              <div className="animate-pulse p-8 text-center text-gray-500">
-                Loading Dashboard...
-              </div>
-            }
-          >
-            <SearchDashboard />
-          </Suspense>
-        ),
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: "/search",
+            element: (
+              <Suspense
+                fallback={
+                  <div className="animate-pulse p-8 text-center text-gray-500">
+                    Loading Dashboard...
+                  </div>
+                }
+              >
+                <SearchDashboard />
+              </Suspense>
+            ),
+          },
+        ]
       },
       {
         path: "/signin",
@@ -42,7 +50,11 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
 }
 
 export default App;

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 
 function GoogleIcon() {
   return (
@@ -50,7 +52,24 @@ function LinkedInIcon() {
 }
 
 export default function SignIn({ onClose }) {
+  const navigate = useNavigate();
+  const { login, register, forgotPassword, resetPassword } = useAuth();
+  
   const [mode, setMode] = useState("signin");
+  const [resetStep, setResetStep] = useState("request"); // "request" or "submit"
+  
+  // Form state
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [resetCode, setResetCode] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
+  
+  // UI state
+  const [error, setError] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -58,13 +77,52 @@ export default function SignIn({ onClose }) {
         onClose?.();
       }
     };
-
     document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
+
+  // Clear errors when changing modes
+  useEffect(() => {
+    setError("");
+    setSuccessMsg("");
+    setResetStep("request");
+  }, [mode]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSuccessMsg("");
+    setIsSubmitting(true);
+
+    try {
+      if (mode === "signin") {
+        await login(email, password, rememberMe);
+        onClose?.();
+        navigate("/search");
+      } else if (mode === "signup") {
+        await register(name, email, password);
+        onClose?.();
+        navigate("/search");
+      } else if (mode === "reset") {
+        if (resetStep === "request") {
+          await forgotPassword(email);
+          setSuccessMsg("If that account exists, we sent a code to it.");
+          setResetStep("submit");
+        } else {
+          if (password !== confirmPassword) {
+            throw new Error("Passwords do not match");
+          }
+          await resetPassword(email, resetCode, password);
+          setSuccessMsg("Password reset successfully. You can now sign in.");
+          setMode("signin");
+        }
+      }
+    } catch (err) {
+      setError(err.message || "An unexpected error occurred.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const isSignInMode = mode === "signin";
   const isResetMode = mode === "reset";
@@ -149,22 +207,20 @@ export default function SignIn({ onClose }) {
               </button>
             </div>
 
-            <form className="space-y-4">
-              {isResetMode ? (
-                <div className="space-y-2">
-                  <label htmlFor="reset-email" className="text-sm font-medium text-white/75">
-                    Account email
-                  </label>
-                  <input
-                    id="reset-email"
-                    name="reset-email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
-                  />
+            <form className="space-y-4" onSubmit={handleSubmit}>
+              {error && (
+                <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                  {error}
                 </div>
-              ) : !isSignInMode ? (
+              )}
+              
+              {successMsg && (
+                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-400">
+                  {successMsg}
+                </div>
+              )}
+
+              {(!isSignInMode && !isResetMode) && (
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm font-medium text-white/75">
                     Full name
@@ -173,28 +229,15 @@ export default function SignIn({ onClose }) {
                     id="name"
                     name="name"
                     type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     autoComplete="name"
                     placeholder="Your full name"
                     className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
                   />
                 </div>
-              ) : null}
-
-              {isResetMode ? (
-                <div className="space-y-2">
-                  <label htmlFor="reset-code" className="text-sm font-medium text-white/75">
-                    Reset code
-                  </label>
-                  <input
-                    id="reset-code"
-                    name="reset-code"
-                    type="text"
-                    inputMode="numeric"
-                    placeholder="Enter the code from your email"
-                    className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
-                  />
-                </div>
-              ) : null}
+              )}
 
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-medium text-white/75">
@@ -204,27 +247,54 @@ export default function SignIn({ onClose }) {
                   id="email"
                   name="email"
                   type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
                   placeholder="you@example.com"
                   className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label htmlFor="password" className="text-sm font-medium text-white/75">
-                  {isResetMode ? "New password" : "Password"}
-                </label>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete={isResetMode ? "new-password" : "current-password"}
-                  placeholder={isResetMode ? "Enter a new password" : "Enter your password"}
-                  className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
-                />
-              </div>
+              {(isResetMode && resetStep === "submit") && (
+                <div className="space-y-2">
+                  <label htmlFor="reset-code" className="text-sm font-medium text-white/75">
+                    Reset code
+                  </label>
+                  <input
+                    id="reset-code"
+                    name="reset-code"
+                    type="text"
+                    required
+                    value={resetCode}
+                    onChange={(e) => setResetCode(e.target.value)}
+                    inputMode="numeric"
+                    placeholder="Enter the 6-digit code"
+                    className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
+                  />
+                </div>
+              )}
 
-              {isResetMode ? (
+              {(!isResetMode || resetStep === "submit") && (
+                <div className="space-y-2">
+                  <label htmlFor="password" className="text-sm font-medium text-white/75">
+                    {isResetMode ? "New password" : "Password"}
+                  </label>
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete={isResetMode ? "new-password" : "current-password"}
+                    placeholder={isResetMode ? "Enter a new password" : "Enter your password"}
+                    className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
+                  />
+                </div>
+              )}
+
+              {(isResetMode && resetStep === "submit") && (
                 <div className="space-y-2">
                   <label htmlFor="confirm-password" className="text-sm font-medium text-white/75">
                     Confirm new password
@@ -233,12 +303,15 @@ export default function SignIn({ onClose }) {
                     id="confirm-password"
                     name="confirm-password"
                     type="password"
+                    required
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
                     autoComplete="new-password"
                     placeholder="Re-enter your new password"
                     className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
                   />
                 </div>
-              ) : null}
+              )}
 
               <div className="flex items-center justify-between gap-4 pt-1 text-sm">
                 {isResetMode ? (
@@ -249,6 +322,8 @@ export default function SignIn({ onClose }) {
                   <label className="flex items-center gap-2 text-white/65">
                     <input
                       type="checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
                       className="h-4 w-4 rounded border-white/20 bg-white/10 text-emerald-300 accent-emerald-300"
                     />
                     Remember me
@@ -276,8 +351,11 @@ export default function SignIn({ onClose }) {
                 )}
               </div>
 
-              <button className="mt-2 w-full rounded-full bg-white py-3.5 font-bold text-black transition hover:bg-gray-200">
-                {isResetMode ? "Update Password" : isSignInMode ? "Sign In" : "Create Account"}
+              <button 
+                disabled={isSubmitting}
+                className="mt-2 w-full rounded-full bg-white py-3.5 font-bold text-black transition hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? "Please wait..." : isResetMode ? (resetStep === "request" ? "Send Reset Code" : "Update Password") : isSignInMode ? "Sign In" : "Create Account"}
               </button>
             </form>
 
