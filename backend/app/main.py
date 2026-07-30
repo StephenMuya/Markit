@@ -1,0 +1,110 @@
+"""
+Markit API — FastAPI application entry point.
+
+Assembles middleware, exception handlers, routers, and the startup event
+that creates database tables.
+"""
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
+
+from app.database import Base, engine
+from app.exceptions.handlers import (
+    AccountLockedError,
+    DuplicateResourceError,
+    InvalidCredentialsError,
+    InvalidResetTokenError,
+    InvalidVerificationTokenError,
+    account_locked_handler,
+    duplicate_resource_handler,
+    invalid_credentials_handler,
+    invalid_reset_token_handler,
+    invalid_verification_token_handler,
+)
+from app.routers import auth, health, users
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s  %(levelname)-8s  %(name)s  %(message)s",
+)
+logger = logging.getLogger(__name__)
+
+# ── Rate Limiter ──────────────────────────────────────────────────────────────
+# Keyed on client IP address.  Limits are applied per-endpoint via the
+# @limiter.limit() decorator on individual route functions.
+limiter = Limiter(key_func=get_remote_address, default_limits=["200/minute"])
+
+
+# ── Lifespan ──────────────────────────────────────────────────────────────────
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    On startup: create all database tables that don't exist yet.
+    On shutdown: dispose of the engine connection pool.
+
+    Note: For production, use Alembic migrations instead of
+    create_all.  This is kept for development convenience.
+    """
+    # Import models so SQLAlchemy registers them with Base.metadata
+    import app.models.email_verification  # noqa: F401
+    import app.models.password_reset  # noqa: F401
+    import app.models.user  # noqa: F401
+
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    logger.info("Database tables verified / created")
+
+    yield  # ← application runs here
+
+    await engine.dispose()
+    logger.info("Database engine disposed")
+
+
+# ── App ───────────────────────────────────────────────────────────────────────
+
+app = FastAPI(
+    title="Markit API",
+    description="Back-end for the Markit real-estate intelligence platform.",
+    version="0.1.0",
+    lifespan=lifespan,
+)
+
+# Attach the rate-limiter to the app so it's accessible from route decorators.
+app.state.limiter = limiter
+
+# ── CORS (allow the Vite dev server) ──────────────────────────────────────────
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",   # Vite dev server
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# ── Exception handlers ───────────────────────────────────────────────────────
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_exception_handler(DuplicateResourceError, duplicate_resource_handler)
+app.add_exception_handler(InvalidCredentialsError, invalid_credentials_handler)
+app.add_exception_handler(AccountLockedError, account_locked_handler)
+app.add_exception_handler(InvalidResetTokenError, invalid_reset_token_handler)
+app.add_exception_handler(
+    InvalidVerificationTokenError, invalid_verification_token_handler
+)
+
+# ── Routers ───────────────────────────────────────────────────────────────────
+app.include_router(health.router, prefix="/api")
+app.include_router(auth.router, prefix="/api/auth")
+app.include_router(users.router, prefix="/api/users")
