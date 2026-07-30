@@ -25,6 +25,7 @@ frontend/.env
 frontend/.env.*
 !frontend/.env.example
 docs/BACKEND_PREP.md
+docs/BACKEND_WALKTHROUGH.md
 
 # IDEs
 .idea/
