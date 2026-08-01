@@ -1,0 +1,17 @@
+# Force custom config and build files into the correct languages
+*.conf linguist-language=Python
+*.sbt linguist-language=Scala
+
+# Make Markdown documentation count in language statistics
+*.md -linguist-documentation linguist-detectable
+docs/**/*.md -linguist-documentation linguist-detectable
+
+# Make JSON schema and payload files count in language statistics
+**/schemas/**/*.json linguist-detectable linguist-language=JSON
+**/*.schema.json linguist-detectable linguist-language=JSON
+
+# Keep third-party integrations visible when they live under custom vendor paths
+vendor/custom-integrations/** -linguist-vendored -linguist-generated linguist-detectable
+
+# Count generated source trees when they are part of the product codebase
+target/generated-sources/** -linguist-vendored -linguist-generated linguist-detectable
