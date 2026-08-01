@@ -26,6 +26,7 @@ services:
       - SECRET_KEY=your-super-secret-development-key-change-in-prod
       - ACCESS_TOKEN_EXPIRE_MINUTES=30
       - REFRESH_TOKEN_EXPIRE_DAYS=7
+      - AUTO_CREATE_TABLES=true
     ports:
       - "8080:8080"
     volumes:

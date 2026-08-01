@@ -15,6 +15,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+from app.config import settings
 from app.database import Base, engine
 from app.exceptions.handlers import (
     AccountLockedError,
@@ -49,20 +50,23 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["200/minute"])
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """
-    On startup: create all database tables that don't exist yet.
+    On startup: optionally create all database tables that don't exist yet.
     On shutdown: dispose of the engine connection pool.
 
-    Note: For production, use Alembic migrations instead of
-    create_all.  This is kept for development convenience.
+    Note: For production, use Alembic migrations instead of create_all.
+    Automatic table creation is opt-in for local development only.
     """
     # Import models so SQLAlchemy registers them with Base.metadata
     import app.models.email_verification  # noqa: F401
     import app.models.password_reset  # noqa: F401
     import app.models.user  # noqa: F401
 
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    logger.info("Database tables verified / created")
+    if settings.AUTO_CREATE_TABLES:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        logger.info("Database tables verified / created")
+    else:
+        logger.info("Automatic table creation disabled; expecting Alembic-managed schema")
 
     yield  # ← application runs here
 

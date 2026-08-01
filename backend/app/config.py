@@ -26,9 +26,14 @@ class Settings(BaseSettings):
     # ── Database ──────────────────────────────────────────────────────────
     DB_HOST: str = "localhost"
     DB_PORT: int = 5432
-    DB_NAME: str = "notionflow"
+    DB_NAME: str = "markit"
     DB_USER: str = "postgres"
     DB_PASSWORD: str
+
+    # ── Development convenience ───────────────────────────────────────────
+    # When enabled, app startup will create missing tables automatically.
+    # Keep this off in production and rely on Alembic migrations instead.
+    AUTO_CREATE_TABLES: bool = False
 
     # ── JWT ────────────────────────────────────────────────────────────────
     SECRET_KEY: str = "change-me-in-production"
