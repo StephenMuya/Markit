@@ -1,17 +1,21 @@
-# Force custom config and build files into the correct languages
-*.conf linguist-language=Python
-*.sbt linguist-language=Scala
+# Count repository documentation in Linguist stats instead of hiding it as prose
+*.md linguist-detectable -linguist-documentation
+docs/**/*.md linguist-detectable -linguist-documentation
 
-# Make Markdown documentation count in language statistics
-*.md -linguist-documentation linguist-detectable
-docs/**/*.md -linguist-documentation linguist-detectable
+# Keep the Python backend and Alembic migration files classified as Python
+backend/**/*.py linguist-language=Python
+backend/alembic/versions/*.py linguist-language=Python
 
-# Make JSON schema and payload files count in language statistics
-**/schemas/**/*.json linguist-detectable linguist-language=JSON
-**/*.schema.json linguist-detectable linguist-language=JSON
+# Keep the React/Vite frontend classified as JavaScript
+frontend/src/**/*.js linguist-language=JavaScript
+frontend/src/**/*.jsx linguist-language=JavaScript
+frontend/*.js linguist-language=JavaScript
 
-# Keep third-party integrations visible when they live under custom vendor paths
-vendor/custom-integrations/** -linguist-vendored -linguist-generated linguist-detectable
+# Make project JSON files visible in the language breakdown
+*.json linguist-detectable
+frontend/package.json linguist-detectable
+frontend/package-lock.json linguist-detectable
 
-# Count generated source trees when they are part of the product codebase
-target/generated-sources/** -linguist-vendored -linguist-generated linguist-detectable
+# Classify backend configuration files explicitly so they show up with the stack
+backend/alembic.ini linguist-language=INI
+docker-compose.yml linguist-language=YAML
