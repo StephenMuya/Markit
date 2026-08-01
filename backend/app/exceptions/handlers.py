@@ -16,6 +16,7 @@ class DuplicateResourceError(Exception):
     """Raised when a unique constraint would be violated (e.g. email exists)."""
 
     def __init__(self, message: str = "Resource already exists"):
+        super().__init__(message)
         self.message = message
 
 
@@ -23,6 +24,7 @@ class InvalidCredentialsError(Exception):
     """Raised on bad email/password combination."""
 
     def __init__(self, message: str = "Invalid email or password"):
+        super().__init__(message)
         self.message = message
 
 
@@ -30,6 +32,7 @@ class AccountLockedError(Exception):
     """Raised when a locked account tries to authenticate."""
 
     def __init__(self, message: str = "Account is locked due to too many failed attempts"):
+        super().__init__(message)
         self.message = message
 
 
@@ -37,6 +40,7 @@ class InvalidResetTokenError(Exception):
     """Raised when the password-reset code is wrong, expired, or already used."""
 
     def __init__(self, message: str = "Invalid or expired reset code"):
+        super().__init__(message)
         self.message = message
 
 
@@ -44,6 +48,7 @@ class InvalidVerificationTokenError(Exception):
     """Raised when the email-verification code is wrong, expired, or already used."""
 
     def __init__(self, message: str = "Invalid or expired verification code"):
+        super().__init__(message)
         self.message = message
 
 

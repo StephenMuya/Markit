@@ -27,6 +27,7 @@ frontend/.env.*
 docs/
 docs/BACKEND_PREP.md
 docs/BACKEND_WALKTHROUGH.md
+property_record.JSON
 
 # IDEs
 .idea/
