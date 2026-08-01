@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./useAuth.js";
 
 function GoogleIcon() {
   return (
@@ -81,12 +81,15 @@ export default function SignIn({ onClose }) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  // Clear errors when changing modes
-  useEffect(() => {
+  const changeMode = (nextMode) => {
+    setMode(nextMode);
     setError("");
     setSuccessMsg("");
     setResetStep("request");
-  }, [mode]);
+    setConfirmPassword("");
+    setResetCode("");
+    setPassword("");
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -334,7 +337,7 @@ export default function SignIn({ onClose }) {
                   <button
                     type="button"
                     className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => setMode("reset")}
+                    onClick={() => changeMode("reset")}
                   >
                     Forgot password?
                   </button>
@@ -342,7 +345,7 @@ export default function SignIn({ onClose }) {
                   <button
                     type="button"
                     className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => setMode("signin")}
+                    onClick={() => changeMode("signin")}
                   >
                     Back to sign in
                   </button>
@@ -391,7 +394,7 @@ export default function SignIn({ onClose }) {
                   <button
                     type="button"
                     className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => setMode("signin")}
+                    onClick={() => changeMode("signin")}
                   >
                     Sign in
                   </button>
@@ -402,7 +405,7 @@ export default function SignIn({ onClose }) {
                   <button
                     type="button"
                     className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => setMode("signup")}
+                    onClick={() => changeMode("signup")}
                   >
                     Create one
                   </button>
@@ -413,7 +416,7 @@ export default function SignIn({ onClose }) {
                   <button
                     type="button"
                     className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => setMode("signin")}
+                    onClick={() => changeMode("signin")}
                   >
                     Sign in
                   </button>

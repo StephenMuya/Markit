@@ -60,7 +60,7 @@ export async function apiFetch(endpoint, options = {}) {
           localStorage.removeItem("access_token");
           localStorage.removeItem("refresh_token");
         }
-      } catch (err) {
+      } catch {
         // Network error during refresh
         localStorage.removeItem("access_token");
         localStorage.removeItem("refresh_token");
@@ -72,7 +72,7 @@ export async function apiFetch(endpoint, options = {}) {
   let data;
   try {
     data = await response.json();
-  } catch (err) {
+  } catch {
     data = null;
   }
 

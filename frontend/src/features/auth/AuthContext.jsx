@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { createContext, useEffect, useState } from "react";
 import { api } from "../../lib/api";
 
 const AuthContext = createContext(null);
@@ -7,26 +7,37 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchUser = useCallback(async () => {
-    try {
-      if (localStorage.getItem("access_token")) {
-        const data = await api.get("/api/auth/me");
-        setUser(data);
-      }
-    } catch (err) {
-      console.error("Failed to fetch user session", err);
-      // If we failed to fetch the user (e.g. invalid token that failed to refresh), log them out
-      setUser(null);
-      localStorage.removeItem("access_token");
-      localStorage.removeItem("refresh_token");
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    fetchUser();
-  }, [fetchUser]);
+    let isActive = true;
+
+    const fetchUser = async () => {
+      try {
+        if (localStorage.getItem("access_token")) {
+          const data = await api.get("/api/auth/me");
+          if (isActive) {
+            setUser(data);
+          }
+        }
+      } catch (error) {
+        console.error("Failed to fetch user session", error);
+        if (isActive) {
+          setUser(null);
+          localStorage.removeItem("access_token");
+          localStorage.removeItem("refresh_token");
+        }
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    void fetchUser();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const login = async (email, password, rememberMe) => {
     const data = await api.post("/api/auth/login", { email, password, remember_me: rememberMe });
@@ -82,10 +93,4 @@ export function AuthProvider({ children }) {
   );
 }
 
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
-}
+export { AuthContext };
