@@ -35,3 +35,8 @@ jobs:
 
       - name: Run tests
         run: python -m pytest tests/ -v --tb=short
+        env:
+          # Tests use in-memory SQLite — these values are never used to connect
+          # to a real database. DB_PASSWORD satisfies pydantic Settings validation.
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          SECRET_KEY: ci-secret-key-not-used-in-production
