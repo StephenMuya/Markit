@@ -7,6 +7,9 @@ config already reference.
 """
 
 from pathlib import Path
+
+from sqlalchemy.engine import make_url
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,11 +27,12 @@ class Settings(BaseSettings):
     )
 
     # ── Database ──────────────────────────────────────────────────────────
+    DATABASE_URL: str | None = None
     DB_HOST: str = "localhost"
     DB_PORT: int = 5432
     DB_NAME: str = "markit"
     DB_USER: str = "postgres"
-    DB_PASSWORD: str
+    DB_PASSWORD: str = ""
 
     # ── Development convenience ───────────────────────────────────────────
     # When enabled, app startup will create missing tables automatically.
@@ -43,23 +47,47 @@ class Settings(BaseSettings):
 
     # ── Server ─────────────────────────────────────────────────────────────
     SERVER_PORT: int = 8080
+    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    @model_validator(mode="after")
+    def require_database_credentials(self) -> "Settings":
+        if not self.DATABASE_URL and not self.DB_PASSWORD:
+            raise ValueError("DB_PASSWORD is required when DATABASE_URL is not set")
+        return self
 
     # ── Derived ────────────────────────────────────────────────────────────
-    @property
-    def async_database_url(self) -> str:
-        """Async connection string for SQLAlchemy + asyncpg."""
-        return (
-            f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASSWORD}"
-            f"@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
-        )
+    def _normalized_database_url(self, drivername: str) -> str:
+        if self.DATABASE_URL:
+          url = make_url(self.DATABASE_URL)
+          if url.drivername != drivername:
+              url = url.set(drivername=drivername)
+          return str(url)
 
-    @property
-    def sync_database_url(self) -> str:
-        """Sync connection string used by Alembic migrations."""
+        if drivername == "postgresql+asyncpg":
+            return (
+                f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASSWORD}"
+                f"@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+            )
+
         return (
             f"postgresql://{self.DB_USER}:{self.DB_PASSWORD}"
             f"@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
         )
+
+    @property
+    def async_database_url(self) -> str:
+        """Async connection string for SQLAlchemy + asyncpg."""
+        return self._normalized_database_url("postgresql+asyncpg")
+
+    @property
+    def sync_database_url(self) -> str:
+        """Sync connection string used by Alembic migrations."""
+        return self._normalized_database_url("postgresql")
+
+    @property
+    def cors_origins(self) -> list[str]:
+        """Comma-separated list of allowed frontend origins."""
+        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
 
 
 settings = Settings()
