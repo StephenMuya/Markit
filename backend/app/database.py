@@ -8,10 +8,15 @@ from sqlalchemy.orm import DeclarativeBase
 from app.config import settings
 
 # ── Engine ────────────────────────────────────────────────────────────────────
+# Pass ssl="require" via connect_args — this mirrors what asyncpg expects.
+# Do NOT put ?ssl=require in the URL; SQLAlchemy's asyncpg dialect mishandles it.
+_connect_args = {"ssl": "require"} if settings.use_ssl else {}
+
 engine = create_async_engine(
     settings.async_database_url,
     echo=False,
     pool_pre_ping=True,
+    connect_args=_connect_args,
 )
 
 # ── Session factory ───────────────────────────────────────────────────────────

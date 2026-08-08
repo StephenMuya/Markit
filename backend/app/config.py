@@ -56,12 +56,23 @@ class Settings(BaseSettings):
         return self
 
     # ── Derived ────────────────────────────────────────────────────────────
+    @property
+    def use_ssl(self) -> bool:
+        """True when connecting to a cloud/Render database that mandates SSL.
+        Local dev databases do not need SSL.
+        """
+        return bool(self.DATABASE_URL)
+
     def _normalized_database_url(self, drivername: str) -> str:
         if self.DATABASE_URL:
-          url = make_url(self.DATABASE_URL)
-          if url.drivername != drivername:
-              url = url.set(drivername=drivername)
-          return str(url)
+            url = make_url(self.DATABASE_URL)
+            if url.drivername != drivername:
+                url = url.set(drivername=drivername)
+            # Do NOT add ?ssl=require here — SQLAlchemy’s asyncpg dialect
+            # mishandles it.  Pass ssl via connect_args in the engine instead.
+            # IMPORTANT: use render_as_string(hide_password=False) — str(url)
+            # replaces the password with "***" which breaks authentication.
+            return url.render_as_string(hide_password=False)
 
         if drivername == "postgresql+asyncpg":
             return (

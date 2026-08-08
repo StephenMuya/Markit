@@ -59,12 +59,15 @@ def do_run_migrations(connection) -> None:
 
 
 async def run_async_migrations() -> None:
-    """Create an async engine directly from the settings URL (bypasses
-    alembic.ini serialisation which can corrupt special characters in passwords).
+    """Create an async engine directly from the settings URL.
+    ssl is passed via connect_args (not the URL) because SQLAlchemy's asyncpg
+    dialect mishandles the ?ssl=require query parameter.
     """
+    connect_args = {"ssl": "require"} if settings.use_ssl else {}
     connectable = create_async_engine(
         settings.async_database_url,
         poolclass=pool.NullPool,
+        connect_args=connect_args,
     )
 
     async with connectable.connect() as connection:
