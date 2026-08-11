@@ -51,13 +51,116 @@ function LinkedInIcon() {
   );
 }
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   Left-panel: dot grid + node/connection graph.
+   Uses viewBox so coordinates are absolute pixels — percentages are INVALID
+   for SVG shape attributes (cx, cy, x1, y1 …) without a viewBox.
+───────────────────────────────────────────────────────────────────────────── */
+function NodePattern() {
+  // Node positions inside a 500×800 canvas
+  const nodes = [
+    { x: 50,  y: 120, r: 3   },
+    { x: 175, y: 240, r: 4.5 },
+    { x: 300, y: 160, r: 3   },
+    { x: 400, y: 304, r: 3.5 },
+    { x: 90,  y: 440, r: 4   },
+    { x: 275, y: 400, r: 5.5 },
+    { x: 190, y: 608, r: 3   },
+    { x: 350, y: 560, r: 3.5 },
+  ];
+  const edges = [
+    [0,1],[1,2],[2,3],[1,4],[2,5],[4,5],[5,3],[4,6],[5,7],[0,4],[6,7],[3,7],
+  ];
+  return (
+    <svg
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      viewBox="0 0 500 800"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <pattern id="ndp-dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1.5" fill="rgba(255,255,255,0.25)" />
+        </pattern>
+        {/* Radial fade — pattern fades toward the right edge */}
+        <radialGradient id="ndp-fade" cx="25%" cy="50%" r="65%" gradientUnits="objectBoundingBox">
+          <stop offset="0%"   stopColor="white" stopOpacity="1" />
+          <stop offset="100%" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+        <mask id="ndp-mask">
+          <rect x="0" y="0" width="500" height="800" fill="url(#ndp-fade)" />
+        </mask>
+      </defs>
+
+      {/* Dot grid */}
+      <rect x="0" y="0" width="500" height="800" fill="url(#ndp-dots)" mask="url(#ndp-mask)" />
+
+      {/* Connection lines */}
+      <g stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" fill="none" mask="url(#ndp-mask)">
+        {edges.map(([a, b], i) => (
+          <line key={i} x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y} />
+        ))}
+      </g>
+
+      {/* Pulse rings on two prominent nodes */}
+      <g mask="url(#ndp-mask)">
+        <circle cx={175} cy={240} r={12} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="2" />
+        <circle cx={275} cy={400} r={16} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="2" />
+      </g>
+
+      {/* Node fills */}
+      <g mask="url(#ndp-mask)">
+        {nodes.map((n, i) => (
+          <circle key={i} cx={n.x} cy={n.y} r={n.r * 1.5} fill="rgba(255,255,255,0.5)" />
+        ))}
+      </g>
+
+      {/* Sweeping accent curve across lower half */}
+      <path
+        d="M -25 680 C 100 520, 250 576, 375 464 S 475 320, 525 280"
+        fill="none"
+        stroke="rgba(255,255,255,0.25)"
+        strokeWidth="3"
+        mask="url(#ndp-mask)"
+      />
+    </svg>
+  );
+}
+
+/* Right-panel: two graceful diagonal arcs — very subtle, keeps form clean. */
+function FormPanelArc() {
+  return (
+    <svg
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      viewBox="0 0 500 800"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <path
+        d="M -50 880 C 150 640, 300 240, 550 -80"
+        fill="none"
+        stroke="rgba(255,255,255,0.15)"
+        strokeWidth="3"
+      />
+      <path
+        d="M -50 1040 C 125 760, 325 360, 575 80"
+        fill="none"
+        stroke="rgba(255,255,255,0.08)"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
 export default function SignIn({ onClose }) {
   const navigate = useNavigate();
   const { login, register, forgotPassword, resetPassword } = useAuth();
-  
+
   const [mode, setMode] = useState("signin");
   const [resetStep, setResetStep] = useState("request"); // "request" or "submit"
-  
+
   // Form state
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -65,7 +168,7 @@ export default function SignIn({ onClose }) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [resetCode, setResetCode] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-  
+
   // UI state
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
@@ -141,287 +244,317 @@ export default function SignIn({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-10 text-white">
+      {/* ── Backdrop — matches hero's black/65 overlay feel ── */}
       <button
         type="button"
-        className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
         aria-label="Close sign in dialog"
         onClick={onClose}
       />
 
-      <div className="relative z-10 min-h-[50rem] w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b1220] shadow-2xl shadow-black/40">
+      {/* ── Card — zinc-950 to stay in the hero's palette ── */}
+      <div className="relative z-10 min-h-[50rem] w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-950 shadow-2xl shadow-black/60">
         <div className="relative min-h-[50rem]">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.08),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.03),transparent_28%)]" />
-          <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-28 -translate-x-1/2 bg-[linear-gradient(90deg,rgba(11,18,32,0),rgba(15,23,42,0.65),rgba(11,18,32,0))] blur-2xl" />
+          {/* Subtle white radial glows — no green ── */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.04),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.02),transparent_28%)]" />
+          {/* Centre divider blur */}
+          <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-28 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgba(9,9,11,0.7),transparent)] blur-2xl" />
 
+          {/* ── Left / info panel ── */}
           <section
-            className={`absolute inset-y-0 left-0 w-full overflow-hidden bg-[linear-gradient(160deg,#0f172a_0%,#111827_62%,#0b1220_100%)] px-8 py-16 transition-transform duration-700 ease-in-out will-change-transform sm:px-10 sm:py-18 lg:w-1/2 lg:px-12 lg:py-20 ${
+            className={`absolute inset-y-0 left-0 w-full overflow-hidden px-8 py-16 transition-transform duration-700 ease-in-out will-change-transform sm:px-10 sm:py-18 lg:w-1/2 lg:px-12 lg:py-20 ${
               panelIsFlipped ? "lg:translate-x-full" : "lg:translate-x-0"
             }`}
+            style={{
+              background:
+                "linear-gradient(160deg,#18181b 0%,#111111 55%,#09090b 100%)",
+            }}
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.18),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.03),transparent_28%)]" />
+            {/* Dot-grid + node/connection pattern */}
+            <NodePattern />
+            {/* Faint top-left glow layered on top of pattern */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.05),transparent_45%)]" />
             <div className="relative z-10 flex h-full min-h-[32rem] flex-col justify-between gap-14 py-8 lg:py-10">
               <div className="max-w-xl">
-                <p className="text-sm font-semibold tracking-[0.35em] text-emerald-300/80 uppercase">
+                {/* Eyebrow — gray-400 instead of emerald ── */}
+                <p className="text-sm font-semibold tracking-[0.35em] text-gray-400 uppercase">
                   Markit access
                 </p>
                 <h1 className="mt-5 max-w-lg text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
                   {leftPanelTitle}
                 </h1>
-                <p className="mt-5 max-w-xl text-base leading-7 text-white/70 sm:text-lg">
+                <p className="mt-5 max-w-xl text-base leading-7 text-white/60 sm:text-lg">
                   {leftPanelCopy}
                 </p>
               </div>
             </div>
           </section>
 
+          {/* ── Right / form panel ── */}
           <section
-            className={`absolute inset-y-0 left-0 w-full bg-[#0b1220] px-6 py-16 transition-transform duration-700 ease-in-out will-change-transform sm:px-8 sm:py-18 lg:w-1/2 lg:px-10 lg:py-20 ${
+            className={`absolute inset-y-0 left-0 w-full bg-zinc-950 px-6 py-16 transition-transform duration-700 ease-in-out will-change-transform sm:px-8 sm:py-18 lg:w-1/2 lg:px-10 lg:py-20 ${
               panelIsFlipped ? "lg:translate-x-0" : "lg:translate-x-full"
             }`}
           >
-            <div className="mb-10 flex items-start justify-between gap-4 lg:mb-12">
-              <div>
-                <p className="text-sm font-semibold tracking-[0.3em] text-emerald-300/80 uppercase">
-                  {isResetMode
-                    ? "Password recovery"
-                    : isSignInMode
-                      ? "Welcome back"
-                      : "Join Markit"}
-                </p>
-                <h2 className="mt-3 text-3xl font-black tracking-tight">
-                  {isResetMode ? "Reset Password" : isSignInMode ? "Sign In" : "Create Account"}
-                </h2>
-                <p className="mt-3 max-w-md text-sm leading-6 text-white/65">
-                  {isResetMode
-                    ? "Enter your account email and choose a new password to restore access."
-                    : isSignInMode
-                      ? "Enter your details to access your Markit workspace."
-                      : "Create your Markit account to save searches, follow listings, and keep your workflow in one place."}
-                </p>
+            {/* Graceful arc curves — very faint, keep form area clean */}
+            <FormPanelArc />
+
+            <div className="relative z-10 flex h-full flex-col">
+              <div className="mb-10 flex items-start justify-between gap-4 lg:mb-12">
+                <div>
+                  {/* Eyebrow — gray-400 to match hero's gray-400 subtitle ── */}
+                  <p className="text-sm font-semibold tracking-[0.3em] text-gray-400 uppercase">
+                    {isResetMode
+                      ? "Password recovery"
+                      : isSignInMode
+                        ? "Welcome back"
+                        : "Join Markit"}
+                  </p>
+                  <h2 className="mt-3 text-3xl font-black tracking-tight">
+                    {isResetMode ? "Reset Password" : isSignInMode ? "Sign In" : "Create Account"}
+                  </h2>
+                  <p className="mt-3 max-w-md text-sm leading-6 text-white/55">
+                    {isResetMode
+                      ? "Enter your account email and choose a new password to restore access."
+                      : isSignInMode
+                        ? "Enter your details to access your Markit workspace."
+                        : "Create your Markit account to save searches, follow listings, and keep your workflow in one place."}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  className="rounded-full border border-white/10 px-3 py-2 text-sm font-semibold text-white/60 transition hover:border-white/25 hover:text-white"
+                  onClick={onClose}
+                  aria-label="Close sign in dialog"
+                >
+                  ×
+                </button>
               </div>
 
-              <button
-                type="button"
-                className="rounded-full border border-white/10 px-3 py-2 text-sm font-semibold text-white/70 transition hover:border-white/20 hover:text-white"
-                onClick={onClose}
-                aria-label="Close sign in dialog"
-              >
-                ×
-              </button>
-            </div>
+              <form className="space-y-4" onSubmit={handleSubmit}>
+                {error && (
+                  <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                    {error}
+                  </div>
+                )}
 
-            <form className="space-y-4" onSubmit={handleSubmit}>
-              {error && (
-                <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
-                  {error}
-                </div>
-              )}
-              
-              {successMsg && (
-                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-400">
-                  {successMsg}
-                </div>
-              )}
+                {successMsg && (
+                  <div className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-gray-300">
+                    {successMsg}
+                  </div>
+                )}
 
-              {(!isSignInMode && !isResetMode) && (
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium text-white/75">
-                    Full name
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    autoComplete="name"
-                    placeholder="Your full name"
-                    className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
-                  />
-                </div>
-              )}
-
-              <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium text-white/75">
-                  Email address
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
-                />
-              </div>
-
-              {(isResetMode && resetStep === "submit") && (
-                <div className="space-y-2">
-                  <label htmlFor="reset-code" className="text-sm font-medium text-white/75">
-                    Reset code
-                  </label>
-                  <input
-                    id="reset-code"
-                    name="reset-code"
-                    type="text"
-                    required
-                    value={resetCode}
-                    onChange={(e) => setResetCode(e.target.value)}
-                    inputMode="numeric"
-                    placeholder="Enter the 6-digit code"
-                    className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
-                  />
-                </div>
-              )}
-
-              {(!isResetMode || resetStep === "submit") && (
-                <div className="space-y-2">
-                  <label htmlFor="password" className="text-sm font-medium text-white/75">
-                    {isResetMode ? "New password" : "Password"}
-                  </label>
-                  <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    autoComplete={isResetMode ? "new-password" : "current-password"}
-                    placeholder={isResetMode ? "Enter a new password" : "Enter your password"}
-                    className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
-                  />
-                </div>
-              )}
-
-              {(isResetMode && resetStep === "submit") && (
-                <div className="space-y-2">
-                  <label htmlFor="confirm-password" className="text-sm font-medium text-white/75">
-                    Confirm new password
-                  </label>
-                  <input
-                    id="confirm-password"
-                    name="confirm-password"
-                    type="password"
-                    required
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    autoComplete="new-password"
-                    placeholder="Re-enter your new password"
-                    className="w-full rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/30 focus:border-emerald-300/45 focus:bg-white/8"
-                  />
-                </div>
-              )}
-
-              <div className="flex items-center justify-between gap-4 pt-1 text-sm">
-                {isResetMode ? (
-                  <span className="text-white/45">
-                    Use a strong password you do not reuse elsewhere.
-                  </span>
-                ) : (
-                  <label className="flex items-center gap-2 text-white/65">
+                {!isSignInMode && !isResetMode && (
+                  <div className="space-y-2">
+                    <label htmlFor="name" className="text-sm font-medium text-white/70">
+                      Full name
+                    </label>
                     <input
-                      type="checkbox"
-                      checked={rememberMe}
-                      onChange={(e) => setRememberMe(e.target.checked)}
-                      className="h-4 w-4 rounded border-white/20 bg-white/10 text-emerald-300 accent-emerald-300"
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      autoComplete="name"
+                      placeholder="Your full name"
+                      className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
                     />
-                    Remember me
-                  </label>
+                  </div>
                 )}
 
-                {isSignInMode ? (
-                  <button
-                    type="button"
-                    className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => changeMode("reset")}
-                  >
-                    Forgot password?
-                  </button>
-                ) : isResetMode ? (
-                  <button
-                    type="button"
-                    className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => changeMode("signin")}
-                  >
-                    Back to sign in
-                  </button>
+                <div className="space-y-2">
+                  <label htmlFor="email" className="text-sm font-medium text-white/70">
+                    Email address
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
+                  />
+                </div>
+
+                {isResetMode && resetStep === "submit" && (
+                  <div className="space-y-2">
+                    <label htmlFor="reset-code" className="text-sm font-medium text-white/70">
+                      Reset code
+                    </label>
+                    <input
+                      id="reset-code"
+                      name="reset-code"
+                      type="text"
+                      required
+                      value={resetCode}
+                      onChange={(e) => setResetCode(e.target.value)}
+                      inputMode="numeric"
+                      placeholder="Enter the 6-digit code"
+                      className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
+                    />
+                  </div>
+                )}
+
+                {(!isResetMode || resetStep === "submit") && (
+                  <div className="space-y-2">
+                    <label htmlFor="password" className="text-sm font-medium text-white/70">
+                      {isResetMode ? "New password" : "Password"}
+                    </label>
+                    <input
+                      id="password"
+                      name="password"
+                      type="password"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      autoComplete={isResetMode ? "new-password" : "current-password"}
+                      placeholder={isResetMode ? "Enter a new password" : "Enter your password"}
+                      className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
+                    />
+                  </div>
+                )}
+
+                {isResetMode && resetStep === "submit" && (
+                  <div className="space-y-2">
+                    <label htmlFor="confirm-password" className="text-sm font-medium text-white/70">
+                      Confirm new password
+                    </label>
+                    <input
+                      id="confirm-password"
+                      name="confirm-password"
+                      type="password"
+                      required
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      autoComplete="new-password"
+                      placeholder="Re-enter your new password"
+                      className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
+                    />
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-4 pt-1 text-sm">
+                  {isResetMode ? (
+                    <span className="text-white/40">
+                      Use a strong password you do not reuse elsewhere.
+                    </span>
+                  ) : (
+                    <label className="flex items-center gap-2 text-white/60">
+                      <input
+                        type="checkbox"
+                        checked={rememberMe}
+                        onChange={(e) => setRememberMe(e.target.checked)}
+                        className="h-4 w-4 rounded border-white/20 bg-white/10 accent-white"
+                      />
+                      Remember me
+                    </label>
+                  )}
+
+                  {isSignInMode ? (
+                    <button
+                      type="button"
+                      className="font-semibold text-gray-300 transition hover:text-white"
+                      onClick={() => changeMode("reset")}
+                    >
+                      Forgot password?
+                    </button>
+                  ) : isResetMode ? (
+                    <button
+                      type="button"
+                      className="font-semibold text-gray-300 transition hover:text-white"
+                      onClick={() => changeMode("signin")}
+                    >
+                      Back to sign in
+                    </button>
+                  ) : (
+                    <span className="text-white/35">Secure registration</span>
+                  )}
+                </div>
+
+                {/* Primary CTA — matches hero's white button exactly ── */}
+                <button
+                  disabled={isSubmitting}
+                  className="mt-2 w-full rounded-full bg-white py-3.5 font-bold text-black shadow-lg shadow-black/20 transition hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isSubmitting
+                    ? "Please wait..."
+                    : isResetMode
+                      ? resetStep === "request"
+                        ? "Send Reset Code"
+                        : "Update Password"
+                      : isSignInMode
+                        ? "Sign In"
+                        : "Create Account"}
+                </button>
+              </form>
+
+              {!isResetMode ? (
+                <>
+                  <div className="my-6 flex items-center gap-4 text-xs tracking-[0.32em] text-white/25 uppercase">
+                    <span className="h-px flex-1 bg-white/10" />
+                    <span>Or continue with</span>
+                    <span className="h-px flex-1 bg-white/10" />
+                  </div>
+
+                  {/* Social buttons — glassmorphism matching hero's secondary button ── */}
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <button className="flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">
+                      <GoogleIcon />
+                      Google
+                    </button>
+                    <button className="flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">
+                      <AppleIcon />
+                      Apple
+                    </button>
+                    <button className="flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">
+                      <LinkedInIcon />
+                      LinkedIn
+                    </button>
+                  </div>
+                </>
+              ) : null}
+
+              <div className="mt-6 text-center text-sm text-white/55">
+                {isResetMode ? (
+                  <>
+                    Remember your password?{" "}
+                    <button
+                      type="button"
+                      className="font-semibold text-white transition hover:text-gray-300"
+                      onClick={() => changeMode("signin")}
+                    >
+                      Sign in
+                    </button>
+                  </>
+                ) : isSignInMode ? (
+                  <>
+                    Don&apos;t have an account?{" "}
+                    <button
+                      type="button"
+                      className="font-semibold text-white transition hover:text-gray-300"
+                      onClick={() => changeMode("signup")}
+                    >
+                      Create one
+                    </button>
+                  </>
                 ) : (
-                  <span className="text-white/40">Secure registration</span>
+                  <>
+                    Already have an account?{" "}
+                    <button
+                      type="button"
+                      className="font-semibold text-white transition hover:text-gray-300"
+                      onClick={() => changeMode("signin")}
+                    >
+                      Sign in
+                    </button>
+                  </>
                 )}
               </div>
-
-              <button 
-                disabled={isSubmitting}
-                className="mt-2 w-full rounded-full bg-white py-3.5 font-bold text-black transition hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? "Please wait..." : isResetMode ? (resetStep === "request" ? "Send Reset Code" : "Update Password") : isSignInMode ? "Sign In" : "Create Account"}
-              </button>
-            </form>
-
-            {!isResetMode ? (
-              <>
-                <div className="my-6 flex items-center gap-4 text-xs tracking-[0.32em] text-white/30 uppercase">
-                  <span className="h-px flex-1 bg-white/10" />
-                  <span>Or continue with</span>
-                  <span className="h-px flex-1 bg-white/10" />
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-3">
-                  <button className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/20 hover:bg-white/10">
-                    <GoogleIcon />
-                    Google
-                  </button>
-                  <button className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/20 hover:bg-white/10">
-                    <AppleIcon />
-                    Apple
-                  </button>
-                  <button className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/20 hover:bg-white/10">
-                    <LinkedInIcon />
-                    LinkedIn
-                  </button>
-                </div>
-              </>
-            ) : null}
-
-            <div className="mt-6 text-center text-sm text-white/60">
-              {isResetMode ? (
-                <>
-                  Remember your password?{" "}
-                  <button
-                    type="button"
-                    className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => changeMode("signin")}
-                  >
-                    Sign in
-                  </button>
-                </>
-              ) : isSignInMode ? (
-                <>
-                  Don&apos;t have an account?{" "}
-                  <button
-                    type="button"
-                    className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => changeMode("signup")}
-                  >
-                    Create one
-                  </button>
-                </>
-              ) : (
-                <>
-                  Already have an account?{" "}
-                  <button
-                    type="button"
-                    className="font-semibold text-emerald-300 transition hover:text-emerald-200"
-                    onClick={() => changeMode("signin")}
-                  >
-                    Sign in
-                  </button>
-                </>
-              )}
             </div>
           </section>
         </div>
