@@ -4,7 +4,7 @@ sqlalchemy[asyncio]==2.0.51
 asyncpg==0.31.0
 aiosqlite==0.20.0
 alembic==1.18.5
-python-jose[cryptography]==3.5.0
+PyJWT[crypto]>=2.8.0
 bcrypt==5.0.0
 python-dotenv==1.2.1
 pydantic[email]==2.12.5
@@ -12,6 +12,7 @@ pydantic-settings==2.14.0
 python-multipart==0.0.27
 slowapi==0.1.9
 httpx==0.28.1
+redis[hiredis]>=5.0.0
 pytest==9.0.2
 pytest-asyncio==1.4.0
 email-validator==2.3.0
