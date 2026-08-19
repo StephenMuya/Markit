@@ -31,16 +31,11 @@ export default function UseCases() {
             entry.target.style.transitionDuration = "0.7s";
             entry.target.style.opacity = "1";
             entry.target.style.transform = "translateY(0)";
-          } else {
-            // Fade OUT — instant reset (no delay, fast fade) so next entry looks fresh
-            entry.target.style.transitionDelay = "0ms";
-            entry.target.style.transitionDuration = "0.3s";
-            entry.target.style.opacity = "0";
-            entry.target.style.transform = "translateY(28px)";
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     els.forEach((el) => observer.observe(el));

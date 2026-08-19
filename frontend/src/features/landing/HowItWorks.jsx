@@ -14,28 +14,21 @@ export default function HowItWorks() {
           const delay = entry.target.dataset.delay || "0";
 
           if (entry.isIntersecting) {
-            // Fade IN — restore staggered delay and full duration
             entry.target.style.transitionDelay = `${delay}ms`;
             entry.target.style.transitionDuration = "0.7s";
             entry.target.style.opacity = "1";
             entry.target.style.transform = "translateY(0)";
-          } else {
-            // Fade OUT — instant reset (no delay, fast fade) so next entry looks fresh
-            entry.target.style.transitionDelay = "0ms";
-            entry.target.style.transitionDuration = "0.3s";
-            entry.target.style.opacity = "0";
-            entry.target.style.transform = "translateY(28px)";
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  // Base style — starts invisible, transition values managed by observer
   const f = () => ({
     opacity: 0,
     transform: "translateY(28px)",
@@ -65,7 +58,7 @@ export default function HowItWorks() {
               <img
                 src="/how-it-works-hero.png"
                 alt=""
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20 transition-opacity duration-700 select-none group-hover:opacity-30"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40 transition-opacity duration-700 select-none group-hover:opacity-60"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/40 to-zinc-950/60" />
 
@@ -99,7 +92,7 @@ export default function HowItWorks() {
               <img
                 src="/how-it-works-ingest.png"
                 alt=""
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20 transition-opacity duration-700 select-none group-hover:opacity-30"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40 transition-opacity duration-700 select-none group-hover:opacity-60"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/50 to-transparent" />
 
@@ -140,7 +133,7 @@ export default function HowItWorks() {
               <img
                 src="/how-it-works-process.png"
                 alt=""
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20 transition-opacity duration-700 select-none group-hover:opacity-30"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40 transition-opacity duration-700 select-none group-hover:opacity-60"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/50 to-transparent" />
 
@@ -181,7 +174,7 @@ export default function HowItWorks() {
               <img
                 src="/how-it-works-deliver.png"
                 alt=""
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20 transition-opacity duration-700 select-none group-hover:opacity-30"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40 transition-opacity duration-700 select-none group-hover:opacity-60"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/50 to-transparent" />
 

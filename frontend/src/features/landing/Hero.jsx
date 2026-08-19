@@ -16,7 +16,7 @@ export default function Hero({ onSignInClick }) {
       />
 
       {/* Dark overlay — moody sky, high contrast */}
-      <div className="absolute inset-0 bg-black/65" />
+      <div className="absolute inset-0 bg-black/45" />
       {/* Stronger darkening at bottom — fades into HowItWorks bg-zinc-950 */}
       <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-zinc-950 to-transparent" />
 
