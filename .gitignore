@@ -1,38 +1,47 @@
-.env
-.env.*
-!.env.example
-
 # Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
-pytest-cache-files-*/
-.venv/
-backend/.venv/
-backend/.pytest_cache/
-backend/htmlcov/
+*.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# Node / frontend
-frontend/node_modules/
-frontend/dist/
-frontend/.vite/
+# Virtual Environment
+.env
+.env.*
+!.env.example
+.venv
+venv/
+ENV/
 
-# Local environment files
-backend/.env
-backend/.env.*
-!backend/.env.example
-frontend/.env
-frontend/.env.*
-!frontend/.env.example
-docs/
-docs/BACKEND_PREP.md
-docs/BACKEND_WALKTHROUGH.md
-property_record.JSON
-
-# IDEs
+# IDE
 .idea/
 .vscode/
 
-# OS files
-.DS_Store
-Thumbs.db
+# Testing & Linting
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+
+# Large Datasets & JSON dumps
+*.csv
+pluto_*.csv
+property_record.JSON
+backend/property_record.JSON
+
