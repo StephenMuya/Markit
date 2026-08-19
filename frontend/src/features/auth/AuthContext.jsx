@@ -12,18 +12,14 @@ export function AuthProvider({ children }) {
 
     const fetchUser = async () => {
       try {
-        if (localStorage.getItem("access_token")) {
-          const data = await api.get("/api/auth/me");
-          if (isActive) {
-            setUser(data);
-          }
+        // The httpOnly cookie is sent automatically — just call /me.
+        const data = await api.get("/api/auth/me");
+        if (isActive) {
+          setUser(data);
         }
-      } catch (error) {
-        console.error("Failed to fetch user session", error);
+      } catch {
         if (isActive) {
           setUser(null);
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("refresh_token");
         }
       } finally {
         if (isActive) {
@@ -41,16 +37,13 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password, rememberMe) => {
     const data = await api.post("/api/auth/login", { email, password, remember_me: rememberMe });
-    localStorage.setItem("access_token", data.access_token);
-    localStorage.setItem("refresh_token", data.refresh_token);
+    // Tokens are now in httpOnly cookies — we only read the user from the body.
     setUser(data.user);
     return data.user;
   };
 
   const register = async (name, email, password) => {
     const data = await api.post("/api/auth/register", { name, email, password });
-    localStorage.setItem("access_token", data.access_token);
-    localStorage.setItem("refresh_token", data.refresh_token);
     setUser(data.user);
     return data.user;
   };
@@ -69,8 +62,6 @@ export function AuthProvider({ children }) {
     } catch (err) {
       console.error("Failed to call logout endpoint", err);
     } finally {
-      localStorage.removeItem("access_token");
-      localStorage.removeItem("refresh_token");
       setUser(null);
     }
   };

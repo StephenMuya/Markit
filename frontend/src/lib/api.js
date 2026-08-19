@@ -1,70 +1,40 @@
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 
 /**
- * Helper to get the auth headers
- */
-function getHeaders(extraHeaders = {}) {
-  const token = localStorage.getItem("access_token");
-  const headers = {
-    "Content-Type": "application/json",
-    ...extraHeaders,
-  };
-  
-  if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
-  }
-  
-  return headers;
-}
-
-/**
  * Native fetch wrapper that handles:
- * 1. Attaching Authorization headers
+ * 1. Sending httpOnly auth cookies automatically via credentials: "include"
  * 2. Automatic refresh token flow on 401s
  * 3. Consistent error throwing
  */
 export async function apiFetch(endpoint, options = {}) {
   const url = `${BASE_URL}${endpoint}`;
-  
-  let response = await fetch(url, {
+
+  const fetchOptions = {
     ...options,
-    headers: getHeaders(options.headers),
-  });
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  };
+
+  let response = await fetch(url, fetchOptions);
 
   // If we get a 401, try to refresh the token automatically
-  if (response.status === 401) {
-    const refreshToken = localStorage.getItem("refresh_token");
-    
-    // Only try to refresh if we actually have a refresh token and we aren't ALREADY trying to refresh
-    if (refreshToken && endpoint !== "/api/auth/refresh") {
-      try {
-        const refreshResponse = await fetch(`${BASE_URL}/api/auth/refresh`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ refresh_token: refreshToken })
-        });
-        
-        if (refreshResponse.ok) {
-          const data = await refreshResponse.json();
-          // Save the new tokens
-          localStorage.setItem("access_token", data.access_token);
-          localStorage.setItem("refresh_token", data.refresh_token);
-          
-          // Retry the original request with the NEW token
-          response = await fetch(url, {
-            ...options,
-            headers: getHeaders(options.headers),
-          });
-        } else {
-          // If refresh fails, we are truly logged out. Clear tokens.
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("refresh_token");
-        }
-      } catch {
-        // Network error during refresh
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("refresh_token");
+  if (response.status === 401 && endpoint !== "/api/auth/refresh") {
+    try {
+      const refreshResponse = await fetch(`${BASE_URL}/api/auth/refresh`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (refreshResponse.ok) {
+        // Retry the original request — new cookies are set automatically
+        response = await fetch(url, fetchOptions);
       }
+    } catch {
+      // Network error during refresh — user is logged out
     }
   }
 
