@@ -13,7 +13,8 @@ Every request model maps 1:1 to a form state in SignIn.jsx:
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr, Field
+import re
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
 # ── Requests ──────────────────────────────────────────────────────────────────
@@ -25,6 +26,20 @@ class RegisterRequest(BaseModel):
     name: str = Field(min_length=1, max_length=255)
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("password")
+    @classmethod
+    def password_complexity(cls, v: str) -> str:
+        """Enforce password complexity: uppercase, lowercase, digit, special char."""
+        if not re.search(r"[A-Z]", v):
+            raise ValueError("Password must contain at least one uppercase letter")
+        if not re.search(r"[a-z]", v):
+            raise ValueError("Password must contain at least one lowercase letter")
+        if not re.search(r"\d", v):
+            raise ValueError("Password must contain at least one digit")
+        if not re.search(r"[^A-Za-z0-9]", v):
+            raise ValueError("Password must contain at least one special character")
+        return v
 
 
 class LoginRequest(BaseModel):
@@ -48,8 +63,22 @@ class ResetPasswordRequest(BaseModel):
     """
 
     email: EmailStr
-    reset_code: str = Field(min_length=6, max_length=6)
+    reset_code: str = Field(min_length=6, max_length=6, pattern=r"^\d{6}$")
     new_password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def password_complexity(cls, v: str) -> str:
+        """Enforce password complexity: uppercase, lowercase, digit, special char."""
+        if not re.search(r"[A-Z]", v):
+            raise ValueError("Password must contain at least one uppercase letter")
+        if not re.search(r"[a-z]", v):
+            raise ValueError("Password must contain at least one lowercase letter")
+        if not re.search(r"\d", v):
+            raise ValueError("Password must contain at least one digit")
+        if not re.search(r"[^A-Za-z0-9]", v):
+            raise ValueError("Password must contain at least one special character")
+        return v
 
 
 class VerifyEmailRequest(BaseModel):
@@ -59,7 +88,7 @@ class VerifyEmailRequest(BaseModel):
     """
 
     email: EmailStr
-    verification_code: str = Field(min_length=6, max_length=6)
+    verification_code: str = Field(min_length=6, max_length=6, pattern=r"^\d{6}$")
 
 
 class RefreshTokenRequest(BaseModel):
@@ -92,6 +121,12 @@ class TokenResponse(BaseModel):
     access_token: str
     refresh_token: str
     token_type: str = "bearer"
+    user: UserResponse
+
+
+class AuthResponse(BaseModel):
+    """Returned on login/register when tokens are delivered via httpOnly cookies."""
+
     user: UserResponse
 
 

@@ -6,10 +6,10 @@ Keeps the router thin: the router validates input and calls these functions.
 
 from datetime import datetime, timedelta, timezone
 
-from jose import JWTError
+from jwt.exceptions import PyJWTError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import decode_token, hash_password, verify_password
+from app.core.security import blacklist_token, decode_token, hash_password, is_token_blacklisted, verify_password
 from app.exceptions.handlers import (
     AccountLockedError,
     DuplicateResourceError,
@@ -138,14 +138,15 @@ async def reset_password(body: ResetPasswordRequest, db: AsyncSession) -> None:
         raise InvalidResetTokenError()
 
     # 2. Find a valid (unexpired, unused) token for this user
-    token = await get_valid_reset_token(user, body.reset_code, db)
+    valid = await get_valid_reset_token(user, body.reset_code, db)
 
-    if token is None:
+    if not valid:
         raise InvalidResetTokenError()
 
-    # 3. Update password and mark token as used
+    # 3. Update password (code already consumed in Redis)
     user.password_hash = hash_password(body.new_password)
-    token.used = True
+    user.account_locked = False
+    user.failed_login_attempts = 0
     await db.commit()
 
 
@@ -179,17 +180,16 @@ async def verify_email(body: VerifyEmailRequest, db: AsyncSession) -> None:
     if user.email_verified:
         return
 
-    # 2. Find a valid token
-    token = await get_valid_verification_token(user, body.verification_code, db)
+    # 2. Verify the code against Redis (consumed on success)
+    valid = await get_valid_verification_token(user, body.verification_code, db)
 
-    if token is None:
+    if not valid:
         raise InvalidVerificationTokenError()
 
-    # 3. Mark user as verified and invalidate the token
+    # 3. Mark user as verified
     now = datetime.now(timezone.utc)
     user.email_verified = True
     user.email_verified_at = now
-    token.used = True
     await db.commit()
 
 
@@ -209,8 +209,19 @@ async def refresh_access_token(
 
     try:
         payload = decode_token(body.refresh_token)
-    except JWTError:
+    except PyJWTError:
         raise InvalidCredentialsError("Invalid or expired refresh token")
+
+    # Reject reuse of a previously rotated refresh token.
+    old_jti = payload.get("jti")
+    old_exp = payload.get("exp")
+    if old_jti and await is_token_blacklisted(old_jti):
+        raise InvalidCredentialsError("Refresh token has already been used")
+
+    # Blacklist the old refresh token so it cannot be reused (rotation).
+    if old_jti and old_exp:
+        ttl = max(int(old_exp - datetime.now(timezone.utc).timestamp()), 0)
+        await blacklist_token(old_jti, ttl)
 
     if payload.get("type") != "refresh":
         raise InvalidCredentialsError("Not a refresh token")
