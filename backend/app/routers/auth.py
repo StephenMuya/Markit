@@ -20,15 +20,20 @@ Rate limits:
 
 import logging
 
-from fastapi import APIRouter, Depends, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.responses import JSONResponse
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
+from app.core.cookies import clear_auth_cookies, set_auth_cookies
 from app.core.dependencies import get_current_user
+from app.core.security import blacklist_token, decode_token
 from app.database import get_db
 from app.models.user import User
 from app.schemas.auth import (
+    AuthResponse,
     ForgotPasswordRequest,
     LoginRequest,
     MessageResponse,
@@ -45,7 +50,7 @@ logger = logging.getLogger(__name__)
 
 # The limiter instance is attached to app.state in main.py; here we re-create
 # it with the same key function so the decorator syntax works in routers.
-limiter = Limiter(key_func=get_remote_address)
+limiter = Limiter(key_func=get_remote_address, storage_uri=settings.REDIS_URL)
 
 router = APIRouter(tags=["auth"])
 
@@ -55,7 +60,7 @@ router = APIRouter(tags=["auth"])
 
 @router.post(
     "/register",
-    response_model=TokenResponse,
+    response_model=AuthResponse,
     status_code=status.HTTP_201_CREATED,
     summary="Create a new user account",
 )
@@ -69,10 +74,15 @@ async def register(
     Register a new account.
 
     Matches the sign-up form fields: name, email, password.
-    Returns JWT access + refresh tokens on success.
+    Returns the created user while attaching access + refresh tokens as httpOnly cookies.
     A 6-digit email-verification code is generated at the same time.
     """
-    return await auth_service.register(body, db)
+    result = await auth_service.register(body, db)
+    response = JSONResponse(
+        content={"user": result.user.model_dump(mode="json")},
+        status_code=status.HTTP_201_CREATED,
+    )
+    return set_auth_cookies(response, result.access_token, result.refresh_token)
 
 
 # ── Login ─────────────────────────────────────────────────────────────────────
@@ -80,7 +90,7 @@ async def register(
 
 @router.post(
     "/login",
-    response_model=TokenResponse,
+    response_model=AuthResponse,
     summary="Authenticate an existing user",
 )
 @limiter.limit("10/minute")
@@ -94,8 +104,15 @@ async def login(
 
     If remember_me is True, the refresh token lives for 30 days instead of 7.
     Locks the account after 5 consecutive failed attempts.
+    Attaches httpOnly cookies for access and refresh tokens.
     """
-    return await auth_service.login(body, db)
+    result = await auth_service.login(body, db)
+    response = JSONResponse(
+        content={"user": result.user.model_dump(mode="json")},
+    )
+    return set_auth_cookies(
+        response, result.access_token, result.refresh_token, remember_me=body.remember_me
+    )
 
 
 # ── Logout ────────────────────────────────────────────────────────────────────
@@ -104,16 +121,33 @@ async def login(
 @router.post(
     "/logout",
     response_model=MessageResponse,
-    summary="Logout (client-side token discard)",
+    summary="Logout and revoke the current access token",
 )
-async def logout(current_user: User = Depends(get_current_user)):
+async def logout(
+    request: Request,
+    current_user: User = Depends(get_current_user),
+):
     """
-    With stateless JWT auth, logout is handled client-side by discarding
-    the tokens.  This endpoint exists so the frontend has a consistent
-    API surface and for future server-side token blacklisting.
+    Server-side logout: blacklists the caller's access token in Redis
+    so it cannot be reused, and clears the httpOnly cookies.
     """
-    logger.info("User %s logged out", current_user.email)
-    return MessageResponse(message="Successfully logged out")
+    from datetime import datetime, timezone
+
+    token = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+    if not token:
+        token = request.cookies.get("access_token", "")
+
+    if token:
+        payload = decode_token(token)
+        jti = payload.get("jti")
+        exp = payload.get("exp")
+        if jti and exp:
+            ttl = max(int(exp - datetime.now(timezone.utc).timestamp()), 0)
+            await blacklist_token(jti, ttl)
+
+    logger.info("User %s logged out (token blacklisted)", current_user.email)
+    response = JSONResponse(content={"message": "Successfully logged out"})
+    return clear_auth_cookies(response)
 
 
 # ── Session Check ─────────────────────────────────────────────────────────────
@@ -158,7 +192,7 @@ async def forgot_password(
 
     if code:
         # In development, log the code. In production, send an email instead.
-        logger.info("Password reset code for %s: %s", body.email, code)
+        logger.debug("Password reset code for %s: %s", body.email, code)
 
     return MessageResponse(
         message="If that email is registered, a reset code has been sent."
@@ -173,8 +207,11 @@ async def forgot_password(
     response_model=MessageResponse,
     summary="Set a new password using the reset code",
 )
+@limiter.limit("5/minute")
 async def reset_password(
-    body: ResetPasswordRequest, db: AsyncSession = Depends(get_db)
+    request: Request,
+    body: ResetPasswordRequest,
+    db: AsyncSession = Depends(get_db),
 ):
     """
     Verifies the 6-digit code and updates the user's password.
@@ -193,8 +230,11 @@ async def reset_password(
     response_model=MessageResponse,
     summary="Confirm the 6-digit email-verification code",
 )
+@limiter.limit("5/minute")
 async def verify_email(
-    body: VerifyEmailRequest, db: AsyncSession = Depends(get_db)
+    request: Request,
+    body: VerifyEmailRequest,
+    db: AsyncSession = Depends(get_db),
 ):
     """
     Marks the user's email as verified once they submit the correct code.
@@ -211,16 +251,34 @@ async def verify_email(
 
 @router.post(
     "/refresh",
-    response_model=TokenResponse,
+    response_model=AuthResponse,
     summary="Exchange a refresh token for a new token pair",
 )
 async def refresh_token(
-    body: RefreshTokenRequest, db: AsyncSession = Depends(get_db)
+    request: Request,
+    body: RefreshTokenRequest | None = None,
+    db: AsyncSession = Depends(get_db),
 ):
     """
-    Accepts a valid refresh token and returns a fresh access + refresh pair.
+    Accepts a valid refresh token (from httpOnly cookie or request body) and returns
+    a fresh token pair attached as httpOnly cookies.
 
-    Called silently by the frontend just before the 30-minute access token
-    expires — users never see a login screen mid-session.
+    Called silently by the frontend just before the access token expires.
     """
-    return await auth_service.refresh_access_token(body, db)
+    token = request.cookies.get("refresh_token")
+    if body and body.refresh_token:
+        token = body.refresh_token
+
+    if not token:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="No refresh token provided",
+        )
+
+    result = await auth_service.refresh_access_token(
+        RefreshTokenRequest(refresh_token=token), db
+    )
+    response = JSONResponse(
+        content={"user": result.user.model_dump(mode="json")},
+    )
+    return set_auth_cookies(response, result.access_token, result.refresh_token)
