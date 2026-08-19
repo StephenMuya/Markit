@@ -49,10 +49,26 @@ class Settings(BaseSettings):
     SERVER_PORT: int = 8080
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
 
+    # ── Redis ──────────────────────────────────────────────────────────────
+    REDIS_URL: str = "redis://localhost:6379/0"
+
     @model_validator(mode="after")
-    def require_database_credentials(self) -> "Settings":
+    def validate_security_settings(self) -> "Settings":
         if not self.DATABASE_URL and not self.DB_PASSWORD:
             raise ValueError("DB_PASSWORD is required when DATABASE_URL is not set")
+        
+        # Enforce strong SECRET_KEY when DATABASE_URL is set (production environment)
+        if self.DATABASE_URL:
+            if "change-me" in self.SECRET_KEY.lower() or len(self.SECRET_KEY) < 32:
+                raise ValueError(
+                    "CRITICAL SECURITY RISK: SECRET_KEY must be a secure random string "
+                    "(at least 32 characters) in production deployments."
+                )
+            if "*" in self.cors_origins:
+                raise ValueError(
+                    "CRITICAL SECURITY RISK: Wildcard '*' CORS origin is forbidden "
+                    "when credentials (cookies) are enabled."
+                )
         return self
 
     # ── Derived ────────────────────────────────────────────────────────────

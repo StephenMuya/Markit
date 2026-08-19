@@ -17,6 +17,7 @@ from slowapi.util import get_remote_address
 
 from app.config import settings
 from app.database import Base, engine
+from app.redis import init_redis, close_redis
 from app.exceptions.handlers import (
     AccountLockedError,
     DuplicateResourceError,
@@ -41,7 +42,11 @@ logger = logging.getLogger(__name__)
 # ── Rate Limiter ──────────────────────────────────────────────────────────────
 # Keyed on client IP address.  Limits are applied per-endpoint via the
 # @limiter.limit() decorator on individual route functions.
-limiter = Limiter(key_func=get_remote_address, default_limits=["200/minute"])
+limiter = Limiter(
+    key_func=get_remote_address,
+    default_limits=["200/minute"],
+    storage_uri=settings.REDIS_URL,
+)
 
 
 # ── Lifespan ──────────────────────────────────────────────────────────────────
@@ -68,8 +73,12 @@ async def lifespan(app: FastAPI):
     else:
         logger.info("Automatic table creation disabled; expecting Alembic-managed schema")
 
+    # ── Redis ─────────────────────────────────────────────────────────────
+    await init_redis()
+
     yield  # ← application runs here
 
+    await close_redis()
     await engine.dispose()
     logger.info("Database engine disposed")
 
@@ -94,6 +103,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# ── Security Headers ──────────────────────────────────────────────────────────
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    if request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
+    return response
 
 # ── Exception handlers ───────────────────────────────────────────────────────
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
