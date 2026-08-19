@@ -22,3 +22,5 @@ services:
         value: "false"
       - key: CORS_ORIGINS
         value: "https://your-frontend.onrender.com"
+      - key: REDIS_URL
+        value: "redis://default:<password>@<your-redis-cloud-host>:6379/0"
