@@ -3,11 +3,14 @@ Security utilities — password hashing and JWT token management.
 """
 
 from datetime import datetime, timedelta, timezone
+import uuid
 
 import bcrypt
-from jose import JWTError, jwt
+import jwt
+from jwt.exceptions import PyJWTError
 
 from app.config import settings
+from app.redis import get_redis
 
 # ── Password Hashing ─────────────────────────────────────────────────────────
 # Using bcrypt directly (passlib is incompatible with bcrypt >= 4.1).
@@ -35,6 +38,7 @@ def create_access_token(user_id: str) -> str:
         minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
     )
     payload = {
+        "jti": str(uuid.uuid4()),
         "sub": user_id,
         "exp": expires,
         "type": "access",
@@ -52,6 +56,7 @@ def create_refresh_token(user_id: str, remember_me: bool = False) -> str:
     days = 30 if remember_me else settings.REFRESH_TOKEN_EXPIRE_DAYS
     expires = datetime.now(timezone.utc) + timedelta(days=days)
     payload = {
+        "jti": str(uuid.uuid4()),
         "sub": user_id,
         "exp": expires,
         "type": "refresh",
@@ -63,6 +68,25 @@ def decode_token(token: str) -> dict:
     """
     Decode and validate a JWT token.
 
-    Raises jose.JWTError on invalid/expired tokens.
+    Raises jwt.exceptions.PyJWTError on invalid/expired tokens.
     """
     return jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+
+
+# ── Token Blacklisting ────────────────────────────────────────────────────────
+
+
+async def blacklist_token(jti: str, ttl_seconds: int) -> None:
+    """Add a token's JTI to the Redis blacklist with a TTL.
+
+    The key auto-expires when the token would have expired naturally,
+    so the blacklist doesn't grow unbounded.
+    """
+    redis = get_redis()
+    await redis.set(f"blacklist:{jti}", "1", ex=ttl_seconds)
+
+
+async def is_token_blacklisted(jti: str) -> bool:
+    """Check whether a token has been revoked."""
+    redis = get_redis()
+    return await redis.exists(f"blacklist:{jti}") > 0

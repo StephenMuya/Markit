@@ -8,13 +8,13 @@ decodes the JWT, and fetches the user from the database.
 
 from uuid import UUID
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError
+from jwt.exceptions import PyJWTError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import decode_token
+from app.core.security import decode_token, is_token_blacklisted
 from app.database import get_db
 from app.models.user import User
 
@@ -23,25 +23,29 @@ _bearer_scheme = HTTPBearer(auto_error=False)
 
 
 async def get_current_user(
+    request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),
     db: AsyncSession = Depends(get_db),
 ) -> User:
     """
     Dependency that returns the authenticated User or raises 401.
 
-    Usage:
-        @router.get("/me")
-        async def me(user: User = Depends(get_current_user)):
-            ...
+    Accepts the access token from either:
+      1. Authorization: Bearer <token> header (API clients, Swagger UI)
+      2. access_token httpOnly cookie (browser clients)
     """
-    if credentials is None:
+    token: str | None = None
+    if credentials is not None:
+        token = credentials.credentials
+    else:
+        token = request.cookies.get("access_token")
+
+    if token is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Not authenticated",
             headers={"WWW-Authenticate": "Bearer"},
         )
-
-    token = credentials.credentials
     try:
         payload = decode_token(token)
         user_id_str: str | None = payload.get("sub")
@@ -54,7 +58,15 @@ async def get_current_user(
             )
 
         user_id = UUID(user_id_str)
-    except (JWTError, ValueError):
+        
+        jti = payload.get("jti")
+        if jti and await is_token_blacklisted(jti):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Token has been revoked",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+    except (PyJWTError, ValueError):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token",
