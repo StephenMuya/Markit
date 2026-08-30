@@ -24,6 +24,7 @@ from app.database import Base  # noqa: E402
 import app.models.email_verification  # noqa: E402, F401
 import app.models.password_reset  # noqa: E402, F401
 import app.models.user  # noqa: E402, F401
+import app.models.property  # noqa: E402, F401
 
 # ── Alembic Config object ────────────────────────────────────────────────────
 config = context.config
