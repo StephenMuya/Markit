@@ -28,7 +28,7 @@ async def test_register_and_login(async_client: AsyncClient):
     )
     assert reg_res.status_code == 201
     reg_data = reg_res.json()
-    assert "access_token" in reg_data
+    assert "access_token" in reg_res.cookies
     assert reg_data["user"]["email"] == email
 
     # 2. Login
@@ -38,11 +38,12 @@ async def test_register_and_login(async_client: AsyncClient):
     )
     assert login_res.status_code == 200
     login_data = login_res.json()
-    assert "access_token" in login_data
-    
-    access_token = login_data["access_token"]
+    assert "access_token" in login_res.cookies
+    assert login_data["user"]["email"] == email
 
-    # 3. Get /me
+    access_token = login_res.cookies["access_token"]
+
+    # 3. Get /me (via Authorization header or cookie)
     me_res = await async_client.get(
         "/api/auth/me",
         headers={"Authorization": f"Bearer {access_token}"},
