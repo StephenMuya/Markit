@@ -17,13 +17,14 @@ async def test_refresh_returns_new_token_pair(async_client: AsyncClient):
     email = random_email()
     password = "SecurePassword123!"
 
-    # Register to get initial tokens
+    # Register to get initial tokens in cookies
     reg = await async_client.post(
         "/api/auth/register",
         json={"name": "Refresh Test", "email": email, "password": password},
     )
     assert reg.status_code == 201
-    refresh_token = reg.json()["refresh_token"]
+    assert "refresh_token" in reg.cookies
+    refresh_token = reg.cookies["refresh_token"]
 
     # Exchange the refresh token
     res = await async_client.post(
@@ -31,12 +32,10 @@ async def test_refresh_returns_new_token_pair(async_client: AsyncClient):
         json={"refresh_token": refresh_token},
     )
     assert res.status_code == 200
-    data = res.json()
-    assert "access_token" in data
-    assert "refresh_token" in data
-    assert data["token_type"] == "bearer"
+    assert "access_token" in res.cookies
+    assert "refresh_token" in res.cookies
     # The response must include a user profile
-    assert data["user"]["email"] == email
+    assert res.json()["user"]["email"] == email
 
 
 @pytest.mark.asyncio
@@ -60,7 +59,8 @@ async def test_refresh_with_access_token_returns_401(async_client: AsyncClient):
         json={"name": "Access Token Test", "email": email, "password": password},
     )
     assert reg.status_code == 201
-    access_token = reg.json()["access_token"]
+    assert "access_token" in reg.cookies
+    access_token = reg.cookies["access_token"]
 
     # Try to use the access token as a refresh token
     res = await async_client.post(

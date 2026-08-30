@@ -22,13 +22,12 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import JSONResponse
-from slowapi import Limiter
-from slowapi.util import get_remote_address
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
 from app.core.cookies import clear_auth_cookies, set_auth_cookies
 from app.core.dependencies import get_current_user
+from app.core.limiter import limiter
 from app.core.security import blacklist_token, decode_token
 from app.database import get_db
 from app.models.user import User
@@ -47,10 +46,6 @@ from app.schemas.auth import (
 from app.services import auth_service
 
 logger = logging.getLogger(__name__)
-
-# The limiter instance is attached to app.state in main.py; here we re-create
-# it with the same key function so the decorator syntax works in routers.
-limiter = Limiter(key_func=get_remote_address, storage_uri=settings.REDIS_URL)
 
 router = APIRouter(tags=["auth"])
 
