@@ -1,4 +1,4 @@
-﻿"""
+"""
 test_pluto_load.py - Comprehensive test suite for the PLUTO loader.
 
 Uses an in-memory SQLite engine so tests are fully self-contained.
@@ -24,6 +24,7 @@ from sqlalchemy import select, func
 
 from app.database import Base
 import app.models.property  # noqa: F401 - registers Property with Base.metadata
+import app.models.pipeline_dlq  # noqa: F401 - registers PipelineDLQ with Base.metadata
 
 from pipelines.pluto.load import LoadResult, load_pluto_chunk
 from pipelines.pluto.transform import transform_pluto_chunk
@@ -438,3 +439,90 @@ class TestIntegration:
         # Still exactly 2 rows, not 4
         count = await db_session.scalar(select(func.count()).select_from(Property))
         assert count == 2
+
+
+# ---------------------------------------------------------------------------
+# 9. TestRowHashBypass
+# ---------------------------------------------------------------------------
+
+class TestRowHashBypass:
+
+    @pytest.mark.asyncio
+    async def test_reloading_unchanged_hash_bypasses_row(self, db_session):
+        rec = _make_record(bbl="1000010001", row_hash="HASH_AAA")
+        # First load -> inserted
+        r1 = await load_pluto_chunk(db_session, [rec], _sqlite_compat=True)
+        assert r1.inserted == 1
+        assert r1.bypassed == 0
+
+        # Second load with same hash -> bypassed (zero-write update)
+        r2 = await load_pluto_chunk(db_session, [rec], _sqlite_compat=True)
+        assert r2.inserted == 0
+        assert r2.bypassed == 1
+        assert r2.updated == 0
+
+    @pytest.mark.asyncio
+    async def test_reloading_modified_hash_updates_row(self, db_session):
+        rec1 = _make_record(bbl="1000010001", address="OLD ADDR", row_hash="HASH_AAA")
+        await load_pluto_chunk(db_session, [rec1], _sqlite_compat=True)
+
+        rec2 = _make_record(bbl="1000010001", address="NEW ADDR", row_hash="HASH_BBB")
+        r2 = await load_pluto_chunk(db_session, [rec2], _sqlite_compat=True)
+        assert r2.updated == 1
+        assert r2.bypassed == 0
+
+
+# ---------------------------------------------------------------------------
+# 10. TestIndexDeferralManager
+# ---------------------------------------------------------------------------
+
+class TestIndexDeferralManager:
+
+    def test_manager_instantiation(self):
+        from pipelines.pluto.load import IndexDeferralManager
+        mgr = IndexDeferralManager("properties")
+        assert mgr.table_name == "properties"
+        assert mgr.dropped_indexes == []
+
+
+# ---------------------------------------------------------------------------
+# 11. TestLoadDLQChunk
+# ---------------------------------------------------------------------------
+
+class TestLoadDLQChunk:
+
+    @pytest.mark.asyncio
+    async def test_load_empty_dlq_returns_zero(self, db_session):
+        from pipelines.pluto.load import load_dlq_chunk
+        count = await load_dlq_chunk(db_session, [])
+        assert count == 0
+
+    @pytest.mark.asyncio
+    async def test_persists_dlq_records(self, db_session):
+        from pipelines.pluto.load import load_dlq_chunk
+        from app.models.pipeline_dlq import PipelineDLQ
+        from sqlalchemy import select, func
+
+        dlq_items = [
+            {
+                "raw_payload": {"bbl": ""},
+                "bbl": None,
+                "error_type": "INVALID_BBL",
+                "error_message": "Missing BBL",
+                "error_fields": ["bbl"],
+            },
+            {
+                "raw_payload": {"bbl": "1234567890", "yearbuilt": "3000"},
+                "bbl": "1234567890",
+                "error_type": "DOMAIN_INVARIANT_VIOLATION",
+                "error_message": "Future year built",
+                "error_fields": ["yearbuilt"],
+            },
+        ]
+        count = await load_dlq_chunk(db_session, dlq_items)
+        assert count == 2
+
+        db_count = await db_session.scalar(select(func.count()).select_from(PipelineDLQ))
+        assert db_count == 2
+
+
