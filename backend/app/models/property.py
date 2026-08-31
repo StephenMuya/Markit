@@ -1,4 +1,4 @@
-﻿"""
+"""
 Property ORM model.
 
 Maps the MapPLUTO dataset to the `properties` table in PostgreSQL.
@@ -84,7 +84,13 @@ class Property(Base):
     commfar: Mapped[float] = mapped_column(Numeric(10, 5), default=0, server_default="0")
     facilfar: Mapped[float] = mapped_column(Numeric(10, 5), default=0, server_default="0")
 
-    # ── 6. Audit ─────────────────────────────────────────────────────────────
+    # ── 6. Audit & Change Tracking ───────────────────────────────────────────
+    row_hash: Mapped[str | None] = mapped_column(
+        String(64),
+        nullable=True,
+        index=True,
+        comment="Deterministic BLAKE2b hash of non-key attributes for zero-write dirty checking",
+    )
     ingested_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
@@ -93,3 +99,4 @@ class Property(Base):
 
     def __repr__(self) -> str:
         return f"<Property bbl={self.bbl} address={self.address!r}>"
+
