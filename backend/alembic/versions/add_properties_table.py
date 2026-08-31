@@ -1,4 +1,4 @@
-﻿"""add properties table
+"""add properties table
 
 Revision ID: a3f9c182d047
 Revises: d1e70326440b
