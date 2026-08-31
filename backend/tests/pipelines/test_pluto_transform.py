@@ -1,4 +1,4 @@
-﻿"""
+"""
 test_pluto_transform.py — Comprehensive test suite for the PLUTO transformer.
 
 Test groups
@@ -374,3 +374,113 @@ class TestTransformationResult:
         result = transform_pluto_chunk(rows)
         assert len(result.clean_records) == 10
         assert result.skipped_count == 0
+
+    def test_total_property_matches_clean_records(self):
+        rows = [{**REAL_ROW, "bbl": f"100001{i:04d}.0"} for i in range(4)]
+        result = transform_pluto_chunk(rows)
+        assert result.total == 4
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 11. TestDeterministicRowHashing
+# ─────────────────────────────────────────────────────────────────────────────
+
+class TestDeterministicRowHashing:
+
+    def test_computes_64_char_hex_hash(self):
+        from pipelines.pluto.transform import compute_row_hash
+        h = compute_row_hash(REAL_ROW)
+        assert isinstance(h, str)
+        assert len(h) == 64
+
+    def test_deterministic_for_identical_data(self):
+        from pipelines.pluto.transform import compute_row_hash
+        h1 = compute_row_hash(REAL_ROW)
+        h2 = compute_row_hash(dict(REAL_ROW))
+        assert h1 == h2
+
+    def test_different_for_mutated_data(self):
+        from pipelines.pluto.transform import compute_row_hash
+        h1 = compute_row_hash(REAL_ROW)
+        mutated = {**REAL_ROW, "address": "99 WALL STREET"}
+        h2 = compute_row_hash(mutated)
+        assert h1 != h2
+
+    def test_row_hash_attached_to_clean_records(self):
+        result = transform_pluto_chunk([REAL_ROW])
+        assert "row_hash" in result.clean_records[0]
+        assert len(result.clean_records[0]["row_hash"]) == 64
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 12. TestDomainInvariants
+# ─────────────────────────────────────────────────────────────────────────────
+
+class TestDomainInvariants:
+
+    def test_invalid_future_yearbuilt_rejected_to_dlq(self):
+        bad_row = {**REAL_ROW, "yearbuilt": "2999"}
+        result = transform_pluto_chunk([bad_row])
+        assert len(result.clean_records) == 0
+        assert result.error_count == 1
+        assert len(result.dlq_records) == 1
+        assert result.dlq_records[0].error_type == "DOMAIN_INVARIANT_VIOLATION"
+        assert "YearBuilt" in result.dlq_records[0].error_message
+
+    def test_alteration_preceding_yearbuilt_rejected(self):
+        bad_row = {**REAL_ROW, "yearbuilt": "1990", "yearalter1": "1950"}
+        result = transform_pluto_chunk([bad_row])
+        assert result.error_count == 1
+        assert "YearAlter1" in result.dlq_records[0].error_message
+
+    def test_residential_units_exceeding_total_units_rejected(self):
+        bad_row = {**REAL_ROW, "unitstotal": "5", "unitsres": "10"}
+        result = transform_pluto_chunk([bad_row])
+        assert result.error_count == 1
+        assert "UnitsRes" in result.dlq_records[0].error_message
+
+    def test_land_assessment_exceeding_total_assessment_rejected(self):
+        bad_row = {**REAL_ROW, "assessland": "50000000.00", "assesstot": "10000000.00"}
+        result = transform_pluto_chunk([bad_row])
+        assert result.error_count == 1
+        assert "AssessLand" in result.dlq_records[0].error_message
+
+    def test_negative_far_rejected(self):
+        bad_row = {**REAL_ROW, "builtfar": "-2.5"}
+        result = transform_pluto_chunk([bad_row])
+        assert result.error_count == 1
+        assert "builtfar" in result.dlq_records[0].error_message
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 13. TestDeadLetterQueue
+# ─────────────────────────────────────────────────────────────────────────────
+
+class TestDeadLetterQueue:
+
+    def test_invalid_bbl_records_in_dlq(self):
+        bad_row = {**REAL_ROW, "bbl": ""}
+        result = transform_pluto_chunk([bad_row])
+        assert len(result.dlq_records) == 1
+        dlq = result.dlq_records[0]
+        assert dlq.error_type == "INVALID_BBL"
+        assert dlq.bbl is None
+        assert dlq.raw_payload["bbl"] == ""
+
+    def test_valid_records_do_not_produce_dlq_entries(self):
+        result = transform_pluto_chunk([REAL_ROW])
+        assert len(result.dlq_records) == 0
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 14. TestStringInterning
+# ─────────────────────────────────────────────────────────────────────────────
+
+class TestStringInterning:
+
+    def test_interns_identical_strings(self):
+        from pipelines.pluto.transform import _clean_intern_str
+        s1 = _clean_intern_str("MN")
+        s2 = _clean_intern_str(" MN ")
+        assert s1 is s2  # Identical memory address pointer
+
