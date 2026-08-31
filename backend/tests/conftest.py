@@ -33,9 +33,18 @@ class InMemoryAsyncRedis:
     async def get(self, key: str) -> str | None:
         return self._data.get(str(key))
 
+    async def mget(self, keys: list[str] | tuple[str, ...] | str, *args: str) -> list[str | None]:
+        if isinstance(keys, (list, tuple)):
+            all_keys = list(keys)
+        else:
+            all_keys = [keys]
+        all_keys.extend(args)
+        return [self._data.get(str(k)) for k in all_keys]
+
     async def set(self, key: str, value: str, ex: int | None = None) -> bool:
         self._data[str(key)] = str(value)
         return True
+
 
     async def delete(self, *keys: str) -> int:
         count = 0
@@ -79,6 +88,9 @@ async def async_client() -> AsyncGenerator[AsyncClient, None]:
     import app.models.email_verification  # noqa: F401
     import app.models.password_reset  # noqa: F401
     import app.models.user  # noqa: F401
+    import app.models.property  # noqa: F401
+    import app.models.pipeline_dlq  # noqa: F401
+    import app.models.pipeline_checkpoint  # noqa: F401
 
     # Disable rate-limiting during tests
     limiter.enabled = False
