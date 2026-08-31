@@ -10,13 +10,17 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse, ORJSONResponse
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
+
 from app.config import settings
 from app.core.limiter import limiter
+from app.core.middleware import ServerTimingMiddleware
 from app.database import Base, engine
+
 from app.redis import init_redis, close_redis
 from app.exceptions.handlers import (
     AccountLockedError,
@@ -30,7 +34,9 @@ from app.exceptions.handlers import (
     invalid_reset_token_handler,
     invalid_verification_token_handler,
 )
-from app.routers import auth, health, users
+
+from app.routers import analytics, auth, dlq, health, properties, users
+
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -83,10 +89,19 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
 # Attach the rate-limiter to the app so it's accessible from route decorators.
 app.state.limiter = limiter
 
+# ── Response Compression (Gzip payloads > 1KB) ──────────────────────────────
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+# ── W3C Server-Timing Observability ─────────────────────────────────────────
+app.add_middleware(ServerTimingMiddleware)
+
 # ── CORS (allow the Vite dev server) ──────────────────────────────────────────
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
@@ -122,3 +137,6 @@ app.add_exception_handler(
 app.include_router(health.router, prefix="/api")
 app.include_router(auth.router, prefix="/api/auth")
 app.include_router(users.router, prefix="/api/users")
+app.include_router(properties.router, prefix="/api")
+app.include_router(analytics.router, prefix="/api")
+app.include_router(dlq.router, prefix="/api")
