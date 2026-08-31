@@ -1,4 +1,4 @@
-﻿"""
+"""
 run_pipeline.py - Manual end-to-end pipeline runner.
 
 Usage (from the backend/ directory):
@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from pipelines.pluto.extract import ExtractionError, extract_pluto_chunks
 from pipelines.pluto.transform import transform_pluto_chunk
-from pipelines.pluto.load import load_pluto_chunk, LoadResult
+from pipelines.pluto.load import load_pluto_chunk, load_dlq_chunk, LoadResult
 
 logging.basicConfig(
     level=logging.INFO,
@@ -70,6 +70,8 @@ async def run(
     total_errors   = 0
     total_inserted = 0
     total_updated  = 0
+    total_bypassed = 0
+    total_dlq      = 0
     total_load_err = 0
     chunks_done    = 0
     first_record   = None
@@ -107,24 +109,30 @@ async def run(
 
             # --- LOAD ---
             l_result = LoadResult()
-            if not dry_run and session and t_result.clean_records:
-                l_result = await load_pluto_chunk(session, t_result.clean_records)
-                total_inserted += l_result.inserted
-                total_updated  += l_result.updated
-                total_load_err += l_result.error_count
+            if not dry_run and session:
+                if t_result.clean_records:
+                    l_result = await load_pluto_chunk(session, t_result.clean_records)
+                    total_inserted += l_result.inserted
+                    total_updated  += l_result.updated
+                    total_bypassed += l_result.bypassed
+                    total_load_err += l_result.error_count
+
+                if t_result.dlq_records:
+                    persisted_dlq = await load_dlq_chunk(session, t_result.dlq_records)
+                    total_dlq += persisted_dlq
 
             chunk_time = time.perf_counter() - chunk_start
             chunks_done += 1
 
             log.info(
                 "Chunk %3d | raw=%6d | clean=%6d | skip=%d"
-                + (" | ins=%6d | upd=%6d" if not dry_run else "")
+                + (" | ins=%6d | upd=%6d | byp=%6d" if not dry_run else "")
                 + " | %.2fs",
                 chunk_index,
                 len(raw_chunk),
                 len(t_result.clean_records),
                 t_result.skipped_count,
-                *([l_result.inserted, l_result.updated] if not dry_run else []),
+                *([l_result.inserted, l_result.updated, l_result.bypassed] if not dry_run else []),
                 chunk_time,
             )
 
@@ -147,7 +155,10 @@ async def run(
     if not dry_run:
         print(f"  DB rows inserted    : {total_inserted:>10,}")
         print(f"  DB rows updated     : {total_updated:>10,}")
+        print(f"  DB rows bypassed    : {total_bypassed:>10,}  (Zero-write unchanged)")
+        print(f"  DB DLQ quarantined  : {total_dlq:>10,}  (Saved to pipeline_dlq)")
         print(f"  DB write errors     : {total_load_err:>10,}")
+
     print(f"  Data quality        : {(total_clean / total_raw * 100) if total_raw else 0:>9.3f}%")
     print(f"  Total time          : {total_time:>9.2f}s")
     print(f"  Throughput          : {int(total_raw / total_time):>10,} rows/sec")
