@@ -10,7 +10,7 @@ export default function Hero({ onSignInClick }) {
     <section className="relative min-h-screen overflow-hidden">
       {/* ── Full-bleed skyline background ── */}
       <img
-        src="/city-skyline.png"
+        src="https://github.com/user-attachments/assets/aa922a9c-c320-4787-a6ae-76099c5fb6e3"
         alt=""
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom select-none"
       />
