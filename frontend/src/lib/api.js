@@ -49,7 +49,7 @@ export async function apiFetch(endpoint, options = {}) {
   // If the response is not OK (2xx), throw an error with the detail
   if (!response.ok) {
     const errorMessage = data?.detail || response.statusText || "An unexpected error occurred.";
-    throw new Error(typeof errorMessage === 'string' ? errorMessage : JSON.stringify(errorMessage));
+    throw new Error(typeof errorMessage === "string" ? errorMessage : JSON.stringify(errorMessage));
   }
 
   return data;
@@ -57,7 +57,9 @@ export async function apiFetch(endpoint, options = {}) {
 
 export const api = {
   get: (endpoint, options = {}) => apiFetch(endpoint, { ...options, method: "GET" }),
-  post: (endpoint, body, options = {}) => apiFetch(endpoint, { ...options, method: "POST", body: JSON.stringify(body) }),
-  patch: (endpoint, body, options = {}) => apiFetch(endpoint, { ...options, method: "PATCH", body: JSON.stringify(body) }),
+  post: (endpoint, body, options = {}) =>
+    apiFetch(endpoint, { ...options, method: "POST", body: JSON.stringify(body) }),
+  patch: (endpoint, body, options = {}) =>
+    apiFetch(endpoint, { ...options, method: "PATCH", body: JSON.stringify(body) }),
   delete: (endpoint, options = {}) => apiFetch(endpoint, { ...options, method: "DELETE" }),
 };

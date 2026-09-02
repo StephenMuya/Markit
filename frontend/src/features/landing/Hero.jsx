@@ -7,7 +7,7 @@ const BrandScroller = lazy(() => import("./BrandScroller"));
 
 export default function Hero({ onSignInClick }) {
   const [heroBackgroundSrc, setHeroBackgroundSrc] = useState(
-    "https://github.com/user-attachments/assets/aa922a9c-c320-4787-a6ae-76099c5fb6e3",
+    "https://github.com/user-attachments/assets/aa922a9c-c320-4787-a6ae-76099c5fb6e3"
   );
 
   return (

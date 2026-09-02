@@ -59,17 +59,28 @@ function LinkedInIcon() {
 function NodePattern() {
   // Node positions inside a 500×800 canvas
   const nodes = [
-    { x: 50,  y: 120, r: 3   },
+    { x: 50, y: 120, r: 3 },
     { x: 175, y: 240, r: 4.5 },
-    { x: 300, y: 160, r: 3   },
+    { x: 300, y: 160, r: 3 },
     { x: 400, y: 304, r: 3.5 },
-    { x: 90,  y: 440, r: 4   },
+    { x: 90, y: 440, r: 4 },
     { x: 275, y: 400, r: 5.5 },
-    { x: 190, y: 608, r: 3   },
+    { x: 190, y: 608, r: 3 },
     { x: 350, y: 560, r: 3.5 },
   ];
   const edges = [
-    [0,1],[1,2],[2,3],[1,4],[2,5],[4,5],[5,3],[4,6],[5,7],[0,4],[6,7],[3,7],
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [1, 4],
+    [2, 5],
+    [4, 5],
+    [5, 3],
+    [4, 6],
+    [5, 7],
+    [0, 4],
+    [6, 7],
+    [3, 7],
   ];
   return (
     <svg
@@ -85,7 +96,7 @@ function NodePattern() {
         </pattern>
         {/* Radial fade — pattern fades toward the right edge */}
         <radialGradient id="ndp-fade" cx="25%" cy="50%" r="65%" gradientUnits="objectBoundingBox">
-          <stop offset="0%"   stopColor="white" stopOpacity="1" />
+          <stop offset="0%" stopColor="white" stopOpacity="1" />
           <stop offset="100%" stopColor="white" stopOpacity="0" />
         </radialGradient>
         <mask id="ndp-mask">
@@ -105,8 +116,22 @@ function NodePattern() {
 
       {/* Pulse rings on two prominent nodes */}
       <g mask="url(#ndp-mask)">
-        <circle cx={175} cy={240} r={12} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="2" />
-        <circle cx={275} cy={400} r={16} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="2" />
+        <circle
+          cx={175}
+          cy={240}
+          r={12}
+          fill="none"
+          stroke="rgba(255,255,255,0.4)"
+          strokeWidth="2"
+        />
+        <circle
+          cx={275}
+          cy={400}
+          r={16}
+          fill="none"
+          stroke="rgba(255,255,255,0.4)"
+          strokeWidth="2"
+        />
       </g>
 
       {/* Node fills */}
@@ -266,8 +291,7 @@ export default function SignIn({ onClose }) {
               panelIsFlipped ? "lg:translate-x-full" : "lg:translate-x-0"
             }`}
             style={{
-              background:
-                "linear-gradient(160deg,#18181b 0%,#111111 55%,#09090b 100%)",
+              background: "linear-gradient(160deg,#18181b 0%,#111111 55%,#09090b 100%)",
             }}
           >
             {/* Dot-grid + node/connection pattern */}
