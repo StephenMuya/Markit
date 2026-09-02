@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useState } from "react";
 import Navbar from "../navigation/Navbar";
 import HeroContent from "./HeroContent";
 
@@ -6,12 +6,17 @@ const SocialProof = lazy(() => import("./SocialProof"));
 const BrandScroller = lazy(() => import("./BrandScroller"));
 
 export default function Hero({ onSignInClick }) {
+  const [heroBackgroundSrc, setHeroBackgroundSrc] = useState(
+    "https://github.com/user-attachments/assets/aa922a9c-c320-4787-a6ae-76099c5fb6e3",
+  );
+
   return (
     <section className="relative min-h-screen overflow-hidden">
       {/* ── Full-bleed skyline background ── */}
       <img
-        src="https://github.com/user-attachments/assets/aa922a9c-c320-4787-a6ae-76099c5fb6e3"
+        src={heroBackgroundSrc}
         alt=""
+        onError={() => setHeroBackgroundSrc("/city-skyline.png")}
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom select-none"
       />
 
