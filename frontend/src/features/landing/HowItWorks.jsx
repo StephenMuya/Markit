@@ -36,14 +36,18 @@ export default function HowItWorks() {
   });
 
   return (
-    <section className="relative overflow-hidden bg-zinc-950 py-24 text-white" ref={sectionRef}>
+    <section
+      id="pipeline"
+      className="relative overflow-hidden bg-zinc-950 py-24 text-white"
+      ref={sectionRef}
+    >
       <SectionBackdrop variant="process" />
       <div className="w-full px-6 lg:px-12">
         <div className="relative mx-auto w-full max-w-[120rem]">
-          {/* Section tag — matches Infrastructure & UseCases */}
-          <div data-fade data-delay="0" style={f(0)} className="mb-16 text-center">
+          {/* Section tag */}
+          <div data-fade data-delay="0" style={f()} className="mb-16 text-center">
             <span className="text-sm font-bold tracking-widest text-zinc-500 uppercase">
-              How It Works
+              The Municipal Pipeline
             </span>
           </div>
 
@@ -52,7 +56,7 @@ export default function HowItWorks() {
             <header
               data-fade
               data-delay="0"
-              style={f(0)}
+              style={f()}
               className="group relative flex flex-col items-center justify-center overflow-hidden rounded-[2.5rem] border border-white/5 bg-white/[0.02] p-10 hover:bg-white/[0.03] lg:col-start-1 lg:row-start-1 lg:p-14"
             >
               <img
@@ -66,18 +70,18 @@ export default function HowItWorks() {
                 <h2
                   data-fade
                   data-delay="120"
-                  style={f(120)}
+                  style={f()}
                   className="text-[clamp(2.5rem,6vw,8rem)] leading-none font-semibold tracking-tighter whitespace-nowrap uppercase"
                 >
-                  The Pipeline
+                  MapPLUTO ETL
                 </h2>
                 <p
                   data-fade
                   data-delay="260"
-                  style={f(260)}
-                  className="mt-4 text-3xl tracking-wide whitespace-nowrap text-zinc-400"
+                  style={f()}
+                  className="mt-4 text-2xl tracking-wide text-zinc-400 md:text-3xl"
                 >
-                  From raw fragments to structured insights.
+                  From 857,000 raw municipal rows to sub-millisecond intelligence.
                 </p>
               </div>
             </header>
@@ -86,7 +90,7 @@ export default function HowItWorks() {
             <article
               data-fade
               data-delay="150"
-              style={f(150)}
+              style={f()}
               className="group relative flex flex-col justify-end overflow-hidden rounded-[2.5rem] border border-white/5 bg-white/[0.02] p-10 hover:bg-white/[0.03] lg:col-start-1 lg:row-start-2 lg:p-14"
             >
               <img
@@ -99,27 +103,28 @@ export default function HowItWorks() {
               <div
                 data-fade
                 data-delay="300"
-                style={f(300)}
+                style={f()}
                 className="relative z-10 text-base font-semibold tracking-tight text-zinc-500 uppercase"
               >
-                01 / Ingest
+                01 / Streaming Ingest
               </div>
               <h3
                 data-fade
                 data-delay="400"
-                style={f(400)}
+                style={f()}
                 className="relative z-10 mt-3 text-3xl font-semibold tracking-tight text-white lg:text-4xl"
               >
-                The Scraping Engine
+                Zero-Disk Release Auditing
               </h3>
               <p
                 data-fade
                 data-delay="520"
-                style={f(520)}
+                style={f()}
                 className="relative z-10 mt-4 text-lg leading-relaxed text-zinc-400"
               >
-                We scan and scrape raw, real-time property listings from over 120+ major CRE
-                platforms and fragmented real estate sites simultaneously.
+                Direct streaming ingestion of official NYC DCP MapPLUTO archives with SHA-256
+                integrity verification, stream state checkpointing, and null-byte/BOM sanitization
+                without intermediate uncompressed disk bloat.
               </p>
             </article>
 
@@ -127,7 +132,7 @@ export default function HowItWorks() {
             <article
               data-fade
               data-delay="100"
-              style={f(100)}
+              style={f()}
               className="group relative flex flex-col justify-end overflow-hidden rounded-[2.5rem] border border-white/5 bg-white/[0.02] p-10 hover:bg-white/[0.03] lg:col-start-2 lg:row-start-1 lg:p-14"
             >
               <img
@@ -140,27 +145,28 @@ export default function HowItWorks() {
               <div
                 data-fade
                 data-delay="250"
-                style={f(250)}
+                style={f()}
                 className="relative z-10 text-base font-semibold tracking-tight text-zinc-500 uppercase"
               >
-                02 / Clean &amp; Categorize
+                02 / Validate &amp; Quarantine
               </div>
               <h3
                 data-fade
                 data-delay="370"
-                style={f(370)}
+                style={f()}
                 className="relative z-10 mt-3 text-3xl font-semibold tracking-tight text-white lg:text-4xl"
               >
-                The Processing Engine
+                Pydantic V2 &amp; DLQ Isolation
               </h3>
               <p
                 data-fade
                 data-delay="490"
-                style={f(490)}
+                style={f()}
                 className="relative z-10 mt-4 text-lg leading-relaxed text-zinc-400"
               >
-                Our engine automatically normalizes text, strips duplicates, and parses messy
-                details into structured categories tailored for agents, buyers, and investors.
+                Rust-backed schema validation checking 33 core MapPLUTO attributes, domain
+                invariants (10-digit BBLs, land use codes 01–11), BLAKE2b cryptographic row
+                hashing, and automated Dead-Letter Queue (DLQ) quarantine for corrupt records.
               </p>
             </article>
 
@@ -168,7 +174,7 @@ export default function HowItWorks() {
             <article
               data-fade
               data-delay="250"
-              style={f(250)}
+              style={f()}
               className="group relative flex flex-col justify-end overflow-hidden rounded-[2.5rem] border border-white/5 bg-white/[0.02] p-10 hover:bg-white/[0.03] lg:col-start-2 lg:row-start-2 lg:p-14"
             >
               <img
@@ -181,27 +187,28 @@ export default function HowItWorks() {
               <div
                 data-fade
                 data-delay="400"
-                style={f(400)}
+                style={f()}
                 className="relative z-10 text-base font-semibold tracking-tight text-zinc-500 uppercase"
               >
-                03 / Deliver
+                03 / High-Speed Staging
               </div>
               <h3
                 data-fade
                 data-delay="520"
-                style={f(520)}
+                style={f()}
                 className="relative z-10 mt-3 text-3xl font-semibold tracking-tight text-white lg:text-4xl"
               >
-                The Dashboard Experience
+                Partitioning &amp; Keyset Cursors
               </h3>
               <p
                 data-fade
                 data-delay="640"
-                style={f(640)}
+                style={f()}
                 className="relative z-10 mt-4 text-lg leading-relaxed text-zinc-400"
               >
-                The finalized data lands directly in your unified, lightning-fast dashboard, ready
-                for you to filter, analyze, and act on instantly.
+                PostgreSQL UNLOGGED staging, declarative borough partitioning across all 5
+                boroughs, Redis cache-aside with pipelined MGET, and sub-millisecond O(1) keyset
+                cursor exploration for infinite scroll and complex map queries.
               </p>
             </article>
           </div>

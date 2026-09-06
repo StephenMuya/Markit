@@ -36,7 +36,11 @@ export default function Infrastructure() {
   });
 
   return (
-    <section className="relative overflow-hidden bg-zinc-950 py-24 text-white" ref={sectionRef}>
+    <section
+      id="infrastructure"
+      className="relative overflow-hidden bg-zinc-950 py-24 text-white"
+      ref={sectionRef}
+    >
       <SectionBackdrop variant="infrastructure" />
       <div className="mx-auto w-full max-w-[120rem] px-6 lg:px-12">
         {/* Section Header */}
@@ -47,7 +51,7 @@ export default function Infrastructure() {
             style={f()}
             className="text-xs font-bold tracking-widest text-zinc-500 uppercase lg:text-sm"
           >
-            Infrastructure
+            Engineering Architecture
           </h2>
           <p
             data-fade
@@ -55,7 +59,7 @@ export default function Infrastructure() {
             style={f()}
             className="mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl lg:text-5xl"
           >
-            Built for speed. Powered by scale.
+            Built for 857,000+ parcels. Powered by scale.
           </p>
           <p
             data-fade
@@ -63,15 +67,15 @@ export default function Infrastructure() {
             style={f()}
             className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400 lg:text-xl"
           >
-            We handle the heavy lifting of data engineering so you can focus on closing deals. Here
-            is what is running under the hood.
+            We handle the heavy lifting of spatial partitioning, keyset cursor pagination, and
+            pipelined caching so municipal data queries return in milliseconds.
           </p>
         </header>
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* ── ROW 1 ── */}
-          {/* Card 1: Daily Automated Syncs (8 cols) */}
+          {/* Card 1: Declarative Borough Partitioning (8 cols) */}
           <article
             data-fade
             data-delay="0"
@@ -87,23 +91,24 @@ export default function Infrastructure() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
                 </span>
                 <span className="text-xs font-semibold tracking-wide uppercase">
-                  Live Sync Active
+                  Partition Pruning Active
                 </span>
               </div>
             </div>
 
             <div className="relative z-10">
               <h3 className="text-xl font-semibold tracking-tight text-white lg:text-2xl">
-                Daily Automated Syncs
+                Borough-Partitioned PostgreSQL
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400 lg:text-base">
-                The market never sleeps, and neither do our scrapers. Our database syncs every 24
-                hours, ensuring you are never looking at stale comps or ghost listings.
+                Declarative table partitioning across Manhattan, Brooklyn, Queens, Bronx, and
+                Staten Island. Spatial and categorical queries automatically isolate the target
+                partition, eliminating full table scans across 857,000+ rows.
               </p>
             </div>
           </article>
 
-          {/* Card 2: One-Click Exports (4 cols) */}
+          {/* Card 2: Keyset Pagination (4 cols) */}
           <article
             data-fade
             data-delay="100"
@@ -124,28 +129,28 @@ export default function Infrastructure() {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+                    d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12"
                   />
                 </svg>
               </div>
               <div className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-bold tracking-widest text-zinc-300 shadow-inner">
-                .CSV
+                O(1)
               </div>
             </div>
 
             <div className="relative z-10">
               <h3 className="text-lg font-semibold tracking-tight text-white lg:text-xl">
-                One-Click Exports
+                Keyset Cursor Pagination
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Need the raw data? Export any filtered search directly to CSV or Excel instantly for
-                your own custom modeling.
+                URL-safe Base64 opaque cursor tokens with composite index inequality seeks. Zero
+                OFFSET N degradation at any depth across the municipal catalog.
               </p>
             </div>
           </article>
 
           {/* ── ROW 2 ── */}
-          {/* Card 3: Webhooks (4 cols) */}
+          {/* Card 3: Pipelined Batch MGET (4 cols) */}
           <article
             data-fade
             data-delay="0"
@@ -170,16 +175,16 @@ export default function Infrastructure() {
             </div>
             <div className="relative z-10">
               <h3 className="text-lg font-semibold tracking-tight text-white lg:text-xl">
-                Real-Time Webhooks
+                Pipelined Batch MGET
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Push live market events directly to your CRM or Slack channels the moment a matching
-                property hits the wire.
+                Vectorized POST /api/v1/properties/batch querying up to 100 tax lots in a single
+                Redis round-trip with automatic PostgreSQL fallback.
               </p>
             </div>
           </article>
 
-          {/* Card 4: Geo-Spatial Indexing (4 cols) */}
+          {/* Card 4: Cryptographic ETag Caching (4 cols) */}
           <article
             data-fade
             data-delay="100"
@@ -198,32 +203,32 @@ export default function Infrastructure() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"
+                  d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
                 />
               </svg>
             </div>
             <div className="relative z-10">
               <h3 className="text-lg font-semibold tracking-tight text-white lg:text-xl">
-                Geo-Spatial Indexing
+                ETag &amp; 304 Caching
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                We map everything. Run complex radius searches, custom polygon bounds, and zoning
-                overlays with millisecond latency.
+                BLAKE2b 64-character deterministic row_hash validation returning HTTP 304 Not
+                Modified with 0-byte payloads on unchanged parcels.
               </p>
             </div>
           </article>
 
-          {/* Card 5: Duplicate Detection (4 cols) */}
+          {/* Card 5: Dead-Letter Queue Quarantine (4 cols) */}
           <article
             data-fade
             data-delay="200"
             style={f()}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] p-6 transition-all hover:bg-white/[0.03] lg:col-span-4 lg:p-8"
           >
-            <div className="absolute -right-16 -bottom-16 h-48 w-48 rounded-full bg-zinc-500/10 blur-3xl transition-all duration-700 group-hover:bg-zinc-400/20"></div>
+            <div className="absolute -right-16 -bottom-16 h-48 w-48 rounded-full bg-rose-500/10 blur-3xl transition-all duration-700 group-hover:bg-rose-500/20"></div>
             <div className="relative z-10 mb-8 flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900 shadow-inner">
               <svg
-                className="h-5 w-5 text-zinc-300"
+                className="h-5 w-5 text-rose-400"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth="1.5"
@@ -232,23 +237,23 @@ export default function Infrastructure() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
+                  d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"
                 />
               </svg>
             </div>
             <div className="relative z-10">
               <h3 className="text-lg font-semibold tracking-tight text-white lg:text-xl">
-                Duplicate Detection
+                DLQ Quarantine Sink
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Our AI automatically flags and merges listings posted by multiple brokers, giving
-                you a single source of truth.
+                Automated quarantine pipeline isolating malformed BBL records with reason codes,
+                preserving 100% data integrity without halting ingestion.
               </p>
             </div>
           </article>
 
           {/* ── ROW 3 ── */}
-          {/* Card 6: Historical Archiving (3 cols) */}
+          {/* Card 6: Fast pg_class Count (3 cols) */}
           <article
             data-fade
             data-delay="0"
@@ -266,22 +271,22 @@ export default function Infrastructure() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
+                  d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"
                 />
               </svg>
             </div>
             <div className="relative z-10">
               <h3 className="text-lg font-semibold tracking-tight text-white">
-                Historical Archiving
+                0.05ms Fast Counts
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                We save the data others delete. Access years of historical pricing and
-                time-on-market trends.
+                Instant cardinality via pg_class.reltuples on unfiltered catalog queries without
+                expensive sequential table counting.
               </p>
             </div>
           </article>
 
-          {/* Card 7: LLC Unmasking (3 cols) */}
+          {/* Card 7: W3C Server-Timing (3 cols) */}
           <article
             data-fade
             data-delay="100"
@@ -300,19 +305,22 @@ export default function Infrastructure() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
                 />
               </svg>
             </div>
             <div className="relative z-10">
-              <h3 className="text-lg font-semibold tracking-tight text-white">LLC Unmasking</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-white">
+                Server-Timing Metrics
+              </h3>
               <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                Our engine pierces corporate veils, linking properties to true owners.
+                Sub-millisecond W3C Server-Timing headers exposing DB query, Redis cache, and
+                compression latency in DevTools.
               </p>
             </div>
           </article>
 
-          {/* Card 8: Developer API (6 cols) */}
+          {/* Card 8: Developer REST API (6 cols) */}
           <article
             data-fade
             data-delay="200"
@@ -326,42 +334,49 @@ export default function Infrastructure() {
                 <div className="h-2.5 w-2.5 rounded-full border border-red-500/50 bg-red-500/20"></div>
                 <div className="h-2.5 w-2.5 rounded-full border border-amber-500/50 bg-amber-500/20"></div>
                 <div className="h-2.5 w-2.5 rounded-full border border-emerald-500/50 bg-emerald-500/20"></div>
-                <span className="ml-2 text-[10px] text-zinc-500">api_response.json</span>
+                <span className="ml-2 text-[10px] text-zinc-500">
+                  GET /api/v1/properties/1000010001
+                </span>
               </div>
               <div className="text-zinc-300">
                 <div>
-                  <span className="text-pink-400">&quot;property&quot;</span>: {"{"}
+                  <span className="text-pink-400">&quot;bbl&quot;</span>:{" "}
+                  <span className="text-blue-400">&quot;1000010001&quot;</span>,
                 </div>
                 <div className="pl-4">
-                  <span className="text-pink-400">&quot;id&quot;</span>:{" "}
-                  <span className="text-blue-400">&quot;mkt_98237&quot;</span>,
+                  <span className="text-pink-400">&quot;borough&quot;</span>:{" "}
+                  <span className="text-blue-400">&quot;MN&quot;</span>,
                 </div>
                 <div className="pl-4">
-                  <span className="text-pink-400">&quot;price&quot;</span>:{" "}
-                  <span className="text-emerald-400">4500000</span>,
+                  <span className="text-pink-400">&quot;assesstot&quot;</span>:{" "}
+                  <span className="text-emerald-400">124500000.0</span>,
                 </div>
                 <div className="pl-4">
-                  <span className="text-pink-400">&quot;cap_rate&quot;</span>:{" "}
-                  <span className="text-emerald-400">0.058</span>,
+                  <span className="text-pink-400">&quot;builtfar&quot;</span>:{" "}
+                  <span className="text-emerald-400">14.28</span>,
                 </div>
-                <div>{"}"}</div>
+                <div className="pl-4">
+                  <span className="text-pink-400">&quot;row_hash&quot;</span>:{" "}
+                  <span className="text-blue-400">&quot;b4a2e8c9...&quot;</span>
+                </div>
               </div>
             </div>
 
             <div className="relative z-10 flex flex-col justify-between md:flex-row md:items-end">
               <div className="max-w-md">
                 <h3 className="text-lg font-semibold tracking-tight text-white lg:text-xl">
-                  Developer API
+                  FastAPI REST Engine
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                  Plug our normalized CRE data directly into your own tools.
+                  High-throughput OpenAPI 3.1 endpoints with Pydantic V2 validation and GZip
+                  compression.
                 </p>
               </div>
             </div>
           </article>
 
           {/* ── ROW 4 ── */}
-          {/* Card 9: Elastic Scaling (7 cols) */}
+          {/* Card 9: Zero-Disk Streaming (7 cols) */}
           <article
             data-fade
             data-delay="0"
@@ -371,26 +386,26 @@ export default function Infrastructure() {
             <div className="absolute -top-24 -left-24 h-56 w-56 rounded-full bg-orange-500/10 blur-3xl transition-all duration-700 group-hover:bg-orange-500/20"></div>
 
             <div className="relative z-10 mb-8 flex space-x-2">
-              {[1, 2, 3, 4].map((i) => (
+              {[1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className={`h-10 w-5 rounded-full border border-orange-500/30 bg-orange-500/10 shadow-[0_0_10px_rgba(249,115,22,0.15)] ${i === 4 ? "animate-pulse border-orange-400/50 bg-orange-400/30" : ""}`}
+                  className={`h-10 w-5 rounded-full border border-orange-500/30 bg-orange-500/10 shadow-[0_0_10px_rgba(249,115,22,0.15)] ${i === 5 ? "animate-pulse border-orange-400/50 bg-orange-400/30" : ""}`}
                 ></div>
               ))}
             </div>
 
             <div className="relative z-10">
               <h3 className="text-xl font-semibold tracking-tight text-white lg:text-2xl">
-                Elastic Scaling
+                Zero-Disk Streaming &amp; Binary COPY
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400 lg:text-base">
-                Built on Kubernetes for limitless horizontal scaling. We handle massive market data
-                spikes and heavy API pulls seamlessly without ever throttling your endpoints.
+                Ingests compressed municipal zip files chunk-by-chunk directly into memory,
+                performing bulk PostgreSQL UNLOGGED staging with binary COPY at 10,000+ rows/sec.
               </p>
             </div>
           </article>
 
-          {/* Card 10: Bank-Grade Security (5 cols) */}
+          {/* Card 10: Enterprise Security (5 cols) */}
           <article
             data-fade
             data-delay="100"
@@ -416,17 +431,17 @@ export default function Infrastructure() {
                 </svg>
               </div>
               <div className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-bold tracking-widest text-zinc-400 uppercase shadow-inner">
-                SOC 2 Type II
+                JWT + SlowAPI
               </div>
             </div>
 
             <div className="relative z-10">
               <h3 className="text-lg font-semibold tracking-tight text-white lg:text-xl">
-                Bank-Grade Security
+                Hardened API Security
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Enterprise-level encryption for all saved searches, user models, and proprietary
-                data pipelines. Your competitive edge remains securely yours.
+                HttpOnly cookie JWT rotation, Redis-backed sliding-window rate limiting, and strict
+                CORS origin validation protecting the intelligence layer.
               </p>
             </div>
           </article>
