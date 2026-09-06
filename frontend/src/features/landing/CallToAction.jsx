@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import SectionBackdrop from "./SectionBackdrop";
 
 export default function CallToAction({ onSignInClick }) {
@@ -22,27 +23,30 @@ export default function CallToAction({ onSignInClick }) {
       <div className="relative z-10 mx-auto max-w-5xl px-6">
         <h2 className="text-5xl font-semibold tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl">
           <span className="animate-gradient-slide block bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-[length:200%_auto] bg-clip-text pb-2 text-transparent">
-            Stop searching.
+            Stop guessing.
           </span>
           <span className="animate-gradient-slide block bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-400 bg-[length:200%_auto] bg-clip-text text-transparent">
-            Start analyzing.
+            Start analyzing NYC lots.
           </span>
         </h2>
         <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-zinc-400 sm:text-xl lg:text-2xl">
-          Join the investors, agents, and buyers who are already leveraging Markit&apos;s structured
-          data engine to find the signal in the noise.
+          Join the developers, institutional investors, and urban planners leveraging Markit&apos;s
+          MapPLUTO data engine to discover zoning air rights and analyze municipal valuations.
         </p>
 
         <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+          <Link
+            to="/search"
+            className="flex w-full items-center justify-center rounded-full bg-white px-8 py-4 text-base font-bold tracking-wide text-zinc-950 transition-all hover:scale-105 hover:bg-zinc-200 active:scale-95 sm:w-auto"
+          >
+            Explore Tax Lots Now
+          </Link>
           <button
             type="button"
             onClick={onSignInClick}
-            className="flex w-full items-center justify-center rounded-full bg-white px-8 py-4 text-base font-bold tracking-wide text-zinc-950 transition-all hover:scale-105 hover:bg-zinc-200 active:scale-95 sm:w-auto"
+            className="flex w-full items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-4 text-base font-semibold tracking-wide text-white backdrop-blur-md transition-all hover:bg-white/10 active:scale-95 sm:w-auto"
           >
-            Get Early Access
-          </button>
-          <button className="flex w-full items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-4 text-base font-semibold tracking-wide text-white backdrop-blur-md transition-all hover:bg-white/10 active:scale-95 sm:w-auto">
-            View Data Sources
+            Sign In for Saved Searches
           </button>
         </div>
       </div>
