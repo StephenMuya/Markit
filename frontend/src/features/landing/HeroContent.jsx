@@ -17,7 +17,6 @@ import MunicipalStats from "./MunicipalStats";
 export default function HeroContent() {
   return (
     <div className="grid h-full w-full grid-cols-12 grid-rows-12 gap-1.5 sm:gap-2 lg:gap-2.5">
-
       {/* ── Bento Cell 1: Lower Manhattan Panorama + Heading + CTA ──
           Mobile: full-width, 7 rows tall
           Desktop: 7 cols × 12 rows (full height, left side) */}
@@ -36,8 +35,7 @@ export default function HeroContent() {
         {/* Content: Heading + CTA — centered vertically, padded horizontally */}
         <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-8 lg:px-10">
           <h1 className="font-display max-w-5xl text-left text-5xl font-bold tracking-tight text-white uppercase sm:text-6xl md:text-7xl lg:text-8xl">
-            SEE THROUGH THE NOISE OF{" "}
-            <span className="text-sky-400">NYC REAL ESTATE.</span>
+            SEE THROUGH THE NOISE OF <span className="text-sky-400">NYC REAL ESTATE.</span>
           </h1>
           <div className="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row">
             <Link
@@ -94,23 +92,27 @@ export default function HeroContent() {
 
         {/* Content: Sub-heading — centered within this cell, with large opening and closing quotes */}
         <div className="absolute inset-0 flex items-center justify-start px-6 sm:px-8 lg:px-8">
-          <div className="font-display text-lg font-normal leading-relaxed text-zinc-100 sm:text-xl lg:text-2xl">
+          <div className="font-display text-lg leading-relaxed font-normal text-zinc-100 sm:text-xl lg:text-2xl">
             {/* Opening pull-quote mark — large bold serif, boxy by character form */}
-            <span className="font-display text-7xl font-black leading-none text-sky-400 float-left mr-2 mt-1 lg:text-8xl" aria-hidden="true">
+            <span
+              className="font-display float-left mt-1 mr-2 text-7xl leading-none font-black text-sky-400 lg:text-8xl"
+              aria-hidden="true"
+            >
               &#8220;
             </span>
-            Look past clunky government portals, obscure zoning codes, and
-            fragmented spreadsheets. Instantly surface hidden air rights,
-            pinpoint underbuilt lots, and evaluate the true development
-            feasibility of NYC tax lots in seconds.
+            Look past clunky government portals, obscure zoning codes, and fragmented spreadsheets.
+            Instantly surface hidden air rights, pinpoint underbuilt lots, and evaluate the true
+            development feasibility of NYC tax lots in seconds.
             {/* Closing pull-quote mark */}
-            <span className="font-display text-7xl font-black leading-none text-sky-400 float-right ml-2 mb-1 lg:text-8xl" aria-hidden="true">
+            <span
+              className="font-display float-right mb-1 ml-2 text-7xl leading-none font-black text-sky-400 lg:text-8xl"
+              aria-hidden="true"
+            >
               &#8221;
             </span>
           </div>
         </div>
       </div>
-
     </div>
   );
 }

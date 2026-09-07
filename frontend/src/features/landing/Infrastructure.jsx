@@ -101,9 +101,9 @@ export default function Infrastructure() {
                 Borough-Partitioned PostgreSQL
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400 lg:text-base">
-                Declarative table partitioning across Manhattan, Brooklyn, Queens, Bronx, and
-                Staten Island. Spatial and categorical queries automatically isolate the target
-                partition, eliminating full table scans across 857,000+ rows.
+                Declarative table partitioning across Manhattan, Brooklyn, Queens, Bronx, and Staten
+                Island. Spatial and categorical queries automatically isolate the target partition,
+                eliminating full table scans across 857,000+ rows.
               </p>
             </div>
           </article>

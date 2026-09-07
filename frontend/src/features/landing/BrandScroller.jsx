@@ -9,7 +9,7 @@ export default function BrandScroller() {
     >
       <h2
         id="trusted-brands-heading"
-        className="mb-3 text-center text-xs font-bold tracking-widest text-zinc-400 font-display"
+        className="font-display mb-3 text-center text-xs font-bold tracking-widest text-zinc-400"
       >
         Powered by official NYC open data &amp; planning infrastructure
       </h2>
@@ -18,7 +18,7 @@ export default function BrandScroller() {
           {[...trustedBrands, ...trustedBrands].map((brand, i) => (
             <li
               key={`${brand}-${i}`}
-              className="font-display inline-block text-2xl font-bold whitespace-nowrap bg-gradient-to-r from-white to-sky-400 bg-clip-text text-transparent transition hover:from-sky-200 hover:to-sky-400"
+              className="font-display inline-block bg-gradient-to-r from-white to-sky-400 bg-clip-text text-2xl font-bold whitespace-nowrap text-transparent transition hover:from-sky-200 hover:to-sky-400"
             >
               {brand}
             </li>

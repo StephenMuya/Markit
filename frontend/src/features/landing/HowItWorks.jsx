@@ -165,8 +165,8 @@ export default function HowItWorks() {
                 className="relative z-10 mt-4 text-lg leading-relaxed text-zinc-400"
               >
                 Rust-backed schema validation checking 33 core MapPLUTO attributes, domain
-                invariants (10-digit BBLs, land use codes 01–11), BLAKE2b cryptographic row
-                hashing, and automated Dead-Letter Queue (DLQ) quarantine for corrupt records.
+                invariants (10-digit BBLs, land use codes 01–11), BLAKE2b cryptographic row hashing,
+                and automated Dead-Letter Queue (DLQ) quarantine for corrupt records.
               </p>
             </article>
 
@@ -206,9 +206,9 @@ export default function HowItWorks() {
                 style={f()}
                 className="relative z-10 mt-4 text-lg leading-relaxed text-zinc-400"
               >
-                PostgreSQL UNLOGGED staging, declarative borough partitioning across all 5
-                boroughs, Redis cache-aside with pipelined MGET, and sub-millisecond O(1) keyset
-                cursor exploration for infinite scroll and complex map queries.
+                PostgreSQL UNLOGGED staging, declarative borough partitioning across all 5 boroughs,
+                Redis cache-aside with pipelined MGET, and sub-millisecond O(1) keyset cursor
+                exploration for infinite scroll and complex map queries.
               </p>
             </article>
           </div>

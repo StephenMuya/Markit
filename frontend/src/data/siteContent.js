@@ -50,8 +50,8 @@ export const landUseCategories = {
   "07": "Transportation & Utility",
   "08": "Public Facilities & Institutions",
   "09": "Open Space & Outdoor Recreation",
-  "10": "Parking Facilities",
-  "11": "Vacant Land",
+  10: "Parking Facilities",
+  11: "Vacant Land",
 };
 
 export const faqItems = [
