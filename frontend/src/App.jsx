@@ -39,7 +39,7 @@ const router = createBrowserRouter([
               </Suspense>
             ),
           },
-        ]
+        ],
       },
       {
         path: "/signin",

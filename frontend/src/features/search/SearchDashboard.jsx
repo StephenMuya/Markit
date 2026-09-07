@@ -222,7 +222,7 @@ export default function SearchDashboard() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-xs font-semibold text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
               Live MapPLUTO Intelligence
             </div>
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -233,11 +233,11 @@ export default function SearchDashboard() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-            <span className="rounded bg-white/5 px-2.5 py-1 border border-white/10">
+          <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
+            <span className="rounded border border-white/10 bg-white/5 px-2.5 py-1">
               $O(1)$ Keyset Engine
             </span>
-            <span className="rounded bg-white/5 px-2.5 py-1 border border-white/10">
+            <span className="rounded border border-white/10 bg-white/5 px-2.5 py-1">
               ETag 304 Caching
             </span>
           </div>
@@ -252,7 +252,10 @@ export default function SearchDashboard() {
       )}
 
       {/* Citywide Telemetry Summary Cards */}
-      <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Citywide Overview">
+      <section
+        className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3"
+        aria-label="Citywide Overview"
+      >
         <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 backdrop-blur-sm">
           <div className="text-xs font-bold tracking-wider text-zinc-500 uppercase">
             Total NYC Tax Lots
@@ -290,7 +293,10 @@ export default function SearchDashboard() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {/* Borough Filter */}
           <div>
-            <label htmlFor="borough-select" className="block text-xs font-bold tracking-wider text-zinc-400 uppercase">
+            <label
+              htmlFor="borough-select"
+              className="block text-xs font-bold tracking-wider text-zinc-400 uppercase"
+            >
               Borough
             </label>
             <select
@@ -310,7 +316,10 @@ export default function SearchDashboard() {
 
           {/* Land Use Category Filter */}
           <div>
-            <label htmlFor="landuse-select" className="block text-xs font-bold tracking-wider text-zinc-400 uppercase">
+            <label
+              htmlFor="landuse-select"
+              className="block text-xs font-bold tracking-wider text-zinc-400 uppercase"
+            >
               Land Use
             </label>
             <select
@@ -330,7 +339,10 @@ export default function SearchDashboard() {
 
           {/* Address Substring Search */}
           <div>
-            <label htmlFor="address-input" className="block text-xs font-bold tracking-wider text-zinc-400 uppercase">
+            <label
+              htmlFor="address-input"
+              className="block text-xs font-bold tracking-wider text-zinc-400 uppercase"
+            >
               Street Address
             </label>
             <input
@@ -345,7 +357,10 @@ export default function SearchDashboard() {
 
           {/* Min Assessed Value */}
           <div>
-            <label htmlFor="min-assessed-select" className="block text-xs font-bold tracking-wider text-zinc-400 uppercase">
+            <label
+              htmlFor="min-assessed-select"
+              className="block text-xs font-bold tracking-wider text-zinc-400 uppercase"
+            >
               Min Assessed Value
             </label>
             <select
@@ -364,7 +379,10 @@ export default function SearchDashboard() {
 
           {/* Sort Control */}
           <div>
-            <label htmlFor="sort-select" className="block text-xs font-bold tracking-wider text-zinc-400 uppercase">
+            <label
+              htmlFor="sort-select"
+              className="block text-xs font-bold tracking-wider text-zinc-400 uppercase"
+            >
               Sort By
             </label>
             <div className="mt-1.5 flex gap-1">
@@ -413,7 +431,7 @@ export default function SearchDashboard() {
                 <tr>
                   <td colSpan="8" className="p-8 text-center text-zinc-400">
                     <div className="flex items-center justify-center gap-2">
-                      <div className="h-4 w-4 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin"></div>
+                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent"></div>
                       <span>Querying MapPLUTO partitioned catalog...</span>
                     </div>
                   </td>
@@ -445,7 +463,7 @@ export default function SearchDashboard() {
                     <td className="px-5 py-3.5 text-xs text-zinc-300">
                       {landUseCategories[prop.landuse] || `Category ${prop.landuse || "--"}`}
                     </td>
-                    <td className="px-5 py-3.5 text-zinc-400 font-mono">
+                    <td className="px-5 py-3.5 font-mono text-zinc-400">
                       {prop.yearbuilt > 0 ? prop.yearbuilt : "N/A"}
                     </td>
                     <td className="px-5 py-3.5 font-mono font-semibold text-white">
@@ -476,7 +494,7 @@ export default function SearchDashboard() {
               type="button"
               disabled={cursorHistory.length === 0 || loading}
               onClick={handlePrevPage}
-              className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
+              className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
             >
               ← Previous Page
             </button>
@@ -484,7 +502,7 @@ export default function SearchDashboard() {
               type="button"
               disabled={!nextCursor || loading}
               onClick={handleNextPage}
-              className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-400 transition hover:bg-emerald-500/20 disabled:opacity-30 disabled:cursor-not-allowed"
+              className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-400 transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-30"
             >
               Next Page (Keyset) →
             </button>
@@ -505,7 +523,7 @@ export default function SearchDashboard() {
                 <div className="font-mono text-xs font-bold text-emerald-400">
                   BBL {selectedProperty.bbl}
                 </div>
-                <h3 className="text-xl font-bold text-white mt-1">
+                <h3 className="mt-1 text-xl font-bold text-white">
                   {selectedProperty.address || "NYC Tax Lot"}
                 </h3>
               </div>
@@ -520,39 +538,39 @@ export default function SearchDashboard() {
 
             <div className="mt-4 grid grid-cols-2 gap-4 text-xs">
               <div className="rounded-lg bg-zinc-800/60 p-3">
-                <span className="text-zinc-500 uppercase tracking-wider block">Borough</span>
-                <span className="text-base font-semibold text-white mt-1 block">
+                <span className="block tracking-wider text-zinc-500 uppercase">Borough</span>
+                <span className="mt-1 block text-base font-semibold text-white">
                   {boroughs.find((b) => b.code === selectedProperty.borough)?.fullName ||
                     selectedProperty.borough}
                 </span>
               </div>
               <div className="rounded-lg bg-zinc-800/60 p-3">
-                <span className="text-zinc-500 uppercase tracking-wider block">Building Class</span>
-                <span className="text-base font-semibold text-white mt-1 block">
+                <span className="block tracking-wider text-zinc-500 uppercase">Building Class</span>
+                <span className="mt-1 block text-base font-semibold text-white">
                   {selectedProperty.bldgclass || "N/A"}
                 </span>
               </div>
               <div className="rounded-lg bg-zinc-800/60 p-3">
-                <span className="text-zinc-500 uppercase tracking-wider block">Assessed Value</span>
-                <span className="text-base font-semibold text-emerald-400 mt-1 block font-mono">
+                <span className="block tracking-wider text-zinc-500 uppercase">Assessed Value</span>
+                <span className="mt-1 block font-mono text-base font-semibold text-emerald-400">
                   {formatCurrency(selectedProperty.assesstot)}
                 </span>
               </div>
               <div className="rounded-lg bg-zinc-800/60 p-3">
-                <span className="text-zinc-500 uppercase tracking-wider block">Gross Area</span>
-                <span className="text-base font-semibold text-white mt-1 block font-mono">
+                <span className="block tracking-wider text-zinc-500 uppercase">Gross Area</span>
+                <span className="mt-1 block font-mono text-base font-semibold text-white">
                   {formatNumber(selectedProperty.bldgarea)} sqft
                 </span>
               </div>
               <div className="rounded-lg bg-zinc-800/60 p-3">
-                <span className="text-zinc-500 uppercase tracking-wider block">Built FAR</span>
-                <span className="text-base font-semibold text-blue-400 mt-1 block font-mono">
+                <span className="block tracking-wider text-zinc-500 uppercase">Built FAR</span>
+                <span className="mt-1 block font-mono text-base font-semibold text-blue-400">
                   {selectedProperty.builtfar || "0.00"}
                 </span>
               </div>
               <div className="rounded-lg bg-zinc-800/60 p-3">
-                <span className="text-zinc-500 uppercase tracking-wider block">Year Built</span>
-                <span className="text-base font-semibold text-white mt-1 block font-mono">
+                <span className="block tracking-wider text-zinc-500 uppercase">Year Built</span>
+                <span className="mt-1 block font-mono text-base font-semibold text-white">
                   {selectedProperty.yearbuilt || "N/A"}
                 </span>
               </div>
