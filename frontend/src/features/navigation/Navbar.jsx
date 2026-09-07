@@ -4,7 +4,7 @@ import { navigationContent } from "../../data/siteContent";
 
 export default function Navbar({ onSignInClick }) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pt-5 sm:px-6">
+    <div className="mx-auto w-full max-w-6xl px-4 pt-2 sm:px-6">
       <header className="flex items-center justify-between rounded-2xl border border-white/20 bg-transparent px-5 py-3 sm:px-6">
 
         {/* Markit wordmark */}
@@ -43,7 +43,7 @@ export default function Navbar({ onSignInClick }) {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            className="rounded-xl border border-sky-400/60 bg-sky-400/10 px-4 py-2 text-sm font-bold text-sky-400 shadow-sm transition hover:bg-sky-400 hover:border-sky-400 hover:text-[#060e22]"
+            className="rounded-xl border border-sky-400/60 bg-sky-400/10 px-4 py-2 text-sm font-bold text-sky-400 shadow-sm transition hover:bg-sky-400 hover:border-sky-400 hover:text-white"
             onClick={onSignInClick}
           >
             Sign In
