@@ -89,7 +89,7 @@ export default function CoreCapabilities() {
             data-fade
             data-delay="120"
             style={f()}
-            className="font-display mt-5 text-3xl font-bold tracking-tight text-white uppercase sm:text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.08]"
+            className="font-display mt-5 text-3xl leading-[1.08] font-bold tracking-tight text-white uppercase sm:text-4xl md:text-5xl lg:text-[3.25rem]"
           >
             ALGORITHMIC PROPERTY INTELLIGENCE FOR{" "}
             <span className="bg-gradient-to-r from-sky-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">
@@ -118,14 +118,22 @@ export default function CoreCapabilities() {
             data-fade
             data-delay="100"
             style={f()}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-400/25 bg-[#060e22]/65 p-6 shadow-2xl shadow-blue-950/40 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-sky-500/10 sm:p-8"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-400/25 bg-[#060e22]/75 shadow-2xl shadow-blue-950/40 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-sky-500/10"
           >
-            {/* Top Row: Icon & Category Badge */}
-            <div>
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-500/15 text-sky-300 shadow-md shadow-sky-500/20">
+            {/* Header Image Container: Hosting Heading & Subheading */}
+            <div className="relative h-60 w-full overflow-hidden border-b border-white/10 sm:h-64 lg:h-72">
+              <img
+                src="/capability-air-rights.jpg"
+                alt="NYC Air Rights and Supertall Cantilever Architecture"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/65 to-black/35" />
+
+              {/* Floating Top Badge & Icon */}
+              <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-950/70 text-sky-300 shadow-md shadow-sky-500/20 backdrop-blur-md">
                   <svg
-                    className="h-6 w-6"
+                    className="h-5 w-5"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -134,7 +142,6 @@ export default function CoreCapabilities() {
                     strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    {/* Tower building with ascending air-rights envelope */}
                     <path d="M4 22h16" />
                     <path d="M7 22V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v13" />
                     <path d="M10 11h4" />
@@ -144,21 +151,27 @@ export default function CoreCapabilities() {
                     <path d="m9 4 3-3 3 3" stroke="#38bdf8" strokeWidth="2.5" />
                   </svg>
                 </div>
-                <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-[11px] font-bold tracking-wider text-sky-300 uppercase">
+                <span className="rounded-full border border-sky-400/40 bg-sky-950/80 px-3 py-1 text-[10px] font-bold tracking-wider text-sky-300 uppercase backdrop-blur-md shadow-sm">
                   Unused FAR Clearance
                 </span>
               </div>
 
-              <h3 className="font-display mt-5 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                Air Rights &amp; TDR Clearance
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300 sm:text-[15px]">
-                Detect unbuilt zoning envelopes and transferable development rights across adjacent
-                parcels without manual deed examinations or archaic title attorney delays.
-              </p>
+              {/* Bottom Content within Image Container: Heading + Subheading */}
+              <div className="absolute right-0 bottom-0 left-0 p-5 sm:p-6">
+                <h3 className="font-display text-xl font-bold tracking-tight text-white drop-shadow sm:text-2xl">
+                  Air Rights &amp; TDR Clearance
+                </h3>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-200 sm:text-sm">
+                  Detect unbuilt zoning envelopes and transferable development rights across adjacent
+                  parcels without manual deed examinations or title attorney delays.
+                </p>
+              </div>
+            </div>
 
+            {/* Lower Card Body */}
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-7">
               {/* Interactive Micro-Preview: Live FAR Gauge */}
-              <div className="mt-6 rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/80 to-[#091b3e]/60 p-4.5 shadow-lg shadow-sky-950/40 backdrop-blur-md">
+              <div className="rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/80 to-[#091b3e]/60 p-4.5 shadow-lg shadow-sky-950/40 backdrop-blur-md">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-mono font-bold text-zinc-400">BBL 1-00841-0012</span>
                   <span className="flex items-center gap-1.5 font-semibold text-sky-300">
@@ -175,9 +188,7 @@ export default function CoreCapabilities() {
                   </div>
                   <div className="mt-2 h-3.5 w-full overflow-hidden rounded-full bg-blue-950/80 p-0.5 ring-1 ring-white/10">
                     <div className="flex h-full w-full rounded-full">
-                      {/* Built portion */}
                       <div className="h-full w-[24%] rounded-l-full bg-zinc-400" title="Built FAR 24%" />
-                      {/* Air rights surplus portion */}
                       <div
                         className="h-full w-[76%] rounded-r-full bg-gradient-to-r from-sky-400 via-sky-300 to-blue-400 shadow-[0_0_12px_rgba(56,189,248,0.6)]"
                         title="Unused Air Rights 76%"
@@ -202,19 +213,19 @@ export default function CoreCapabilities() {
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Bottom Capabilities Tags */}
-            <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs">
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                Zoning Lot Mergers
-              </span>
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                Landmark TDR Transfers
-              </span>
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                Receiving Parcel Screening
-              </span>
+              {/* Bottom Capabilities Tags */}
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs">
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  Zoning Lot Mergers
+                </span>
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  Landmark TDR Transfers
+                </span>
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  Receiving Parcel Screening
+                </span>
+              </div>
             </div>
           </article>
 
@@ -225,14 +236,22 @@ export default function CoreCapabilities() {
             data-fade
             data-delay="200"
             style={f()}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-400/25 bg-[#060e22]/65 p-6 shadow-2xl shadow-blue-950/40 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-sky-500/10 sm:p-8"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-400/25 bg-[#060e22]/75 shadow-2xl shadow-blue-950/40 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-sky-500/10"
           >
-            {/* Top Row: Icon & Category Badge */}
-            <div>
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-500/15 text-sky-300 shadow-md shadow-sky-500/20">
+            {/* Header Image Container: Hosting Heading & Subheading */}
+            <div className="relative h-60 w-full overflow-hidden border-b border-white/10 sm:h-64 lg:h-72">
+              <img
+                src="/capability-assemblage.jpg"
+                alt="New York City Avenue Corner Contiguous Buildings Aerial"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/65 to-black/35" />
+
+              {/* Floating Top Badge & Icon */}
+              <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-950/70 text-sky-300 shadow-md shadow-sky-500/20 backdrop-blur-md">
                   <svg
-                    className="h-6 w-6"
+                    className="h-5 w-5"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -241,7 +260,6 @@ export default function CoreCapabilities() {
                     strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    {/* Multi-parcel assemblage grid / connector */}
                     <rect x="3" y="3" width="7" height="7" rx="1" />
                     <rect x="14" y="3" width="7" height="7" rx="1" />
                     <rect x="3" y="14" width="7" height="7" rx="1" />
@@ -251,22 +269,27 @@ export default function CoreCapabilities() {
                     <path d="M17.5 10v4" stroke="#38bdf8" strokeWidth="2" />
                   </svg>
                 </div>
-                <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-[11px] font-bold tracking-wider text-sky-300 uppercase">
+                <span className="rounded-full border border-sky-400/40 bg-sky-950/80 px-3 py-1 text-[10px] font-bold tracking-wider text-sky-300 uppercase backdrop-blur-md shadow-sm">
                   Multi-Parcel Clustering
                 </span>
               </div>
 
-              <h3 className="font-display mt-5 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                Underbuilt Assemblage Analysis
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300 sm:text-[15px]">
-                Scan contiguous tax lots operating significantly beneath zoning capacity to pinpoint
-                assemblage candidates and model consolidated blockface development yields.
-              </p>
+              {/* Bottom Content within Image Container: Heading + Subheading */}
+              <div className="absolute right-0 bottom-0 left-0 p-5 sm:p-6">
+                <h3 className="font-display text-xl font-bold tracking-tight text-white drop-shadow sm:text-2xl">
+                  Underbuilt Assemblage Analysis
+                </h3>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-200 sm:text-sm">
+                  Scan contiguous tax lots operating significantly beneath zoning capacity to pinpoint
+                  assemblage candidates and model consolidated blockface development yields.
+                </p>
+              </div>
+            </div>
 
+            {/* Lower Card Body */}
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-7">
               {/* Interactive Micro-Preview: Assemblage Simulator */}
-              <div className="mt-6 rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/80 to-[#091b3e]/60 p-4.5 shadow-lg shadow-sky-950/40 backdrop-blur-md">
-                {/* Toggle Controls */}
+              <div className="rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/80 to-[#091b3e]/60 p-4.5 shadow-lg shadow-sky-950/40 backdrop-blur-md">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
                     Blockface Assemblage Model
@@ -297,7 +320,6 @@ export default function CoreCapabilities() {
                   </div>
                 </div>
 
-                {/* Dynamic Content Based on Toggle */}
                 {assemblageView === "assembled" ? (
                   <div className="mt-4 space-y-3">
                     <div className="grid grid-cols-3 gap-2 text-center text-xs">
@@ -346,19 +368,19 @@ export default function CoreCapabilities() {
                   </div>
                 )}
               </div>
-            </div>
 
-            {/* Bottom Capabilities Tags */}
-            <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs">
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                Contiguous BBL Clustering
-              </span>
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                Blockface Aggregation
-              </span>
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                Corner Lot Premiums
-              </span>
+              {/* Bottom Capabilities Tags */}
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs">
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  Contiguous BBL Clustering
+                </span>
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  Blockface Aggregation
+                </span>
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  Corner Lot Premiums
+                </span>
+              </div>
             </div>
           </article>
 
@@ -369,14 +391,22 @@ export default function CoreCapabilities() {
             data-fade
             data-delay="300"
             style={f()}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-400/25 bg-[#060e22]/65 p-6 shadow-2xl shadow-blue-950/40 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-sky-500/10 sm:p-8"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-400/25 bg-[#060e22]/75 shadow-2xl shadow-blue-950/40 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-sky-500/10"
           >
-            {/* Top Row: Icon & Category Badge */}
-            <div>
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-500/15 text-sky-300 shadow-md shadow-sky-500/20">
+            {/* Header Image Container: Hosting Heading & Subheading */}
+            <div className="relative h-60 w-full overflow-hidden border-b border-white/10 sm:h-64 lg:h-72">
+              <img
+                src="/capability-zoning.jpg"
+                alt="Midtown Manhattan Stepped Skyscraper Zoning Setbacks"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/65 to-black/35" />
+
+              {/* Floating Top Badge & Icon */}
+              <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-950/70 text-sky-300 shadow-md shadow-sky-500/20 backdrop-blur-md">
                   <svg
-                    className="h-6 w-6"
+                    className="h-5 w-5"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -385,7 +415,6 @@ export default function CoreCapabilities() {
                     strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    {/* Compass / Blueprint calibrated ruler */}
                     <circle cx="12" cy="12" r="9" />
                     <path d="M12 3v4" stroke="#38bdf8" strokeWidth="2.5" />
                     <path d="M12 17v4" stroke="#38bdf8" strokeWidth="2.5" />
@@ -395,22 +424,27 @@ export default function CoreCapabilities() {
                     <circle cx="12" cy="12" r="2" fill="currentColor" />
                   </svg>
                 </div>
-                <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-[11px] font-bold tracking-wider text-sky-300 uppercase">
+                <span className="rounded-full border border-sky-400/40 bg-sky-950/80 px-3 py-1 text-[10px] font-bold tracking-wider text-sky-300 uppercase backdrop-blur-md shadow-sm">
                   33-Attribute Rules Engine
                 </span>
               </div>
 
-              <h3 className="font-display mt-5 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                Zoning &amp; FAR Clearance
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300 sm:text-[15px]">
-                Instant programmatic clearance across NYC contextual zoning codes, special purpose
-                districts, and bulk regulations without manual PDF cross-referencing.
-              </p>
+              {/* Bottom Content within Image Container: Heading + Subheading */}
+              <div className="absolute right-0 bottom-0 left-0 p-5 sm:p-6">
+                <h3 className="font-display text-xl font-bold tracking-tight text-white drop-shadow sm:text-2xl">
+                  Zoning &amp; FAR Clearance
+                </h3>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-200 sm:text-sm">
+                  Instant programmatic clearance across NYC contextual zoning codes, special purpose
+                  districts, and bulk regulations without manual PDF cross-referencing.
+                </p>
+              </div>
+            </div>
 
+            {/* Lower Card Body */}
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-7">
               {/* Interactive Micro-Preview: Zoning Matrix Inspector */}
-              <div className="mt-6 rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/80 to-[#091b3e]/60 p-4.5 shadow-lg shadow-sky-950/40 backdrop-blur-md">
-                {/* Sub-Tabs */}
+              <div className="rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/80 to-[#091b3e]/60 p-4.5 shadow-lg shadow-sky-950/40 backdrop-blur-md">
                 <div className="flex gap-2 border-b border-sky-400/20 pb-3 text-xs">
                   <button
                     type="button"
@@ -447,7 +481,6 @@ export default function CoreCapabilities() {
                   </button>
                 </div>
 
-                {/* Matrix Detail Display */}
                 <div className="mt-3 space-y-2 text-xs">
                   {zoningTab === "commercial" && (
                     <>
@@ -515,19 +548,19 @@ export default function CoreCapabilities() {
                   </span>
                 </div>
               </div>
-            </div>
 
-            {/* Bottom Capabilities Tags */}
-            <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs">
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                Special District Overlays
-              </span>
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                Height Factor Compliance
-              </span>
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                MIH Density Bonus
-              </span>
+              {/* Bottom Capabilities Tags */}
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs">
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  Special District Overlays
+                </span>
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  Height Factor Compliance
+                </span>
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  MIH Density Bonus
+                </span>
+              </div>
             </div>
           </article>
 
@@ -538,14 +571,22 @@ export default function CoreCapabilities() {
             data-fade
             data-delay="400"
             style={f()}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-400/25 bg-[#060e22]/65 p-6 shadow-2xl shadow-blue-950/40 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-sky-500/10 sm:p-8"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-400/25 bg-[#060e22]/75 shadow-2xl shadow-blue-950/40 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-sky-500/10"
           >
-            {/* Top Row: Icon & Category Badge */}
-            <div>
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-500/15 text-sky-300 shadow-md shadow-sky-500/20">
+            {/* Header Image Container: Hosting Heading & Subheading */}
+            <div className="relative h-60 w-full overflow-hidden border-b border-white/10 sm:h-64 lg:h-72">
+              <img
+                src="/capability-due-diligence.jpg"
+                alt="Manhattan Municipal Building Institutional Civic Architecture"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/65 to-black/35" />
+
+              {/* Floating Top Badge & Icon */}
+              <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-950/70 text-sky-300 shadow-md shadow-sky-500/20 backdrop-blur-md">
                   <svg
-                    className="h-6 w-6"
+                    className="h-5 w-5"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -554,28 +595,32 @@ export default function CoreCapabilities() {
                     strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    {/* Shield with audit verification checkmark */}
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     <path d="m9 12 2 2 4-4" stroke="#38bdf8" strokeWidth="2.5" />
                   </svg>
                 </div>
-                <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-[11px] font-bold tracking-wider text-sky-300 uppercase">
+                <span className="rounded-full border border-sky-400/40 bg-sky-950/80 px-3 py-1 text-[10px] font-bold tracking-wider text-sky-300 uppercase backdrop-blur-md shadow-sm">
                   Multi-Agency Cross-Index
                 </span>
               </div>
 
-              <h3 className="font-display mt-5 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                Audit-Grade Due Diligence
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300 sm:text-[15px]">
-                Instant cross-referencing of DOB active violations, ACRIS deed encumbrances, LPC
-                landmark boundaries, and FEMA flood hazard layers in one audit-ready dossier.
-              </p>
+              {/* Bottom Content within Image Container: Heading + Subheading */}
+              <div className="absolute right-0 bottom-0 left-0 p-5 sm:p-6">
+                <h3 className="font-display text-xl font-bold tracking-tight text-white drop-shadow sm:text-2xl">
+                  Audit-Grade Due Diligence
+                </h3>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-200 sm:text-sm">
+                  Instant cross-referencing of DOB active violations, ACRIS deed encumbrances, LPC
+                  landmark boundaries, and FEMA flood hazard layers in one audit-ready dossier.
+                </p>
+              </div>
+            </div>
 
+            {/* Lower Card Body */}
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-7">
               {/* Interactive Micro-Preview: 4-Source Verification Grid */}
-              <div className="mt-6 rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/80 to-[#091b3e]/60 p-4.5 shadow-lg shadow-sky-950/40 backdrop-blur-md">
+              <div className="rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/80 to-[#091b3e]/60 p-4.5 shadow-lg shadow-sky-950/40 backdrop-blur-md">
                 <div className="space-y-2 text-xs">
-                  {/* DOB Verification */}
                   <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#060e22]/60 px-3 py-2">
                     <div className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full bg-emerald-400" />
@@ -584,7 +629,6 @@ export default function CoreCapabilities() {
                     <span className="font-mono text-zinc-300">0 Active Stop-Work Orders</span>
                   </div>
 
-                  {/* ACRIS Verification */}
                   <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#060e22]/60 px-3 py-2">
                     <div className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full bg-emerald-400" />
@@ -593,7 +637,6 @@ export default function CoreCapabilities() {
                     <span className="font-mono text-zinc-300">Fee Simple • Clear Chain</span>
                   </div>
 
-                  {/* LPC Landmark Boundaries */}
                   <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#060e22]/60 px-3 py-2">
                     <div className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full bg-emerald-400" />
@@ -602,7 +645,6 @@ export default function CoreCapabilities() {
                     <span className="font-mono text-zinc-300">Non-Landmark Status</span>
                   </div>
 
-                  {/* FEMA Flood Hazard */}
                   <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#060e22]/60 px-3 py-2">
                     <div className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full bg-sky-400" />
@@ -617,19 +659,19 @@ export default function CoreCapabilities() {
                   <span className="font-mono text-sky-300">SHA-256 Audit Stamped</span>
                 </div>
               </div>
-            </div>
 
-            {/* Bottom Capabilities Tags */}
-            <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs">
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                DOB Violations Search
-              </span>
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                ACRIS Conveyance Audit
-              </span>
-              <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
-                FEMA 100/500-Year Map
-              </span>
+              {/* Bottom Capabilities Tags */}
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs">
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  DOB Violations Search
+                </span>
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  ACRIS Conveyance Audit
+                </span>
+                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-zinc-300">
+                  FEMA 100/500-Year Map
+                </span>
+              </div>
             </div>
           </article>
         </div>
