@@ -46,36 +46,15 @@ export default function CoreCapabilities() {
   const cards = [
     {
       id: 0,
-      badge: "Unused FAR Clearance",
       title: "Air Rights & TDR Clearance",
       subtitle:
         "Detect unbuilt zoning envelopes and transferable development rights across adjacent parcels without title attorney delays.",
       image: "/capability-air-rights.jpg",
       alt: "NYC Air Rights and Supertall Cantilever Architecture",
-      icon: (
-        <svg
-          className="h-4.5 w-4.5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M4 22h16" />
-          <path d="M7 22V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v13" />
-          <path d="M10 11h4" />
-          <path d="M10 15h4" />
-          <path d="M10 19h4" />
-          <path d="M12 2v5" stroke="#38bdf8" strokeWidth="2.5" />
-          <path d="m9 4 3-3 3 3" stroke="#38bdf8" strokeWidth="2.5" />
-        </svg>
-      ),
       backContent: (
         <div className="flex h-full flex-col justify-between text-xs">
           <div>
-            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2.5">
+            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2">
               <span className="text-[11px] font-bold tracking-wider text-sky-300 uppercase">
                 Air Rights Engine
               </span>
@@ -85,8 +64,8 @@ export default function CoreCapabilities() {
             </div>
 
             {/* Interactive Live FAR Gauge */}
-            <div className="mt-3.5 rounded-xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/90 to-[#091b3e]/60 p-3.5 shadow-md shadow-sky-950/40 backdrop-blur-md">
-              <div className="flex items-center justify-between text-[11px]">
+            <div className="mt-3 rounded-xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/90 to-[#091b3e]/60 p-3 shadow-md shadow-sky-950/40 backdrop-blur-md">
+              <div className="flex items-center justify-between text-[10px]">
                 <span className="text-zinc-300">Zoning Code</span>
                 <span className="flex items-center gap-1 font-semibold text-sky-300">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" />
@@ -94,12 +73,12 @@ export default function CoreCapabilities() {
                 </span>
               </div>
 
-              <div className="mt-3">
-                <div className="flex justify-between text-[10px] font-semibold">
-                  <span className="text-zinc-300">Built FAR: 2.4 (21.6K)</span>
+              <div className="mt-2">
+                <div className="flex justify-between text-[9px] font-semibold">
+                  <span className="text-zinc-300">Built: 2.4 (21.6K)</span>
                   <span className="text-sky-300">Max: 10.0 (90K)</span>
                 </div>
-                <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-blue-950/80 p-0.5 ring-1 ring-white/10">
+                <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-blue-950/80 p-0.5 ring-1 ring-white/10">
                   <div className="flex h-full w-full rounded-full">
                     <div className="h-full w-[24%] rounded-l-full bg-zinc-400" />
                     <div className="h-full w-[76%] rounded-r-full bg-gradient-to-r from-sky-400 to-blue-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]" />
@@ -107,42 +86,42 @@ export default function CoreCapabilities() {
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-sky-400/20 pt-2.5 text-[11px]">
+              <div className="mt-2.5 flex items-center justify-between border-t border-sky-400/20 pt-2 text-[10px]">
                 <div>
-                  <span className="block text-[10px] text-zinc-400">Transferable Surplus</span>
-                  <span className="font-mono text-sm font-bold text-white">
-                    +68,400 <span className="text-[10px] font-sans text-sky-400">sq ft</span>
+                  <span className="block text-[9px] text-zinc-400">Transferable Surplus</span>
+                  <span className="font-mono text-xs font-bold text-white">
+                    +68,400 <span className="text-[9px] font-sans text-sky-400">sq ft</span>
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="block text-[10px] text-zinc-400">ZLM Status</span>
-                  <span className="rounded border border-sky-400/30 bg-sky-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-200">
+                  <span className="block text-[9px] text-zinc-400">ZLM Status</span>
+                  <span className="rounded border border-sky-400/30 bg-sky-400/15 px-1.5 py-0.5 text-[9px] font-semibold text-sky-200">
                     Lot 14 Cleared
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-3 space-y-1.5 text-[11px]">
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2.5 py-1.5">
+            <div className="mt-2.5 space-y-1 text-[10px]">
+              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
                 <span className="text-zinc-300">Receiving Site Envelope:</span>
                 <span className="font-semibold text-emerald-400">Within Height Limit</span>
               </div>
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2.5 py-1.5">
+              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
                 <span className="text-zinc-300">Landmark TDR Ratio:</span>
                 <span className="font-mono text-sky-300">1:1 Standard DCP</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/10 pt-2.5 text-[10px]">
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+          <div className="mt-2.5 flex flex-wrap gap-1 border-t border-white/10 pt-2 text-[9px]">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               Zoning Lot Mergers
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               Landmark TDR
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               Receiving Sites
             </span>
           </div>
@@ -151,40 +130,19 @@ export default function CoreCapabilities() {
     },
     {
       id: 1,
-      badge: "Multi-Parcel Clustering",
       title: "Underbuilt Assemblage Analysis",
       subtitle:
         "Scan contiguous tax lots operating significantly beneath zoning capacity to model consolidated blockface development yields.",
       image: "/capability-assemblage.jpg",
       alt: "New York City Avenue Corner Contiguous Buildings Aerial",
-      icon: (
-        <svg
-          className="h-4.5 w-4.5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="3" width="7" height="7" rx="1" />
-          <rect x="14" y="3" width="7" height="7" rx="1" />
-          <rect x="3" y="14" width="7" height="7" rx="1" />
-          <path d="M14 14h7v7h-7z" stroke="#38bdf8" strokeWidth="2.5" />
-          <path d="M10 6.5h4" stroke="#38bdf8" strokeWidth="2" />
-          <path d="M6.5 10v4" stroke="#38bdf8" strokeWidth="2" />
-          <path d="M17.5 10v4" stroke="#38bdf8" strokeWidth="2" />
-        </svg>
-      ),
       backContent: (
         <div className="flex h-full flex-col justify-between text-xs">
           <div>
-            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2.5">
+            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2">
               <span className="text-[11px] font-bold tracking-wider text-sky-300 uppercase">
                 Assemblage Model
               </span>
-              <div className="flex rounded-md border border-sky-400/30 bg-[#060e22]/70 p-0.5 text-[10px]">
+              <div className="flex rounded-md border border-sky-400/30 bg-[#060e22]/70 p-0.5 text-[9px]">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -217,61 +175,61 @@ export default function CoreCapabilities() {
             </div>
 
             {assemblageView === "assembled" ? (
-              <div className="mt-3.5 space-y-2.5">
-                <div className="grid grid-cols-3 gap-1.5 text-center text-[10px]">
-                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 p-1.5">
+              <div className="mt-3 space-y-2">
+                <div className="grid grid-cols-3 gap-1 text-center text-[9px]">
+                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 p-1">
                     <span className="block text-sky-200">Lot 18</span>
                     <span className="font-bold text-white">50 ft</span>
                     <span className="text-sky-300">1.8 FAR</span>
                   </div>
-                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 p-1.5">
+                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 p-1">
                     <span className="block text-sky-200">Lot 20</span>
                     <span className="font-bold text-white">50 ft</span>
                     <span className="text-sky-300">2.1 FAR</span>
                   </div>
-                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 p-1.5">
+                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 p-1">
                     <span className="block text-sky-200">Lot 22</span>
                     <span className="font-bold text-white">50 ft</span>
                     <span className="text-sky-300">1.6 FAR</span>
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-sky-400/40 bg-sky-400/10 p-2.5 text-[11px]">
+                <div className="rounded-xl border border-sky-400/40 bg-sky-400/10 p-2 text-[10px]">
                   <div className="flex justify-between font-semibold">
                     <span className="text-zinc-300">Combined Frontage:</span>
                     <span className="text-white">150 ft Blockface</span>
                   </div>
-                  <div className="mt-1 flex justify-between font-semibold">
+                  <div className="mt-0.5 flex justify-between font-semibold">
                     <span className="text-zinc-300">Assembled Capacity:</span>
                     <span className="font-bold text-sky-300">187.5K sq ft (10.0 FAR)</span>
                   </div>
-                  <div className="mt-1 flex justify-between font-semibold">
+                  <div className="mt-0.5 flex justify-between font-semibold">
                     <span className="text-zinc-300">Yield Multiplier:</span>
-                    <span className="font-bold text-emerald-400">+3.8x Development Scale</span>
+                    <span className="font-bold text-emerald-400">+3.8x Yield Multiple</span>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="mt-3.5 space-y-1.5 rounded-xl border border-white/10 bg-white/5 p-2.5 text-[11px] text-zinc-300">
+              <div className="mt-3 space-y-1 rounded-xl border border-white/10 bg-white/5 p-2 text-[10px] text-zinc-300">
                 <p className="leading-relaxed">
                   Standalone parcels restricted by individual lot width constraints and setback rules.
                 </p>
-                <div className="flex justify-between pt-1 font-semibold text-zinc-400 text-[10px]">
+                <div className="flex justify-between pt-0.5 font-semibold text-zinc-400 text-[9px]">
                   <span>Avg Area: 6,250 sq ft</span>
-                  <span>Avg Built FAR: 1.83</span>
+                  <span>Avg FAR: 1.83</span>
                 </div>
               </div>
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/10 pt-2.5 text-[10px]">
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+          <div className="mt-2.5 flex flex-wrap gap-1 border-t border-white/10 pt-2 text-[9px]">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               BBL Clustering
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               Blockface Assembly
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               Corner Premiums
             </span>
           </div>
@@ -280,40 +238,19 @@ export default function CoreCapabilities() {
     },
     {
       id: 2,
-      badge: "33-Attribute Rules Engine",
       title: "Zoning & FAR Clearance",
       subtitle:
         "Instant programmatic clearance across NYC contextual zoning codes, special districts, and bulk regulations without manual PDFs.",
       image: "/capability-zoning.jpg",
       alt: "Midtown Manhattan Stepped Skyscraper Zoning Setbacks",
-      icon: (
-        <svg
-          className="h-4.5 w-4.5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 3v4" stroke="#38bdf8" strokeWidth="2.5" />
-          <path d="M12 17v4" stroke="#38bdf8" strokeWidth="2.5" />
-          <path d="M3 12h4" stroke="#38bdf8" strokeWidth="2.5" />
-          <path d="M17 12h4" stroke="#38bdf8" strokeWidth="2.5" />
-          <path d="m8.5 8.5 7 7" />
-          <circle cx="12" cy="12" r="2" fill="currentColor" />
-        </svg>
-      ),
       backContent: (
         <div className="flex h-full flex-col justify-between text-xs">
           <div>
-            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2.5">
+            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2">
               <span className="text-[11px] font-bold tracking-wider text-sky-300 uppercase">
                 Zoning Inspector
               </span>
-              <div className="flex gap-1 text-[10px]">
+              <div className="flex gap-1 text-[9px]">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -359,7 +296,7 @@ export default function CoreCapabilities() {
               </div>
             </div>
 
-            <div className="mt-3.5 space-y-2 text-[11px]">
+            <div className="mt-3 space-y-1.5 text-[10px]">
               {zoningTab === "commercial" && (
                 <>
                   <div className="flex justify-between text-zinc-300">
@@ -412,10 +349,10 @@ export default function CoreCapabilities() {
               )}
             </div>
 
-            <div className="mt-3 flex items-center justify-between border-t border-sky-400/20 pt-2 text-[10px]">
-              <span className="text-zinc-400">Resolution Verification:</span>
+            <div className="mt-2.5 flex items-center justify-between border-t border-sky-400/20 pt-1.5 text-[9px]">
+              <span className="text-zinc-400">Resolution Status:</span>
               <span className="flex items-center gap-1 font-semibold text-sky-300">
-                <svg className="h-3 w-3 text-sky-400" viewBox="0 0 20 20" fill="currentColor">
+                <svg className="h-2.5 w-2.5 text-sky-400" viewBox="0 0 20 20" fill="currentColor">
                   <path
                     fillRule="evenodd"
                     d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
@@ -427,14 +364,14 @@ export default function CoreCapabilities() {
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/10 pt-2.5 text-[10px]">
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+          <div className="mt-2.5 flex flex-wrap gap-1 border-t border-white/10 pt-2 text-[9px]">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               Special Overlays
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               Height Factor
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               MIH Density Bonus
             </span>
           </div>
@@ -443,31 +380,15 @@ export default function CoreCapabilities() {
     },
     {
       id: 3,
-      badge: "Multi-Agency Cross-Index",
       title: "Audit-Grade Due Diligence",
       subtitle:
         "Instant cross-referencing of DOB active violations, ACRIS deed encumbrances, LPC landmarks, and FEMA flood zones.",
       image: "/capability-due-diligence.jpg",
       alt: "Manhattan Municipal Building Institutional Civic Architecture",
-      icon: (
-        <svg
-          className="h-4.5 w-4.5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <path d="m9 12 2 2 4-4" stroke="#38bdf8" strokeWidth="2.5" />
-        </svg>
-      ),
       backContent: (
         <div className="flex h-full flex-col justify-between text-xs">
           <div>
-            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2.5">
+            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2">
               <span className="text-[11px] font-bold tracking-wider text-sky-300 uppercase">
                 Dossier Grid
               </span>
@@ -476,54 +397,54 @@ export default function CoreCapabilities() {
               </span>
             </div>
 
-            <div className="mt-3 space-y-1.5 text-[11px]">
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2.5 py-1.5">
-                <div className="flex items-center gap-1.5">
+            <div className="mt-3 space-y-1 text-[10px]">
+              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
+                <div className="flex items-center gap-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <span className="font-semibold text-white">DOB BIS / NOW:</span>
+                  <span className="font-semibold text-white">DOB NOW:</span>
                 </div>
-                <span className="font-mono text-zinc-300 text-[10px]">0 Stop-Work Orders</span>
+                <span className="font-mono text-zinc-300 text-[9px]">0 Stop-Work Orders</span>
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2.5 py-1.5">
-                <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
+                <div className="flex items-center gap-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   <span className="font-semibold text-white">ACRIS Deeds:</span>
                 </div>
-                <span className="font-mono text-zinc-300 text-[10px]">Fee Simple • Clear</span>
+                <span className="font-mono text-zinc-300 text-[9px]">Fee Simple • Clear</span>
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2.5 py-1.5">
-                <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
+                <div className="flex items-center gap-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   <span className="font-semibold text-white">LPC Historic:</span>
                 </div>
-                <span className="font-mono text-zinc-300 text-[10px]">Non-Landmark</span>
+                <span className="font-mono text-zinc-300 text-[9px]">Non-Landmark</span>
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2.5 py-1.5">
-                <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
+                <div className="flex items-center gap-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
                   <span className="font-semibold text-white">FEMA Layer:</span>
                 </div>
-                <span className="font-mono text-zinc-300 text-[10px]">Zone X (Minimal)</span>
+                <span className="font-mono text-zinc-300 text-[9px]">Zone X (Minimal)</span>
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between border-t border-sky-400/20 pt-2 text-[10px]">
+            <div className="mt-2.5 flex items-center justify-between border-t border-sky-400/20 pt-1.5 text-[9px]">
               <span className="text-zinc-400">Cryptographic Proof:</span>
               <span className="font-mono text-sky-300">SHA-256 Stamped</span>
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/10 pt-2.5 text-[10px]">
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+          <div className="mt-2.5 flex flex-wrap gap-1 border-t border-white/10 pt-2 text-[9px]">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               DOB Search
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               ACRIS Chain
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
               FEMA Hazard Map
             </span>
           </div>
@@ -532,17 +453,17 @@ export default function CoreCapabilities() {
     },
   ];
 
-  // Stack offsets for the 4 cards: closely stacked with tighter overlap
+  // Progressive negative margin for tightly stacked cards
   const getCardOffsetClasses = (idx) => {
     switch (idx) {
       case 0:
         return "z-10";
       case 1:
-        return "-ml-28 sm:-ml-32 lg:-ml-36 xl:-ml-40 z-20";
+        return "-ml-36 sm:-ml-40 lg:-ml-44 xl:-ml-48 z-20";
       case 2:
-        return "-ml-28 sm:-ml-32 lg:-ml-36 xl:-ml-40 z-30";
+        return "-ml-36 sm:-ml-40 lg:-ml-44 xl:-ml-48 z-30";
       case 3:
-        return "-ml-28 sm:-ml-32 lg:-ml-36 xl:-ml-40 z-40";
+        return "-ml-36 sm:-ml-40 lg:-ml-44 xl:-ml-48 z-40";
       default:
         return "z-10";
     }
@@ -574,21 +495,113 @@ export default function CoreCapabilities() {
         aria-hidden="true"
       />
 
-      {/* ── Subtle Technical Blueprint Grid Accent ── */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#38bdf806_1px,transparent_1px),linear-gradient(to_bottom,#38bdf806_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"
-        aria-hidden="true"
-      />
+      {/* ── Tiny NYC PropTech & GIS Icons Scattered Across Background ── */}
+      <div className="pointer-events-none absolute inset-0 select-none overflow-hidden" aria-hidden="true">
+        {/* 1. Skyscraper Envelope (Top Left) */}
+        <div className="absolute top-[6%] left-[4%] rotate-[-12deg] text-sky-400/20">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M4 22h16M7 22V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M10 9h4M10 13h4M10 17h4" />
+          </svg>
+        </div>
+
+        {/* 2. Tax Parcel Polygon (Top Right) */}
+        <div className="absolute top-[10%] right-[7%] rotate-[18deg] text-sky-300/15">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+            <line x1="9" y1="3" x2="9" y2="18" />
+          </svg>
+        </div>
+
+        {/* 3. Air Rights Ascending Vector (Upper Mid-Left) */}
+        <div className="absolute top-[22%] left-[12%] rotate-[8deg] text-blue-400/20">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M12 19V5M5 12l7-7 7 7M5 21h14" />
+          </svg>
+        </div>
+
+        {/* 4. Zoning Compass (Upper Mid-Right) */}
+        <div className="absolute top-[26%] right-[16%] rotate-[-15deg] text-sky-400/20">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3M9 9l6 6" />
+          </svg>
+        </div>
+
+        {/* 5. GIS Map Coordinate Pin (Center Left) */}
+        <div className="absolute top-[42%] left-[5%] rotate-[-8deg] text-sky-400/15">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" />
+            <circle cx="12" cy="9" r="2.5" />
+          </svg>
+        </div>
+
+        {/* 6. Multi-Parcel Assemblage (Center Right) */}
+        <div className="absolute top-[46%] right-[5%] rotate-[12deg] text-blue-400/20">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+        </div>
+
+        {/* 7. Audit Shield (Lower Mid-Left) */}
+        <div className="absolute top-[60%] left-[8%] rotate-[14deg] text-sky-300/15">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+
+        {/* 8. Title Deed Document (Lower Mid-Right) */}
+        <div className="absolute top-[68%] right-[10%] rotate-[-10deg] text-sky-400/20">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+          </svg>
+        </div>
+
+        {/* 9. MapPLUTO Layers / Database (Bottom Left) */}
+        <div className="absolute bottom-[16%] left-[6%] rotate-[-16deg] text-blue-400/15">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <ellipse cx="12" cy="5" rx="9" ry="3" />
+            <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+          </svg>
+        </div>
+
+        {/* 10. Blueprint Elevation (Bottom Right) */}
+        <div className="absolute bottom-[12%] right-[7%] rotate-[15deg] text-sky-400/20">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M3 21h18M6 21V10l6-4 6 4v11M9 14h6" />
+          </svg>
+        </div>
+
+        {/* 11. Subtle Ambient Floating Node (Top Center) */}
+        <div className="absolute top-[14%] left-[48%] rotate-[-10deg] text-sky-400/10">
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2" />
+          </svg>
+        </div>
+
+        {/* 12. Floating Coordinate Crosshair (Bottom Center) */}
+        <div className="absolute bottom-[10%] left-[40%] rotate-[8deg] text-sky-400/10">
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <circle cx="12" cy="12" r="8" />
+            <line x1="12" y1="2" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+          </svg>
+        </div>
+      </div>
 
       {/* ── Main Container: Spanning 3/4 of Screen Width ── */}
       <div className="relative z-10 mx-auto w-full px-4 sm:px-6 lg:w-[86%] xl:w-[78%] 2xl:w-[75%] max-w-[1440px]">
-        {/* ── Section Header (Balanced size, Left-aligned, Aligned to card stack boundaries) ── */}
+        {/* ── Section Header (Reduced, Left-aligned, Aligned to card stack boundaries) ── */}
         <header className="w-full text-left">
           <div
             data-fade
             data-delay="50"
             style={f()}
-            className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-bold tracking-widest text-sky-300 uppercase shadow-sm shadow-sky-500/20 backdrop-blur-md"
+            className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs font-bold tracking-widest text-sky-300 uppercase shadow-sm shadow-sky-500/20 backdrop-blur-md"
           >
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" />
             Core Intelligence Capabilities
@@ -598,7 +611,7 @@ export default function CoreCapabilities() {
             data-fade
             data-delay="120"
             style={f()}
-            className="font-display mt-5 w-full max-w-none text-left text-3xl font-bold tracking-tight text-white uppercase sm:text-4xl md:text-5xl lg:text-[2.85rem] xl:text-[3.35rem] leading-[1.06]"
+            className="font-display mt-4 w-full max-w-none text-left text-2xl font-bold tracking-tight text-white uppercase sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3.15rem] leading-[1.08]"
           >
             ALGORITHMIC PROPERTY INTELLIGENCE FOR{" "}
             <span className="bg-gradient-to-r from-sky-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">
@@ -610,7 +623,7 @@ export default function CoreCapabilities() {
             data-fade
             data-delay="200"
             style={f()}
-            className="mt-4 w-full max-w-3xl text-left text-sm leading-relaxed text-zinc-300 sm:text-base lg:text-lg"
+            className="mt-3.5 w-full max-w-3xl text-left text-sm leading-relaxed text-zinc-300 sm:text-base lg:text-lg"
           >
             Markit turns 857,000+ NYC tax parcels and fragmented municipal records into live,
             actionable development alpha. Hover or tap any card in the deck to inspect its underlying
@@ -625,7 +638,7 @@ export default function CoreCapabilities() {
           data-fade
           data-delay="300"
           style={f()}
-          className="relative mt-12 hidden lg:flex items-center justify-center w-full h-[540px] xl:h-[560px]"
+          className="relative mt-10 hidden lg:flex items-center justify-center w-full h-[450px] xl:h-[470px]"
         >
           {cards.map((card, idx) => {
             const isFlipped = activeCard === card.id;
@@ -638,11 +651,11 @@ export default function CoreCapabilities() {
                 onMouseEnter={() => setActiveCard(card.id)}
                 onMouseLeave={() => setActiveCard(null)}
                 onClick={() => setActiveCard(isFlipped ? null : card.id)}
-                className={`relative shrink-0 h-[480px] lg:h-[500px] xl:h-[520px] w-[340px] lg:w-[370px] xl:w-[395px] cursor-pointer transition-all duration-500 ease-out ${getCardOffsetClasses(
+                className={`relative shrink-0 h-[390px] lg:h-[410px] xl:h-[430px] w-[310px] lg:w-[335px] xl:w-[355px] cursor-pointer transition-all duration-500 ease-out ${getCardOffsetClasses(
                   idx
                 )} ${
                   isFlipped
-                    ? "!z-50 -translate-y-7 scale-[1.03]"
+                    ? "!z-50 -translate-y-6 scale-[1.03]"
                     : isDimmed
                     ? "opacity-50 blur-[0.5px] scale-[0.98]"
                     : "opacity-100 hover:-translate-y-2 hover:scale-[1.01]"
@@ -660,7 +673,7 @@ export default function CoreCapabilities() {
                       transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
                     }}
                   >
-                    {/* ── FRONT FACE: Compact Image + Heading + Subheading ── */}
+                    {/* ── FRONT FACE: Only Image + Heading & Subheading ── */}
                     <div
                       className={`absolute inset-0 h-full w-full overflow-hidden rounded-3xl border bg-[#060e22] shadow-2xl transition-all duration-500 ${
                         isFlipped
@@ -677,44 +690,14 @@ export default function CoreCapabilities() {
                         alt={card.alt}
                         className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/60 to-black/30" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/60 to-black/25" />
 
-                      {/* Top Floating Badge & Icon */}
-                      <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-950/80 text-sky-300 shadow-md shadow-sky-500/20 backdrop-blur-md">
-                          {card.icon}
-                        </div>
-                        <span className="truncate rounded-full border border-sky-400/40 bg-sky-950/85 px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-sky-300 uppercase shadow-sm backdrop-blur-md">
-                          {card.badge}
-                        </span>
-                      </div>
-
-                      {/* Inspect Hint Badge */}
-                      <div className="absolute top-16 right-4">
-                        <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/30 bg-[#060e22]/70 px-2 py-0.5 text-[10px] font-medium text-sky-200 backdrop-blur-md">
-                          <svg
-                            className="h-2.5 w-2.5 text-sky-400"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.5"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
-                            />
-                          </svg>
-                          Inspect
-                        </span>
-                      </div>
-
-                      {/* Bottom End: Compact Heading & Subheading */}
-                      <div className="absolute right-0 bottom-0 left-0 p-5">
-                        <h3 className="font-display text-lg font-bold tracking-tight text-white drop-shadow sm:text-xl xl:text-2xl">
+                      {/* Bottom End: Only Heading & Subheading */}
+                      <div className="absolute right-0 bottom-0 left-0 p-4.5 sm:p-5">
+                        <h3 className="font-display text-base font-bold tracking-tight text-white drop-shadow sm:text-lg xl:text-xl">
                           {card.title}
                         </h3>
-                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-200 drop-shadow">
+                        <p className="mt-1 line-clamp-2 text-[11px] sm:text-xs leading-relaxed text-zinc-200 drop-shadow">
                           {card.subtitle}
                         </p>
                       </div>
@@ -722,7 +705,7 @@ export default function CoreCapabilities() {
 
                     {/* ── BACK FACE: Capability Data (Flipped) ── */}
                     <div
-                      className="absolute inset-0 h-full w-full rounded-3xl border border-sky-400/60 bg-gradient-to-br from-[#060e22] via-[#091b3e]/95 to-[#060e22] p-5 shadow-2xl shadow-sky-500/25 backdrop-blur-2xl"
+                      className="absolute inset-0 h-full w-full rounded-3xl border border-sky-400/60 bg-gradient-to-br from-[#060e22] via-[#091b3e]/95 to-[#060e22] p-4.5 shadow-2xl shadow-sky-500/25 backdrop-blur-2xl"
                       style={{
                         backfaceVisibility: "hidden",
                         WebkitBackfaceVisibility: "hidden",
@@ -741,7 +724,7 @@ export default function CoreCapabilities() {
         {/* ═════════════════════════════════════════════════════════════ */}
         {/* ── MOBILE & TABLET: Responsive 3D Flippable Cards Grid ── */}
         {/* ═════════════════════════════════════════════════════════════ */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden">
+        <div className="mt-8 grid grid-cols-1 gap-4.5 sm:grid-cols-2 lg:hidden">
           {cards.map((card) => {
             const isFlipped = activeCard === card.id;
 
@@ -749,7 +732,7 @@ export default function CoreCapabilities() {
               <div
                 key={card.id}
                 onClick={() => setActiveCard(isFlipped ? null : card.id)}
-                className="h-[490px] w-full cursor-pointer"
+                className="h-[400px] w-full cursor-pointer"
               >
                 <div
                   className="relative h-full w-full rounded-3xl"
@@ -762,7 +745,7 @@ export default function CoreCapabilities() {
                       transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
                     }}
                   >
-                    {/* Mobile Front Face */}
+                    {/* Mobile Front Face: Only Image + Heading + Subheading */}
                     <div
                       className="absolute inset-0 h-full w-full overflow-hidden rounded-3xl border border-sky-400/30 bg-[#060e22] shadow-2xl"
                       style={{
@@ -775,28 +758,13 @@ export default function CoreCapabilities() {
                         alt={card.alt}
                         className="h-full w-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/60 to-black/30" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/60 to-black/25" />
 
-                      <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-950/80 text-sky-300">
-                          {card.icon}
-                        </div>
-                        <span className="rounded-full border border-sky-400/40 bg-sky-950/85 px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-sky-300 uppercase">
-                          {card.badge}
-                        </span>
-                      </div>
-
-                      <div className="absolute top-16 right-4">
-                        <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/30 bg-[#060e22]/70 px-2 py-0.5 text-[10px] font-semibold text-sky-200">
-                          Tap to Inspect
-                        </span>
-                      </div>
-
-                      <div className="absolute right-0 bottom-0 left-0 p-5">
-                        <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+                      <div className="absolute right-0 bottom-0 left-0 p-4.5">
+                        <h3 className="font-display text-base font-bold tracking-tight text-white sm:text-lg">
                           {card.title}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-zinc-200 line-clamp-2">
+                        <p className="mt-1 text-[11px] leading-relaxed text-zinc-200 line-clamp-2">
                           {card.subtitle}
                         </p>
                       </div>
@@ -804,7 +772,7 @@ export default function CoreCapabilities() {
 
                     {/* Mobile Back Face */}
                     <div
-                      className="absolute inset-0 h-full w-full rounded-3xl border border-sky-400/60 bg-[#060e22] p-4.5 shadow-2xl shadow-sky-500/25"
+                      className="absolute inset-0 h-full w-full rounded-3xl border border-sky-400/60 bg-[#060e22] p-4 shadow-2xl shadow-sky-500/25"
                       style={{
                         backfaceVisibility: "hidden",
                         WebkitBackfaceVisibility: "hidden",
