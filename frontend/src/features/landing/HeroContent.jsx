@@ -14,6 +14,36 @@ import MunicipalStats from "./MunicipalStats";
  *  │                             │                   │
  *  └─────────────────────────────┴──────────────────┘
  */
+function MarkerUnderline({ children, variant = 1 }) {
+  const paths = [
+    "M 3 13 Q 50 4, 105 11 T 197 9",
+    "M 4 11 C 45 16, 95 6, 140 12 C 165 15, 185 8, 196 11",
+    "M 3 14 Q 65 5, 125 12 T 197 10",
+  ];
+
+  return (
+    <span className="relative inline-block whitespace-nowrap">
+      <span className="relative z-10 font-semibold text-white">{children}</span>
+      <svg
+        className="pointer-events-none absolute -bottom-1.5 left-0 -z-0 h-3 w-full text-sky-400"
+        viewBox="0 0 200 20"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d={paths[variant - 1] || paths[0]}
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="opacity-90 drop-shadow-[0_2px_6px_rgba(56,189,248,0.4)]"
+        />
+      </svg>
+    </span>
+  );
+}
+
 export default function HeroContent() {
   return (
     <div className="grid h-full w-full grid-cols-12 grid-rows-12 gap-1.5 sm:gap-2 lg:gap-2.5">
@@ -34,7 +64,7 @@ export default function HeroContent() {
 
         {/* Content: Heading + CTA — centered vertically, padded horizontally */}
         <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-8 lg:px-10">
-          <h1 className="font-display max-w-5xl text-left text-5xl font-bold tracking-tight text-white uppercase sm:text-6xl md:text-7xl lg:text-8xl">
+          <h1 className="font-display w-full max-w-none text-left text-5xl font-bold tracking-tight text-white uppercase sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6.25rem] 2xl:text-[7.5rem] leading-[0.98]">
             SEE THROUGH THE NOISE OF <span className="text-sky-400">NYC REAL ESTATE.</span>
           </h1>
           <div className="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row">
@@ -101,8 +131,9 @@ export default function HeroContent() {
               &#8220;
             </span>
             Look past clunky government portals, obscure zoning codes, and fragmented spreadsheets.
-            Instantly surface hidden air rights, pinpoint underbuilt lots, and evaluate the true
-            development feasibility of NYC tax lots in seconds.
+            Instantly surface <MarkerUnderline variant={1}>hidden air rights</MarkerUnderline>, pinpoint{" "}
+            <MarkerUnderline variant={2}>underbuilt lots</MarkerUnderline>, and evaluate the true{" "}
+            <MarkerUnderline variant={3}>development feasibility</MarkerUnderline> of NYC tax lots in seconds.
             {/* Closing pull-quote mark */}
             <span
               className="font-display float-right mb-1 ml-2 text-7xl leading-none font-black text-sky-400 lg:text-8xl"
