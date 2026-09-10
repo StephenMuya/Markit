@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Hero from "./Hero.jsx";
+import PortalContrast from "./PortalContrast.jsx";
 import HowItWorks from "./HowItWorks.jsx";
 import UseCases from "./UseCases.jsx";
 import Infrastructure from "./Infrastructure.jsx";
@@ -26,6 +27,7 @@ export default function LandingPage() {
     <>
       <main>
         <Hero onSignInClick={openSignIn} />
+        <PortalContrast />
         <HowItWorks />
         <UseCases />
         <Infrastructure />
