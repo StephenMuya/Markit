@@ -91,74 +91,74 @@ export default function CoreCapabilities() {
       backContent: (
         <div className="flex h-full flex-col justify-between text-xs">
           <div>
-            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2">
-              <span className="text-[11px] font-bold tracking-wider text-sky-300 uppercase">
+            <div className="flex items-center justify-between border-b border-sky-400/30 pb-2">
+              <span className="text-xs font-bold tracking-wider text-sky-300 uppercase">
                 Air Rights Engine
               </span>
-              <span className="font-mono text-[10px] font-semibold text-zinc-400">
+              <span className="font-mono text-[11px] font-bold text-zinc-200">
                 BBL 1-00841-0012
               </span>
             </div>
 
             {/* Interactive Live FAR Gauge */}
-            <div className="mt-3 rounded-xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-[#060e22]/90 to-[#091b3e]/60 p-3 shadow-md shadow-sky-950/40 backdrop-blur-md">
-              <div className="flex items-center justify-between text-[10px]">
-                <span className="text-zinc-300">Zoning Code</span>
-                <span className="flex items-center gap-1 font-semibold text-sky-300">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" />
+            <div className="mt-3 rounded-xl border border-sky-400/40 bg-[#0b1d42]/90 p-3 shadow-lg shadow-sky-950/50 backdrop-blur-md">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-medium text-zinc-200">Zoning Code</span>
+                <span className="flex items-center gap-1.5 font-bold text-sky-300">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.8)]" />
                   Midtown C6-4
                 </span>
               </div>
 
-              <div className="mt-2">
-                <div className="flex justify-between text-[9px] font-semibold">
-                  <span className="text-zinc-300">Built: 2.4 (21.6K)</span>
+              <div className="mt-2.5">
+                <div className="flex justify-between text-[11px] font-bold">
+                  <span className="text-zinc-200">Built: 2.4 (21.6K)</span>
                   <span className="text-sky-300">Max: 10.0 (90K)</span>
                 </div>
-                <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-blue-950/80 p-0.5 ring-1 ring-white/10">
+                <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-[#050b1a] p-0.5 ring-1 ring-sky-400/30">
                   <div className="flex h-full w-full rounded-full">
-                    <div className="h-full w-[24%] rounded-l-full bg-zinc-400" />
-                    <div className="h-full w-[76%] rounded-r-full bg-gradient-to-r from-sky-400 to-blue-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]" />
+                    <div className="h-full w-[24%] rounded-l-full bg-zinc-300" />
+                    <div className="h-full w-[76%] rounded-r-full bg-gradient-to-r from-sky-400 to-blue-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]" />
                   </div>
                 </div>
               </div>
 
-              <div className="mt-2.5 flex items-center justify-between border-t border-sky-400/20 pt-2 text-[10px]">
+              <div className="mt-2.5 flex items-center justify-between border-t border-sky-400/30 pt-2 text-xs">
                 <div>
-                  <span className="block text-[9px] text-zinc-400">Transferable Surplus</span>
-                  <span className="font-mono text-xs font-bold text-white">
-                    +68,400 <span className="text-[9px] font-sans text-sky-400">sq ft</span>
+                  <span className="block text-[10px] font-semibold text-zinc-300 uppercase tracking-wide">Transferable Surplus</span>
+                  <span className="font-mono text-sm font-extrabold text-white">
+                    +68,400 <span className="text-[11px] font-sans font-bold text-sky-300">sq ft</span>
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="block text-[9px] text-zinc-400">ZLM Status</span>
-                  <span className="rounded border border-sky-400/30 bg-sky-400/15 px-1.5 py-0.5 text-[9px] font-semibold text-sky-200">
+                  <span className="block text-[10px] font-semibold text-zinc-300 uppercase tracking-wide">ZLM Status</span>
+                  <span className="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-300 shadow-sm">
                     Lot 14 Cleared
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-2.5 space-y-1 text-[10px]">
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
-                <span className="text-zinc-300">Receiving Site Envelope:</span>
-                <span className="font-semibold text-emerald-400">Within Height Limit</span>
+            <div className="mt-2.5 space-y-1.5 text-xs">
+              <div className="flex items-center justify-between rounded-lg border border-sky-400/30 bg-[#091736]/90 px-2.5 py-1.5 shadow-sm">
+                <span className="font-medium text-zinc-200">Receiving Site Envelope:</span>
+                <span className="font-bold text-emerald-300">Within Height Limit</span>
               </div>
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
-                <span className="text-zinc-300">Landmark TDR Ratio:</span>
-                <span className="font-mono text-sky-300">1:1 Standard DCP</span>
+              <div className="flex items-center justify-between rounded-lg border border-sky-400/30 bg-[#091736]/90 px-2.5 py-1.5 shadow-sm">
+                <span className="font-medium text-zinc-200">Landmark TDR Ratio:</span>
+                <span className="font-mono font-bold text-sky-300">1:1 Standard DCP</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap gap-1 border-t border-white/10 pt-2 text-[9px]">
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+          <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-sky-400/30 pt-2 text-[10px] font-medium">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               Zoning Lot Mergers
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               Landmark TDR
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               Receiving Sites
             </span>
           </div>
@@ -175,21 +175,21 @@ export default function CoreCapabilities() {
       backContent: (
         <div className="flex h-full flex-col justify-between text-xs">
           <div>
-            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2">
-              <span className="text-[11px] font-bold tracking-wider text-sky-300 uppercase">
+            <div className="flex items-center justify-between border-b border-sky-400/30 pb-2">
+              <span className="text-xs font-bold tracking-wider text-sky-300 uppercase">
                 Assemblage Model
               </span>
-              <div className="flex rounded-md border border-sky-400/30 bg-[#060e22]/70 p-0.5 text-[9px]">
+              <div className="flex rounded-md border border-sky-400/40 bg-[#07132e] p-0.5 text-[10px]">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     setAssemblageView("standalone");
                   }}
-                  className={`rounded px-1.5 py-0.5 font-semibold transition ${
+                  className={`rounded px-2 py-0.5 font-bold transition ${
                     assemblageView === "standalone"
-                      ? "bg-sky-400 text-[#060e22] shadow-sm"
-                      : "text-zinc-400 hover:text-white"
+                      ? "bg-sky-400 text-zinc-950 shadow-sm"
+                      : "text-zinc-300 hover:text-white"
                   }`}
                 >
                   Solo
@@ -200,10 +200,10 @@ export default function CoreCapabilities() {
                     e.stopPropagation();
                     setAssemblageView("assembled");
                   }}
-                  className={`rounded px-1.5 py-0.5 font-semibold transition ${
+                  className={`rounded px-2 py-0.5 font-bold transition ${
                     assemblageView === "assembled"
-                      ? "bg-sky-400 text-[#060e22] shadow-sm"
-                      : "text-zinc-400 hover:text-white"
+                      ? "bg-sky-400 text-zinc-950 shadow-sm"
+                      : "text-zinc-300 hover:text-white"
                   }`}
                 >
                   Assembled (3)
@@ -213,45 +213,45 @@ export default function CoreCapabilities() {
 
             {assemblageView === "assembled" ? (
               <div className="mt-3 space-y-2">
-                <div className="grid grid-cols-3 gap-1 text-center text-[9px]">
-                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 p-1">
-                    <span className="block text-sky-200">Lot 18</span>
-                    <span className="font-bold text-white">50 ft</span>
-                    <span className="text-sky-300">1.8 FAR</span>
+                <div className="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+                  <div className="rounded-lg border border-sky-400/40 bg-[#0b1e42]/90 p-1.5 shadow-sm">
+                    <span className="block font-semibold text-sky-200">Lot 18</span>
+                    <span className="font-extrabold text-white text-xs">50 ft</span>
+                    <span className="block font-mono font-bold text-sky-300 text-[11px]">1.8 FAR</span>
                   </div>
-                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 p-1">
-                    <span className="block text-sky-200">Lot 20</span>
-                    <span className="font-bold text-white">50 ft</span>
-                    <span className="text-sky-300">2.1 FAR</span>
+                  <div className="rounded-lg border border-sky-400/40 bg-[#0b1e42]/90 p-1.5 shadow-sm">
+                    <span className="block font-semibold text-sky-200">Lot 20</span>
+                    <span className="font-extrabold text-white text-xs">50 ft</span>
+                    <span className="block font-mono font-bold text-sky-300 text-[11px]">2.1 FAR</span>
                   </div>
-                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 p-1">
-                    <span className="block text-sky-200">Lot 22</span>
-                    <span className="font-bold text-white">50 ft</span>
-                    <span className="text-sky-300">1.6 FAR</span>
+                  <div className="rounded-lg border border-sky-400/40 bg-[#0b1e42]/90 p-1.5 shadow-sm">
+                    <span className="block font-semibold text-sky-200">Lot 22</span>
+                    <span className="font-extrabold text-white text-xs">50 ft</span>
+                    <span className="block font-mono font-bold text-sky-300 text-[11px]">1.6 FAR</span>
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-sky-400/40 bg-sky-400/10 p-2 text-[10px]">
+                <div className="rounded-xl border border-sky-400/40 bg-[#0c2049]/90 p-2.5 text-xs shadow-lg">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-zinc-300">Combined Frontage:</span>
-                    <span className="text-white">150 ft Blockface</span>
+                    <span className="text-zinc-200">Combined Frontage:</span>
+                    <span className="font-extrabold text-white">150 ft Blockface</span>
                   </div>
-                  <div className="mt-0.5 flex justify-between font-semibold">
-                    <span className="text-zinc-300">Assembled Capacity:</span>
-                    <span className="font-bold text-sky-300">187.5K sq ft (10.0 FAR)</span>
+                  <div className="mt-1 flex justify-between font-semibold">
+                    <span className="text-zinc-200">Assembled Capacity:</span>
+                    <span className="font-extrabold font-mono text-sky-300">187.5K sq ft (10.0 FAR)</span>
                   </div>
-                  <div className="mt-0.5 flex justify-between font-semibold">
-                    <span className="text-zinc-300">Yield Multiplier:</span>
-                    <span className="font-bold text-emerald-400">+3.8x Yield Multiple</span>
+                  <div className="mt-1 flex justify-between font-semibold">
+                    <span className="text-zinc-200">Yield Multiplier:</span>
+                    <span className="font-extrabold text-emerald-300">+3.8x Yield Multiple</span>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="mt-3 space-y-1 rounded-xl border border-white/10 bg-white/5 p-2 text-[10px] text-zinc-300">
+              <div className="mt-3 space-y-1.5 rounded-xl border border-sky-400/30 bg-[#0c2049]/80 p-2.5 text-xs text-zinc-100 shadow-md">
                 <p className="leading-relaxed">
                   Standalone parcels restricted by individual lot width constraints and setback rules.
                 </p>
-                <div className="flex justify-between pt-0.5 font-semibold text-zinc-400 text-[9px]">
+                <div className="flex justify-between pt-1 font-bold text-sky-200 text-[11px]">
                   <span>Avg Area: 6,250 sq ft</span>
                   <span>Avg FAR: 1.83</span>
                 </div>
@@ -259,14 +259,14 @@ export default function CoreCapabilities() {
             )}
           </div>
 
-          <div className="mt-2.5 flex flex-wrap gap-1 border-t border-white/10 pt-2 text-[9px]">
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+          <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-sky-400/30 pt-2 text-[10px] font-medium">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               BBL Clustering
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               Blockface Assembly
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               Corner Premiums
             </span>
           </div>
@@ -283,21 +283,21 @@ export default function CoreCapabilities() {
       backContent: (
         <div className="flex h-full flex-col justify-between text-xs">
           <div>
-            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2">
-              <span className="text-[11px] font-bold tracking-wider text-sky-300 uppercase">
+            <div className="flex items-center justify-between border-b border-sky-400/30 pb-2">
+              <span className="text-xs font-bold tracking-wider text-sky-300 uppercase">
                 Zoning Inspector
               </span>
-              <div className="flex gap-1 text-[9px]">
+              <div className="flex gap-1 text-[10px]">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     setZoningTab("commercial");
                   }}
-                  className={`rounded px-1.5 py-0.5 font-semibold transition ${
+                  className={`rounded px-2 py-0.5 font-bold transition ${
                     zoningTab === "commercial"
-                      ? "border border-sky-400/40 bg-sky-500/20 text-sky-200"
-                      : "text-zinc-400 hover:text-white"
+                      ? "border border-sky-400 bg-sky-400 text-zinc-950 shadow-sm"
+                      : "border border-sky-400/30 bg-[#07132e] text-zinc-200 hover:text-white"
                   }`}
                 >
                   Comm
@@ -308,10 +308,10 @@ export default function CoreCapabilities() {
                     e.stopPropagation();
                     setZoningTab("residential");
                   }}
-                  className={`rounded px-1.5 py-0.5 font-semibold transition ${
+                  className={`rounded px-2 py-0.5 font-bold transition ${
                     zoningTab === "residential"
-                      ? "border border-sky-400/40 bg-sky-500/20 text-sky-200"
-                      : "text-zinc-400 hover:text-white"
+                      ? "border border-sky-400 bg-sky-400 text-zinc-950 shadow-sm"
+                      : "border border-sky-400/30 bg-[#07132e] text-zinc-200 hover:text-white"
                   }`}
                 >
                   Resi
@@ -322,10 +322,10 @@ export default function CoreCapabilities() {
                     e.stopPropagation();
                     setZoningTab("mih");
                   }}
-                  className={`rounded px-1.5 py-0.5 font-semibold transition ${
+                  className={`rounded px-2 py-0.5 font-bold transition ${
                     zoningTab === "mih"
-                      ? "border border-sky-400/40 bg-sky-500/20 text-sky-200"
-                      : "text-zinc-400 hover:text-white"
+                      ? "border border-sky-400 bg-sky-400 text-zinc-950 shadow-sm"
+                      : "border border-sky-400/30 bg-[#07132e] text-zinc-200 hover:text-white"
                   }`}
                 >
                   MIH
@@ -333,63 +333,63 @@ export default function CoreCapabilities() {
               </div>
             </div>
 
-            <div className="mt-3 space-y-1.5 text-[10px]">
+            <div className="mt-3 space-y-2 rounded-xl border border-sky-400/40 bg-[#0c2049]/85 p-2.5 text-xs shadow-lg">
               {zoningTab === "commercial" && (
                 <>
-                  <div className="flex justify-between text-zinc-300">
-                    <span>Max Allowable Comm FAR:</span>
-                    <span className="font-mono font-bold text-white">10.0 FAR</span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-zinc-200 font-medium">Max Comm FAR:</span>
+                    <span className="font-mono font-extrabold text-white">10.0 FAR</span>
                   </div>
-                  <div className="flex justify-between text-zinc-300">
-                    <span>Midtown District Overlay:</span>
-                    <span className="font-semibold text-sky-300">Tier 1 Cleared</span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-zinc-200 font-medium">Midtown Overlay:</span>
+                    <span className="font-bold text-sky-300">Tier 1 Cleared</span>
                   </div>
-                  <div className="flex justify-between text-zinc-300">
-                    <span>Sky Exposure Plane:</span>
-                    <span className="font-semibold text-emerald-400">100% Passed</span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-zinc-200 font-medium">Sky Exposure Plane:</span>
+                    <span className="font-bold text-emerald-300">100% Passed</span>
                   </div>
                 </>
               )}
 
               {zoningTab === "residential" && (
                 <>
-                  <div className="flex justify-between text-zinc-300">
-                    <span>Max Equivalent Resi FAR:</span>
-                    <span className="font-mono font-bold text-white">10.0 FAR</span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-zinc-200 font-medium">Max Resi FAR:</span>
+                    <span className="font-mono font-extrabold text-white">10.0 FAR</span>
                   </div>
-                  <div className="flex justify-between text-zinc-300">
-                    <span>Street Wall Envelope:</span>
-                    <span className="font-semibold text-sky-300">85–150 ft Contextual</span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-zinc-200 font-medium">Street Wall:</span>
+                    <span className="font-bold text-sky-300">85–150 ft Contextual</span>
                   </div>
-                  <div className="flex justify-between text-zinc-300">
-                    <span>Rear Yard Equivalent:</span>
-                    <span className="font-semibold text-emerald-400">30 ft Compliant</span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-zinc-200 font-medium">Rear Yard Equiv:</span>
+                    <span className="font-bold text-emerald-300">30 ft Compliant</span>
                   </div>
                 </>
               )}
 
               {zoningTab === "mih" && (
                 <>
-                  <div className="flex justify-between text-zinc-300">
-                    <span>Inclusionary Housing:</span>
-                    <span className="font-semibold text-sky-300">Option 1 &amp; 2 Applicable</span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-zinc-200 font-medium">Inclusionary Housing:</span>
+                    <span className="font-bold text-sky-300">Option 1 &amp; 2 Applicable</span>
                   </div>
-                  <div className="flex justify-between text-zinc-300">
-                    <span>Bonus FAR Ceiling:</span>
-                    <span className="font-mono font-bold text-white">12.0 FAR (+20%)</span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-zinc-200 font-medium">Bonus FAR Ceiling:</span>
+                    <span className="font-mono font-extrabold text-white">12.0 FAR (+20%)</span>
                   </div>
-                  <div className="flex justify-between text-zinc-300">
-                    <span>Affordable Ratio:</span>
-                    <span className="font-semibold text-emerald-400">25% @ 60% AMI</span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-zinc-200 font-medium">Affordable Ratio:</span>
+                    <span className="font-bold text-emerald-300">25% @ 60% AMI</span>
                   </div>
                 </>
               )}
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between border-t border-sky-400/20 pt-1.5 text-[9px]">
-              <span className="text-zinc-400">Resolution Status:</span>
-              <span className="flex items-center gap-1 font-semibold text-sky-300">
-                <svg className="h-2.5 w-2.5 text-sky-400" viewBox="0 0 20 20" fill="currentColor">
+            <div className="mt-2.5 flex items-center justify-between border-t border-sky-400/30 pt-1.5 text-xs">
+              <span className="text-zinc-200 font-medium">Resolution Status:</span>
+              <span className="flex items-center gap-1 font-bold text-sky-300">
+                <svg className="h-3 w-3 text-sky-400" viewBox="0 0 20 20" fill="currentColor">
                   <path
                     fillRule="evenodd"
                     d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
@@ -401,14 +401,14 @@ export default function CoreCapabilities() {
             </div>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap gap-1 border-t border-white/10 pt-2 text-[9px]">
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+          <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-sky-400/30 pt-2 text-[10px] font-medium">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               Special Overlays
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               Height Factor
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               MIH Density Bonus
             </span>
           </div>
@@ -425,63 +425,63 @@ export default function CoreCapabilities() {
       backContent: (
         <div className="flex h-full flex-col justify-between text-xs">
           <div>
-            <div className="flex items-center justify-between border-b border-sky-400/20 pb-2">
-              <span className="text-[11px] font-bold tracking-wider text-sky-300 uppercase">
+            <div className="flex items-center justify-between border-b border-sky-400/30 pb-2">
+              <span className="text-xs font-bold tracking-wider text-sky-300 uppercase">
                 Dossier Grid
               </span>
-              <span className="font-mono text-[10px] font-semibold text-emerald-400">
+              <span className="font-mono text-xs font-extrabold text-emerald-300 bg-emerald-500/20 border border-emerald-400/50 px-2 py-0.5 rounded-md shadow-sm">
                 Verified Clean
               </span>
             </div>
 
-            <div className="mt-3 space-y-1 text-[10px]">
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
-                <div className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <span className="font-semibold text-white">DOB NOW:</span>
+            <div className="mt-3 space-y-1.5 text-xs">
+              <div className="flex items-center justify-between rounded-lg border border-sky-400/30 bg-[#091736]/90 px-2.5 py-1.5 shadow-sm">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+                  <span className="font-bold text-white">DOB NOW:</span>
                 </div>
-                <span className="font-mono text-zinc-300 text-[9px]">0 Stop-Work Orders</span>
+                <span className="font-mono font-bold text-emerald-300 text-[11px]">0 Stop-Work Orders</span>
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
-                <div className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <span className="font-semibold text-white">ACRIS Deeds:</span>
+              <div className="flex items-center justify-between rounded-lg border border-sky-400/30 bg-[#091736]/90 px-2.5 py-1.5 shadow-sm">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+                  <span className="font-bold text-white">ACRIS Deeds:</span>
                 </div>
-                <span className="font-mono text-zinc-300 text-[9px]">Fee Simple • Clear</span>
+                <span className="font-mono font-bold text-sky-200 text-[11px]">Fee Simple • Clear</span>
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
-                <div className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <span className="font-semibold text-white">LPC Historic:</span>
+              <div className="flex items-center justify-between rounded-lg border border-sky-400/30 bg-[#091736]/90 px-2.5 py-1.5 shadow-sm">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+                  <span className="font-bold text-white">LPC Historic:</span>
                 </div>
-                <span className="font-mono text-zinc-300 text-[9px]">Non-Landmark</span>
+                <span className="font-mono font-bold text-sky-200 text-[11px]">Non-Landmark</span>
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#060e22]/60 px-2 py-1">
-                <div className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                  <span className="font-semibold text-white">FEMA Layer:</span>
+              <div className="flex items-center justify-between rounded-lg border border-sky-400/30 bg-[#091736]/90 px-2.5 py-1.5 shadow-sm">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.8)]" />
+                  <span className="font-bold text-white">FEMA Layer:</span>
                 </div>
-                <span className="font-mono text-zinc-300 text-[9px]">Zone X (Minimal)</span>
+                <span className="font-mono font-bold text-sky-200 text-[11px]">Zone X (Minimal)</span>
               </div>
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between border-t border-sky-400/20 pt-1.5 text-[9px]">
-              <span className="text-zinc-400">Cryptographic Proof:</span>
-              <span className="font-mono text-sky-300">SHA-256 Stamped</span>
+            <div className="mt-2.5 flex items-center justify-between border-t border-sky-400/30 pt-1.5 text-xs">
+              <span className="text-zinc-200 font-medium">Cryptographic Proof:</span>
+              <span className="font-mono font-bold text-sky-300">SHA-256 Stamped</span>
             </div>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap gap-1 border-t border-white/10 pt-2 text-[9px]">
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+          <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-sky-400/30 pt-2 text-[10px] font-medium">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               DOB Search
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               ACRIS Chain
             </span>
-            <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-300">
+            <span className="rounded-md border border-sky-400/30 bg-sky-950/70 px-2 py-0.5 text-sky-200">
               FEMA Hazard Map
             </span>
           </div>
@@ -780,33 +780,23 @@ export default function CoreCapabilities() {
 
       {/* ── Main Container: Spanning 3/4 of Screen Width ── */}
       <div className="relative z-10 mx-auto w-full px-4 sm:px-6 lg:w-[86%] xl:w-[78%] 2xl:w-[75%] max-w-[1440px]">
-        {/* ── Section Header (Occupies 75%, Centered Sub-heading, Increased Text Size) ── */}
+        {/* ── Section Header (Occupies 75%, Centered Sub-heading, Shortened Punchy Heading) ── */}
         <header className="flex flex-col items-center text-center w-full">
-          <div
-            data-fade
-            data-delay="50"
-            style={f()}
-            className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-bold tracking-widest text-sky-300 uppercase shadow-sm shadow-sky-500/20 backdrop-blur-md"
-          >
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" />
-            Core Intelligence Capabilities
-          </div>
-
           <h2
             data-fade
-            data-delay="120"
+            data-delay="100"
             style={f()}
-            className="font-display mt-5 w-full lg:w-[75%] max-w-5xl mx-auto text-center text-3xl font-bold tracking-tight text-white uppercase sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.85rem] leading-[1.05]"
+            className="font-display w-full lg:w-[75%] max-w-5xl mx-auto text-center text-3xl font-bold tracking-tight text-white uppercase sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.85rem] leading-[1.05]"
           >
-            ALGORITHMIC PROPERTY INTELLIGENCE FOR{" "}
+            INSTITUTIONAL NYC{" "}
             <span className="bg-gradient-to-r from-sky-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">
-              INSTITUTIONAL NYC REAL ESTATE.
+              PROPERTY INTELLIGENCE.
             </span>
           </h2>
 
           <p
             data-fade
-            data-delay="200"
+            data-delay="180"
             style={f()}
             className="mt-4 w-full max-w-2xl mx-auto text-center text-sm leading-relaxed text-zinc-300 sm:text-base lg:text-lg"
           >
@@ -849,11 +839,11 @@ export default function CoreCapabilities() {
               >
                 {/* 3D Flipper Shell */}
                 <div
-                  className="relative h-full w-full rounded-3xl"
+                  className="relative h-full w-full rounded-[2.25rem]"
                   style={{ perspective: "1200px" }}
                 >
                   <div
-                    className="relative h-full w-full rounded-3xl transition-transform duration-700 ease-out"
+                    className="relative h-full w-full rounded-[2.25rem] transition-transform duration-700 ease-out"
                     style={{
                       transformStyle: "preserve-3d",
                       transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
@@ -861,7 +851,7 @@ export default function CoreCapabilities() {
                   >
                     {/* ── FRONT FACE: Only Image + Heading & Subheading + Timed Read Progress Bar ── */}
                     <div
-                      className={`absolute inset-0 h-full w-full overflow-hidden rounded-3xl border bg-[#060e22] shadow-2xl transition-all duration-500 ${
+                      className={`absolute inset-0 h-full w-full overflow-hidden rounded-[2.25rem] border bg-[#060e22] shadow-2xl transition-all duration-500 ${
                         isLifted
                           ? "border-sky-400 shadow-sky-500/30 ring-1 ring-sky-400/40"
                           : "border-sky-400/30 shadow-blue-950/60 hover:border-sky-400/50"
@@ -901,7 +891,7 @@ export default function CoreCapabilities() {
 
                     {/* ── BACK FACE: Capability Data (Flipped) ── */}
                     <div
-                      className="absolute inset-0 h-full w-full rounded-3xl border border-sky-400/60 bg-gradient-to-br from-[#060e22] via-[#091b3e]/95 to-[#060e22] p-4.5 shadow-2xl shadow-sky-500/25 backdrop-blur-2xl"
+                      className="absolute inset-0 h-full w-full rounded-[2.25rem] border-2 border-sky-400/80 bg-gradient-to-b from-[#0a1638] via-[#07132e] to-[#040a1c] p-4.5 shadow-2xl shadow-sky-500/25 backdrop-blur-2xl"
                       style={{
                         backfaceVisibility: "hidden",
                         WebkitBackfaceVisibility: "hidden",
@@ -931,11 +921,11 @@ export default function CoreCapabilities() {
                 className="h-[400px] w-full cursor-pointer"
               >
                 <div
-                  className="relative h-full w-full rounded-3xl"
+                  className="relative h-full w-full rounded-[2.25rem]"
                   style={{ perspective: "1200px" }}
                 >
                   <div
-                    className="relative h-full w-full rounded-3xl transition-transform duration-700 ease-out"
+                    className="relative h-full w-full rounded-[2.25rem] transition-transform duration-700 ease-out"
                     style={{
                       transformStyle: "preserve-3d",
                       transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
@@ -943,7 +933,7 @@ export default function CoreCapabilities() {
                   >
                     {/* Mobile Front Face: Only Image + Heading + Subheading */}
                     <div
-                      className="absolute inset-0 h-full w-full overflow-hidden rounded-3xl border border-sky-400/30 bg-[#060e22] shadow-2xl"
+                      className="absolute inset-0 h-full w-full overflow-hidden rounded-[2.25rem] border border-sky-400/30 bg-[#060e22] shadow-2xl"
                       style={{
                         backfaceVisibility: "hidden",
                         WebkitBackfaceVisibility: "hidden",
@@ -968,7 +958,7 @@ export default function CoreCapabilities() {
 
                     {/* Mobile Back Face */}
                     <div
-                      className="absolute inset-0 h-full w-full rounded-3xl border border-sky-400/60 bg-[#060e22] p-4 shadow-2xl shadow-sky-500/25"
+                      className="absolute inset-0 h-full w-full rounded-[2.25rem] border-2 border-sky-400/80 bg-gradient-to-b from-[#0a1638] via-[#07132e] to-[#040a1c] p-4 shadow-2xl shadow-sky-500/25"
                       style={{
                         backfaceVisibility: "hidden",
                         WebkitBackfaceVisibility: "hidden",
