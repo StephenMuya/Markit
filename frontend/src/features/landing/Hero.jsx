@@ -349,7 +349,7 @@ export default function Hero({ onSignInClick }) {
           pointer-events-none on the wrapper lets clicks fall through to the
           bento grid's links/buttons. Only Navbar and BrandScroller capture events. */}
       <div className="pointer-events-none relative z-20 flex min-h-screen flex-col justify-between">
-        <div className="pointer-events-auto">
+        <div className="pointer-events-auto pt-2 sm:pt-4">
           <Navbar onSignInClick={onSignInClick} />
         </div>
         <div className="pointer-events-auto w-full py-6 sm:py-7">
@@ -361,7 +361,7 @@ export default function Hero({ onSignInClick }) {
 
       {/* ── Seamless bottom blend into the next section ──
           z-10 keeps it part of the bento visual layer, below the BrandScroller (z-20). */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-zinc-950 via-[#060e22]/90 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-[#060e22] via-[#060e22]/80 to-transparent" />
     </section>
   );
 }
