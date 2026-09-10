@@ -4,7 +4,7 @@ export default function Dropdown({ label, items, dark }) {
       <button
         aria-haspopup="menu"
         aria-expanded="false"
-        className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-bold transition ${
+        className={`font-display flex items-center gap-1 rounded-md px-3 py-2 text-sm font-bold transition ${
           dark
             ? "text-white/80 hover:bg-white/10 hover:text-white"
             : "text-slate-700 hover:bg-white hover:text-slate-950"
@@ -18,7 +18,7 @@ export default function Dropdown({ label, items, dark }) {
           <li key={item}>
             <a
               href={`#${item.toLowerCase().replaceAll(" ", "-")}`}
-              className="block rounded px-3 py-2 text-sm text-slate-700 hover:bg-gray-100 hover:text-gray-900"
+              className="font-display block rounded px-3 py-2 text-sm text-slate-700 hover:bg-gray-100 hover:text-gray-900"
             >
               {item}
             </a>
