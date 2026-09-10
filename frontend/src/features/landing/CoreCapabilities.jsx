@@ -535,46 +535,46 @@ export default function CoreCapabilities() {
       {/* ── 28 Unique NYC PropTech & GIS Icons Scattered Across Background ── */}
       <div className="pointer-events-none absolute inset-0 select-none overflow-hidden" aria-hidden="true">
         {/* 1. Skyscraper Envelope (Top Left) */}
-        <div className="absolute top-[4%] left-[3%] rotate-[-12deg] text-sky-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[4%] left-[3%] rotate-[-12deg] text-sky-400/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M4 22h16M7 22V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M10 9h4M10 13h4M10 17h4" />
           </svg>
         </div>
 
         {/* 2. Tax Parcel Polygon (Top Right) */}
-        <div className="absolute top-[5%] right-[5%] rotate-[16deg] text-sky-300/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[5%] right-[5%] rotate-[16deg] text-sky-300/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
             <line x1="9" y1="3" x2="9" y2="18" />
           </svg>
         </div>
 
         {/* 3. Air Rights Ascending Vector (Upper Mid-Left) */}
-        <div className="absolute top-[18%] left-[8%] rotate-[8deg] text-blue-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[18%] left-[8%] rotate-[8deg] text-blue-400/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M12 19V5M5 12l7-7 7 7M5 21h14" />
           </svg>
         </div>
 
         {/* 4. Zoning Compass (Upper Mid-Right) */}
-        <div className="absolute top-[19%] right-[11%] rotate-[-15deg] text-sky-400/22">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[19%] right-[11%] rotate-[-15deg] text-sky-400/26">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="12" cy="12" r="9" />
             <path d="M12 3v3M12 18v3M3 12h3M18 12h3M9 9l6 6" />
           </svg>
         </div>
 
         {/* 5. GIS Map Coordinate Pin (Center Left) */}
-        <div className="absolute top-[36%] left-[3%] rotate-[-8deg] text-sky-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[36%] left-[3%] rotate-[-8deg] text-sky-400/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" />
             <circle cx="12" cy="9" r="2.5" />
           </svg>
         </div>
 
         {/* 6. Multi-Parcel Assemblage (Center Right) */}
-        <div className="absolute top-[38%] right-[4%] rotate-[12deg] text-blue-400/22">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[38%] right-[4%] rotate-[12deg] text-blue-400/26">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <rect x="3" y="3" width="7" height="7" rx="1" />
             <rect x="14" y="3" width="7" height="7" rx="1" />
             <rect x="3" y="14" width="7" height="7" rx="1" />
@@ -583,16 +583,16 @@ export default function CoreCapabilities() {
         </div>
 
         {/* 7. Audit Shield (Lower Mid-Left) */}
-        <div className="absolute top-[55%] left-[5%] rotate-[14deg] text-sky-300/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[55%] left-[5%] rotate-[14deg] text-sky-300/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             <path d="m9 12 2 2 4-4" />
           </svg>
         </div>
 
         {/* 8. Title Deed Document (Lower Mid-Right) */}
-        <div className="absolute top-[56%] right-[7%] rotate-[-10deg] text-sky-400/22">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[56%] right-[7%] rotate-[-10deg] text-sky-400/26">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
             <polyline points="14 2 14 8 20 8" />
             <line x1="16" y1="13" x2="8" y2="13" />
@@ -602,23 +602,23 @@ export default function CoreCapabilities() {
         </div>
 
         {/* 9. MapPLUTO Database Layers (Bottom Left) */}
-        <div className="absolute bottom-[14%] left-[4%] rotate-[-16deg] text-blue-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute bottom-[14%] left-[4%] rotate-[-16deg] text-blue-400/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <ellipse cx="12" cy="5" rx="9" ry="3" />
             <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
           </svg>
         </div>
 
         {/* 10. Blueprint Elevation (Bottom Right) */}
-        <div className="absolute bottom-[13%] right-[5%] rotate-[15deg] text-sky-400/22">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute bottom-[13%] right-[5%] rotate-[15deg] text-sky-400/26">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M3 21h18M6 21V10l6-4 6 4v11M9 14h6" />
           </svg>
         </div>
 
         {/* 11. Surveyor Crosshairs (Top Center) */}
-        <div className="absolute top-[6%] left-[49%] rotate-[-6deg] text-sky-400/18">
-          <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[6%] left-[49%] rotate-[-6deg] text-sky-400/22">
+          <svg className="h-9 w-9 sm:h-10 sm:w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="12" cy="12" r="8" />
             <line x1="12" y1="2" x2="12" y2="6" />
             <line x1="12" y1="18" x2="12" y2="22" />
@@ -629,22 +629,22 @@ export default function CoreCapabilities() {
         </div>
 
         {/* 12. 3D FAR Isometric Envelope (Bottom Center) */}
-        <div className="absolute bottom-[7%] left-[48%] rotate-[8deg] text-sky-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute bottom-[7%] left-[48%] rotate-[8deg] text-sky-400/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
         </div>
 
         {/* 13. Construction Tower Crane (Upper Left) */}
-        <div className="absolute top-[13%] left-[22%] rotate-[10deg] text-sky-400/18">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[13%] left-[22%] rotate-[10deg] text-sky-400/22">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M4 22h4M6 22V5M6 5l14-2M6 5H2M18 3v9M16 12h4" />
           </svg>
         </div>
 
         {/* 14. Manhattan Street Grid (Upper Right) */}
-        <div className="absolute top-[11%] right-[22%] rotate-[-12deg] text-blue-400/18">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[11%] right-[22%] rotate-[-12deg] text-blue-400/22">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <rect x="3" y="3" width="18" height="18" rx="2" />
             <line x1="9" y1="3" x2="9" y2="21" />
             <line x1="15" y1="3" x2="15" y2="21" />
@@ -654,8 +654,8 @@ export default function CoreCapabilities() {
         </div>
 
         {/* 15. NYC Subway / Transit M Line (Mid Left) */}
-        <div className="absolute top-[28%] left-[16%] rotate-[6deg] text-sky-300/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[28%] left-[16%] rotate-[6deg] text-sky-300/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <rect x="4" y="3" width="16" height="16" rx="3" />
             <circle cx="8" cy="14" r="1.5" />
             <circle cx="16" cy="14" r="1.5" />
@@ -664,22 +664,22 @@ export default function CoreCapabilities() {
         </div>
 
         {/* 16. Environmental / Park Buffer Tree (Mid Right) */}
-        <div className="absolute top-[27%] right-[19%] rotate-[-8deg] text-emerald-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[27%] right-[19%] rotate-[-8deg] text-emerald-400/24">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M12 22v-6M12 16a6 6 0 1 0-5-3.5A5 5 0 0 0 12 16z" />
           </svg>
         </div>
 
         {/* 17. Legal Scales of Justice (Mid Left-Center) */}
-        <div className="absolute top-[46%] left-[11%] rotate-[-10deg] text-sky-400/18">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[46%] left-[11%] rotate-[-10deg] text-sky-400/22">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M12 3v18M6 7l6-2 6 2M6 7v4a3 3 0 0 0 6 0V7M18 7v4a3 3 0 0 0 6 0V7M4 21h16" />
           </svg>
         </div>
 
         {/* 18. Financial Underwriting Calculator (Mid Right-Center) */}
-        <div className="absolute top-[47%] right-[13%] rotate-[14deg] text-blue-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[47%] right-[13%] rotate-[14deg] text-blue-400/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <rect x="4" y="2" width="16" height="20" rx="2" />
             <line x1="8" y1="6" x2="16" y2="6" />
             <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
@@ -687,23 +687,23 @@ export default function CoreCapabilities() {
         </div>
 
         {/* 19. Architectural Caliper / Drafting Protractor (Lower Left) */}
-        <div className="absolute top-[68%] left-[12%] rotate-[12deg] text-sky-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[68%] left-[12%] rotate-[12deg] text-sky-400/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="12" cy="12" r="9" />
             <path d="M12 3v18M3 12h18M6 18l12-12" />
           </svg>
         </div>
 
         {/* 20. Historic Landmark LPC Classical Portico (Lower Right) */}
-        <div className="absolute top-[69%] right-[14%] rotate-[-14deg] text-sky-300/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[69%] right-[14%] rotate-[-14deg] text-sky-300/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M3 21h18M3 7h18M4 7l8-4 8 4M6 7v14M10 7v14M14 7v14M18 7v14" />
           </svg>
         </div>
 
         {/* 21. Spatial Parcel Search (Top Left Corner) */}
-        <div className="absolute top-[2%] left-[14%] rotate-[15deg] text-sky-400/18">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[2%] left-[14%] rotate-[15deg] text-sky-400/22">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="11" cy="11" r="7" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
             <path d="M8 11h6M11 8v6" />
@@ -711,23 +711,23 @@ export default function CoreCapabilities() {
         </div>
 
         {/* 22. Satellite / Aerial LIDAR Sensor (Top Right Corner) */}
-        <div className="absolute top-[3%] right-[14%] rotate-[-12deg] text-blue-400/18">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[3%] right-[14%] rotate-[-12deg] text-blue-400/22">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M13 2a9 9 0 0 1 9 9M13 6a5 5 0 0 1 5 5M4 11a7 7 0 0 0 9 9M3 21l3-3" />
           </svg>
         </div>
 
         {/* 23. Conveyance Key / Asset Access (Mid Far-Left) */}
-        <div className="absolute top-[30%] left-[2%] rotate-[-18deg] text-sky-300/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[30%] left-[2%] rotate-[-18deg] text-sky-300/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="7.5" cy="15.5" r="4.5" />
             <path d="M10.7 12.3L19 4M19 4h3v3M15 8l2 2" />
           </svg>
         </div>
 
         {/* 24. Development Yield Bar Chart (Mid Far-Right) */}
-        <div className="absolute top-[32%] right-[2%] rotate-[10deg] text-sky-400/22">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[32%] right-[2%] rotate-[10deg] text-sky-400/26">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <line x1="18" y1="20" x2="18" y2="10" />
             <line x1="12" y1="20" x2="12" y2="4" />
             <line x1="6" y1="20" x2="6" y2="14" />
@@ -736,8 +736,8 @@ export default function CoreCapabilities() {
         </div>
 
         {/* 25. Surveyor Ruler / Measuring Tape (Lower Far-Left) */}
-        <div className="absolute top-[62%] left-[1.5%] rotate-[16deg] text-blue-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[62%] left-[1.5%] rotate-[16deg] text-blue-400/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <rect x="2" y="7" width="20" height="10" rx="1" />
             <line x1="6" y1="7" x2="6" y2="11" />
             <line x1="10" y1="7" x2="10" y2="13" />
@@ -747,23 +747,23 @@ export default function CoreCapabilities() {
         </div>
 
         {/* 26. Manhattan Skyline Silhouette (Lower Far-Right) */}
-        <div className="absolute top-[63%] right-[2%] rotate-[-15deg] text-sky-400/20">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute top-[63%] right-[2%] rotate-[-15deg] text-sky-400/25">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M2 22h20M4 22V12l4-2v12M8 10l4-6v18M12 4l4 4v14M16 8l4 2v12" />
           </svg>
         </div>
 
         {/* 27. Municipal Stamp / Seal of NYC Approval (Bottom Mid-Left) */}
-        <div className="absolute bottom-[6%] left-[17%] rotate-[-8deg] text-sky-300/18">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute bottom-[6%] left-[17%] rotate-[-8deg] text-sky-300/22">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="12" cy="12" r="9" />
             <path d="m9 12 2 2 4-4" />
           </svg>
         </div>
 
         {/* 28. Hexagonal Spatial H3 Geohash (Bottom Mid-Right) */}
-        <div className="absolute bottom-[5%] right-[18%] rotate-[14deg] text-sky-400/22">
-          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="absolute bottom-[5%] right-[18%] rotate-[14deg] text-sky-400/26">
+          <svg className="h-10 w-10 sm:h-11 sm:w-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <polygon points="12 2 20 6.5 20 15.5 12 20 4 15.5 4 6.5 12 2" />
             <circle cx="12" cy="11" r="2.5" />
           </svg>
@@ -879,11 +879,11 @@ export default function CoreCapabilities() {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/65 to-black/25" />
 
                       {/* Bottom End: Only Heading & Subheading */}
-                      <div className="absolute right-0 bottom-0 left-0 p-4.5 sm:p-5">
-                        <h3 className="font-display text-base font-bold tracking-tight text-white drop-shadow sm:text-lg xl:text-xl">
+                      <div className="absolute right-0 bottom-0 left-0 p-5 sm:p-5.5">
+                        <h3 className="font-display text-lg font-bold tracking-tight text-sky-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-xl xl:text-[1.45rem] leading-[1.2]">
                           {card.title}
                         </h3>
-                        <p className="mt-1 line-clamp-2 text-[11px] sm:text-xs leading-relaxed text-zinc-200 drop-shadow">
+                        <p className="mt-1.5 line-clamp-3 text-xs sm:text-[13px] leading-relaxed text-zinc-200 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                           {card.subtitle}
                         </p>
                       </div>
@@ -956,11 +956,11 @@ export default function CoreCapabilities() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#060e22] via-[#060e22]/60 to-black/25" />
 
-                      <div className="absolute right-0 bottom-0 left-0 p-4.5">
-                        <h3 className="font-display text-base font-bold tracking-tight text-white sm:text-lg">
+                      <div className="absolute right-0 bottom-0 left-0 p-5">
+                        <h3 className="font-display text-lg font-bold tracking-tight text-sky-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-xl leading-[1.2]">
                           {card.title}
                         </h3>
-                        <p className="mt-1 text-[11px] leading-relaxed text-zinc-200 line-clamp-2">
+                        <p className="mt-1.5 text-xs leading-relaxed text-zinc-200 line-clamp-3 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] sm:text-[13px]">
                           {card.subtitle}
                         </p>
                       </div>
