@@ -10,7 +10,6 @@ export default function Footer() {
           {/* Column 1: Brand & Copyright */}
           <div className="flex flex-col lg:col-span-2">
             <Link to="/" className="flex items-center gap-3">
-              {/* Custom 'M' with Checkmark Logo */}
               <svg className="h-8 w-8 text-white" viewBox="0 0 32 32" fill="none">
                 <path
                   d="M4 28V8L12 18L20 8V28"
@@ -29,11 +28,11 @@ export default function Footer() {
               </svg>
               <span className="text-2xl font-bold tracking-tight text-white">Markit</span>
             </Link>
-            <p className="mt-6 max-w-xs text-lg font-medium text-zinc-400">
-              Messy listings in. Market clarity out.
+            <p className="mt-6 max-w-xs text-base font-medium text-zinc-400">
+              NYC Primary Land Use Tax Lot Output (MapPLUTO) Intelligence Platform.
             </p>
-            <div className="mt-auto pt-16 text-sm text-zinc-600">
-              © 2026 Markit. All rights reserved.
+            <div className="mt-auto pt-16 text-xs text-zinc-600">
+              &copy; 2026 Markit. Built with official NYC Department of City Planning data.
             </div>
           </div>
 
@@ -42,19 +41,28 @@ export default function Footer() {
             <h3 className="text-sm font-bold tracking-widest text-white uppercase">Product</h3>
             <ul className="mt-6 flex flex-col space-y-4">
               <li>
-                <Link to="#" className="text-base text-zinc-400 transition-colors hover:text-white">
-                  Features
+                <Link
+                  to="/search"
+                  className="text-base text-zinc-400 transition-colors hover:text-white"
+                >
+                  Tax Lot Explorer
                 </Link>
               </li>
               <li>
-                <Link to="#" className="text-base text-zinc-400 transition-colors hover:text-white">
-                  Data Sources
-                </Link>
+                <a
+                  href="#pipeline"
+                  className="text-base text-zinc-400 transition-colors hover:text-white"
+                >
+                  Ingestion Pipeline
+                </a>
               </li>
               <li>
-                <Link to="#" className="text-base text-zinc-400 transition-colors hover:text-white">
-                  Pricing
-                </Link>
+                <a
+                  href="#infrastructure"
+                  className="text-base text-zinc-400 transition-colors hover:text-white"
+                >
+                  Borough Architecture
+                </a>
               </li>
             </ul>
           </div>
@@ -64,37 +72,49 @@ export default function Footer() {
             <h3 className="text-sm font-bold tracking-widest text-white uppercase">Resources</h3>
             <ul className="mt-6 flex flex-col space-y-4">
               <li>
-                <Link to="#" className="text-base text-zinc-400 transition-colors hover:text-white">
-                  API Documentation
-                </Link>
+                <a
+                  href="https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-base text-zinc-400 transition-colors hover:text-white"
+                >
+                  MapPLUTO Specs
+                </a>
               </li>
               <li>
-                <Link to="#" className="text-base text-zinc-400 transition-colors hover:text-white">
-                  Support
-                </Link>
+                <a
+                  href="https://zola.planning.nyc.gov/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-base text-zinc-400 transition-colors hover:text-white"
+                >
+                  NYC ZoLa Portal
+                </a>
               </li>
               <li>
-                <Link to="#" className="text-base text-zinc-400 transition-colors hover:text-white">
-                  Contact
-                </Link>
+                <a
+                  href="https://opendata.cityofnewyork.us/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-base text-zinc-400 transition-colors hover:text-white"
+                >
+                  NYC Open Data
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Legal */}
+          {/* Column 4: Coverage */}
           <div className="flex flex-col">
-            <h3 className="text-sm font-bold tracking-widest text-white uppercase">Legal</h3>
-            <ul className="mt-6 flex flex-col space-y-4">
-              <li>
-                <Link to="#" className="text-base text-zinc-400 transition-colors hover:text-white">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="#" className="text-base text-zinc-400 transition-colors hover:text-white">
-                  Terms of Service
-                </Link>
-              </li>
+            <h3 className="text-sm font-bold tracking-widest text-white uppercase">
+              Borough Coverage
+            </h3>
+            <ul className="mt-6 flex flex-col space-y-2 text-sm text-zinc-400">
+              <li>Manhattan (MN)</li>
+              <li>Brooklyn (BK)</li>
+              <li>Queens (QN)</li>
+              <li>Bronx (BX)</li>
+              <li>Staten Island (SI)</li>
             </ul>
           </div>
         </div>

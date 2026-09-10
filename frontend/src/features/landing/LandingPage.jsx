@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import Hero from "./Hero.jsx";
-import HowItWorks from "./HowItWorks.jsx";
-import UseCases from "./UseCases.jsx";
-import Infrastructure from "./Infrastructure.jsx";
-import CallToAction from "./CallToAction.jsx";
+import PortalContrast from "./PortalContrast.jsx";
 import Faq from "./Faq.jsx";
 import Footer from "./Footer.jsx";
 import SignIn from "../auth/SignIn.jsx";
@@ -26,10 +23,7 @@ export default function LandingPage() {
     <>
       <main>
         <Hero onSignInClick={openSignIn} />
-        <HowItWorks />
-        <UseCases />
-        <Infrastructure />
-        <CallToAction onSignInClick={openSignIn} />
+        <PortalContrast />
         <Faq />
       </main>
       <Footer />
@@ -38,3 +32,4 @@ export default function LandingPage() {
     </>
   );
 }
+
