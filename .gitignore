@@ -39,9 +39,7 @@ htmlcov/
 # Node
 node_modules/
 
-# Large Datasets & JSON dumps
+# Large Datasets
 *.csv
 pluto_*.csv
-property_record.JSON
-backend/property_record.JSON
 
