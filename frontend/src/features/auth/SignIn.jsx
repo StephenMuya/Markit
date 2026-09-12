@@ -229,11 +229,11 @@ export default function SignIn({ onClose }) {
       if (mode === "signin") {
         await login(email, password, rememberMe);
         onClose?.();
-        navigate("/search");
+        navigate("/dashboard");
       } else if (mode === "signup") {
         await register(name, email, password);
         onClose?.();
-        navigate("/search");
+        navigate("/dashboard");
       } else if (mode === "reset") {
         if (resetStep === "request") {
           await forgotPassword(email);
