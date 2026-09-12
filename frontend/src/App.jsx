@@ -1,14 +1,25 @@
 import { lazy, Suspense } from "react";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
-import Layout from "./features/navigation/Layout.jsx";
 import GlobalErrorFallback from "./components/GlobalErrorFallback/GlobalErrorFallback.jsx";
 import LandingPage from "./features/landing/LandingPage.jsx";
 
 import ProtectedRoute from "./features/auth/ProtectedRoute.jsx";
 import { AuthProvider } from "./features/auth/AuthContext.jsx";
 
-// Lazy load the new feature pages to ensure code splitting
-const SearchDashboard = lazy(() => import("./features/search/SearchDashboard.jsx"));
+// Lazy load Dashboard feature pages
+const DashboardLayout = lazy(() => import("./features/dashboard/DashboardLayout.jsx"));
+const OverviewPulse = lazy(() => import("./features/dashboard/OverviewPulse.jsx"));
+const ParcelExplorer = lazy(() => import("./features/dashboard/ParcelExplorer.jsx"));
+const DealPipeline = lazy(() => import("./features/dashboard/DealPipeline.jsx"));
+const AssemblageStudio = lazy(() => import("./features/dashboard/AssemblageStudio.jsx"));
+
+const LoadingFallback = () => (
+  <div className="flex min-h-screen items-center justify-center bg-[#040816]">
+    <div className="animate-pulse font-mono text-sm font-semibold text-sky-400">
+      Loading Markit Workspace...
+    </div>
+  </div>
+);
 
 // Define the routing tree using the modern Data Router
 const router = createBrowserRouter([
@@ -18,34 +29,64 @@ const router = createBrowserRouter([
     errorElement: <GlobalErrorFallback />,
   },
   {
-    // The global layout for all other feature pages provides a persistent solid Navbar
-    element: <Layout />,
+    element: <ProtectedRoute />,
     errorElement: <GlobalErrorFallback />,
     children: [
       {
-        element: <ProtectedRoute />,
+        path: "/dashboard",
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <DashboardLayout />
+          </Suspense>
+        ),
         children: [
           {
-            path: "/search",
+            index: true,
             element: (
-              <Suspense
-                fallback={
-                  <div className="animate-pulse p-8 text-center text-gray-500">
-                    Loading Dashboard...
-                  </div>
-                }
-              >
-                <SearchDashboard />
+              <Suspense fallback={<LoadingFallback />}>
+                <OverviewPulse />
+              </Suspense>
+            ),
+          },
+          {
+            path: "explorer",
+            element: (
+              <Suspense fallback={<LoadingFallback />}>
+                <ParcelExplorer />
+              </Suspense>
+            ),
+          },
+          {
+            path: "pipeline",
+            element: (
+              <Suspense fallback={<LoadingFallback />}>
+                <DealPipeline />
+              </Suspense>
+            ),
+          },
+          {
+            path: "assemblage",
+            element: (
+              <Suspense fallback={<LoadingFallback />}>
+                <AssemblageStudio />
               </Suspense>
             ),
           },
         ],
       },
       {
-        path: "/signin",
-        element: <Navigate to="/" replace />,
+        path: "/search",
+        element: <Navigate to="/dashboard/explorer" replace />,
       },
     ],
+  },
+  {
+    path: "/signin",
+    element: <Navigate to="/" replace />,
+  },
+  {
+    path: "*",
+    element: <Navigate to="/" replace />,
   },
 ]);
 
