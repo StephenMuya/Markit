@@ -6,8 +6,8 @@ export default function ProtectedRoute() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#050a14]">
-        <div className="animate-pulse text-emerald-400">Loading secure environment...</div>
+      <div className="flex min-h-screen items-center justify-center bg-[#060e22]">
+        <div className="animate-pulse font-mono text-sm font-semibold text-sky-400">Loading secure environment...</div>
       </div>
     );
   }

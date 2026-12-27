@@ -92,7 +92,7 @@ function NodePattern() {
     >
       <defs>
         <pattern id="ndp-dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="1.5" fill="rgba(255,255,255,0.25)" />
+          <circle cx="1" cy="1" r="1.5" fill="rgba(56,189,248,0.3)" />
         </pattern>
         {/* Radial fade — pattern fades toward the right edge */}
         <radialGradient id="ndp-fade" cx="25%" cy="50%" r="65%" gradientUnits="objectBoundingBox">
@@ -108,7 +108,7 @@ function NodePattern() {
       <rect x="0" y="0" width="500" height="800" fill="url(#ndp-dots)" mask="url(#ndp-mask)" />
 
       {/* Connection lines */}
-      <g stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" fill="none" mask="url(#ndp-mask)">
+      <g stroke="rgba(56,189,248,0.35)" strokeWidth="1.5" fill="none" mask="url(#ndp-mask)">
         {edges.map(([a, b], i) => (
           <line key={i} x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y} />
         ))}
@@ -121,7 +121,7 @@ function NodePattern() {
           cy={240}
           r={12}
           fill="none"
-          stroke="rgba(255,255,255,0.4)"
+          stroke="rgba(56,189,248,0.5)"
           strokeWidth="2"
         />
         <circle
@@ -129,7 +129,7 @@ function NodePattern() {
           cy={400}
           r={16}
           fill="none"
-          stroke="rgba(255,255,255,0.4)"
+          stroke="rgba(56,189,248,0.5)"
           strokeWidth="2"
         />
       </g>
@@ -137,7 +137,7 @@ function NodePattern() {
       {/* Node fills */}
       <g mask="url(#ndp-mask)">
         {nodes.map((n, i) => (
-          <circle key={i} cx={n.x} cy={n.y} r={n.r * 1.5} fill="rgba(255,255,255,0.5)" />
+          <circle key={i} cx={n.x} cy={n.y} r={n.r * 1.5} fill="rgba(56,189,248,0.65)" />
         ))}
       </g>
 
@@ -145,7 +145,7 @@ function NodePattern() {
       <path
         d="M -25 680 C 100 520, 250 576, 375 464 S 475 320, 525 280"
         fill="none"
-        stroke="rgba(255,255,255,0.25)"
+        stroke="rgba(14,165,233,0.35)"
         strokeWidth="3"
         mask="url(#ndp-mask)"
       />
@@ -153,7 +153,7 @@ function NodePattern() {
   );
 }
 
-/* Right-panel: two graceful diagonal arcs — very subtle, keeps form clean. */
+/* Right-panel: two graceful diagonal arcs — subtle sky accents. */
 function FormPanelArc() {
   return (
     <svg
@@ -166,13 +166,13 @@ function FormPanelArc() {
       <path
         d="M -50 880 C 150 640, 300 240, 550 -80"
         fill="none"
-        stroke="rgba(255,255,255,0.15)"
+        stroke="rgba(56,189,248,0.2)"
         strokeWidth="3"
       />
       <path
         d="M -50 1040 C 125 760, 325 360, 575 80"
         fill="none"
-        stroke="rgba(255,255,255,0.08)"
+        stroke="rgba(56,189,248,0.1)"
         strokeWidth="2"
       />
     </svg>
@@ -229,11 +229,11 @@ export default function SignIn({ onClose }) {
       if (mode === "signin") {
         await login(email, password, rememberMe);
         onClose?.();
-        navigate("/search");
+        navigate("/dashboard");
       } else if (mode === "signup") {
         await register(name, email, password);
         onClose?.();
-        navigate("/search");
+        navigate("/dashboard");
       } else if (mode === "reset") {
         if (resetStep === "request") {
           await forgotPassword(email);
@@ -269,7 +269,7 @@ export default function SignIn({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-10 text-white">
-      {/* ── Backdrop — matches hero's black/65 overlay feel ── */}
+      {/* ── Backdrop ── */}
       <button
         type="button"
         className="absolute inset-0 bg-black/80 backdrop-blur-sm"
@@ -277,13 +277,13 @@ export default function SignIn({ onClose }) {
         onClick={onClose}
       />
 
-      {/* ── Card — zinc-950 to stay in the hero's palette ── */}
-      <div className="relative z-10 min-h-[50rem] w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-950 shadow-2xl shadow-black/60">
+      {/* ── Card — Markit Institutional Navy ── */}
+      <div className="relative z-10 min-h-[50rem] w-full max-w-6xl overflow-hidden rounded-[2rem] border border-sky-400/30 bg-[#07132e]/95 shadow-2xl shadow-sky-950/80 backdrop-blur-xl">
         <div className="relative min-h-[50rem]">
-          {/* Subtle white radial glows — no green ── */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.04),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.02),transparent_28%)]" />
+          {/* Subtle sky radial glows ── */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(56,189,248,0.08),transparent_30%)]" />
           {/* Centre divider blur */}
-          <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-28 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgba(9,9,11,0.7),transparent)] blur-2xl" />
+          <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-28 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgba(4,8,22,0.8),transparent)] blur-2xl" />
 
           {/* ── Left / info panel ── */}
           <section
@@ -291,23 +291,23 @@ export default function SignIn({ onClose }) {
               panelIsFlipped ? "lg:translate-x-full" : "lg:translate-x-0"
             }`}
             style={{
-              background: "linear-gradient(160deg,#18181b 0%,#111111 55%,#09090b 100%)",
+              background: "linear-gradient(160deg,#0b214d 0%,#07132e 55%,#040816 100%)",
             }}
           >
             {/* Dot-grid + node/connection pattern */}
             <NodePattern />
             {/* Faint top-left glow layered on top of pattern */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.05),transparent_45%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.12),transparent_45%)]" />
             <div className="relative z-10 flex h-full min-h-[32rem] flex-col justify-between gap-14 py-8 lg:py-10">
               <div className="max-w-xl">
-                {/* Eyebrow — gray-400 instead of emerald ── */}
-                <p className="text-sm font-semibold tracking-[0.35em] text-gray-400 uppercase">
+                {/* Eyebrow */}
+                <p className="text-sm font-semibold tracking-[0.35em] text-sky-400 uppercase">
                   Markit access
                 </p>
-                <h1 className="mt-5 max-w-lg text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
+                <h1 className="mt-5 max-w-lg text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
                   {leftPanelTitle}
                 </h1>
-                <p className="mt-5 max-w-xl text-base leading-7 text-white/60 sm:text-lg">
+                <p className="mt-5 max-w-xl text-base leading-7 text-zinc-300 sm:text-lg">
                   {leftPanelCopy}
                 </p>
               </div>
@@ -316,28 +316,28 @@ export default function SignIn({ onClose }) {
 
           {/* ── Right / form panel ── */}
           <section
-            className={`absolute inset-y-0 left-0 w-full bg-zinc-950 px-6 py-16 transition-transform duration-700 ease-in-out will-change-transform sm:px-8 sm:py-18 lg:w-1/2 lg:px-10 lg:py-20 ${
+            className={`absolute inset-y-0 left-0 w-full bg-gradient-to-b from-[#0a183b] via-[#07132e] to-[#040a1c] px-6 py-16 transition-transform duration-700 ease-in-out will-change-transform sm:px-8 sm:py-18 lg:w-1/2 lg:px-10 lg:py-20 ${
               panelIsFlipped ? "lg:translate-x-0" : "lg:translate-x-full"
             }`}
           >
-            {/* Graceful arc curves — very faint, keep form area clean */}
+            {/* Graceful arc curves — subtle sky, keep form area clean */}
             <FormPanelArc />
 
             <div className="relative z-10 flex h-full flex-col">
               <div className="mb-10 flex items-start justify-between gap-4 lg:mb-12">
                 <div>
-                  {/* Eyebrow — gray-400 to match hero's gray-400 subtitle ── */}
-                  <p className="text-sm font-semibold tracking-[0.3em] text-gray-400 uppercase">
+                  {/* Eyebrow */}
+                  <p className="text-sm font-semibold tracking-[0.3em] text-sky-400 uppercase">
                     {isResetMode
                       ? "Password recovery"
                       : isSignInMode
                         ? "Welcome back"
                         : "Join Markit"}
                   </p>
-                  <h2 className="mt-3 text-3xl font-black tracking-tight">
+                  <h2 className="mt-3 text-3xl font-black tracking-tight text-white">
                     {isResetMode ? "Reset Password" : isSignInMode ? "Sign In" : "Create Account"}
                   </h2>
-                  <p className="mt-3 max-w-md text-sm leading-6 text-white/55">
+                  <p className="mt-3 max-w-md text-sm leading-6 text-zinc-300">
                     {isResetMode
                       ? "Enter your account email and choose a new password to restore access."
                       : isSignInMode
@@ -348,7 +348,7 @@ export default function SignIn({ onClose }) {
 
                 <button
                   type="button"
-                  className="rounded-full border border-white/10 px-3 py-2 text-sm font-semibold text-white/60 transition hover:border-white/25 hover:text-white"
+                  className="rounded-full border border-sky-400/30 bg-[#061230] px-3 py-2 text-sm font-semibold text-zinc-300 transition hover:border-sky-400 hover:bg-sky-400/20 hover:text-white"
                   onClick={onClose}
                   aria-label="Close sign in dialog"
                 >
@@ -358,20 +358,20 @@ export default function SignIn({ onClose }) {
 
               <form className="space-y-4" onSubmit={handleSubmit}>
                 {error && (
-                  <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                  <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
                     {error}
                   </div>
                 )}
 
                 {successMsg && (
-                  <div className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-gray-300">
+                  <div className="rounded-xl border border-sky-400/30 bg-sky-500/10 px-4 py-3 text-sm text-sky-200">
                     {successMsg}
                   </div>
                 )}
 
                 {!isSignInMode && !isResetMode && (
                   <div className="space-y-2">
-                    <label htmlFor="name" className="text-sm font-medium text-white/70">
+                    <label htmlFor="name" className="text-sm font-medium text-zinc-300">
                       Full name
                     </label>
                     <input
@@ -383,13 +383,13 @@ export default function SignIn({ onClose }) {
                       onChange={(e) => setName(e.target.value)}
                       autoComplete="name"
                       placeholder="Your full name"
-                      className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
+                      className="w-full rounded-2xl border border-sky-400/25 bg-[#050e24] px-4 py-3 text-sm text-white transition outline-none placeholder:text-zinc-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 focus:bg-[#071536]"
                     />
                   </div>
                 )}
 
                 <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium text-white/70">
+                  <label htmlFor="email" className="text-sm font-medium text-zinc-300">
                     Email address
                   </label>
                   <input
@@ -401,13 +401,13 @@ export default function SignIn({ onClose }) {
                     onChange={(e) => setEmail(e.target.value)}
                     autoComplete="email"
                     placeholder="you@example.com"
-                    className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
+                    className="w-full rounded-2xl border border-sky-400/25 bg-[#050e24] px-4 py-3 text-sm text-white transition outline-none placeholder:text-zinc-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 focus:bg-[#071536]"
                   />
                 </div>
 
                 {isResetMode && resetStep === "submit" && (
                   <div className="space-y-2">
-                    <label htmlFor="reset-code" className="text-sm font-medium text-white/70">
+                    <label htmlFor="reset-code" className="text-sm font-medium text-zinc-300">
                       Reset code
                     </label>
                     <input
@@ -419,14 +419,14 @@ export default function SignIn({ onClose }) {
                       onChange={(e) => setResetCode(e.target.value)}
                       inputMode="numeric"
                       placeholder="Enter the 6-digit code"
-                      className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
+                      className="w-full rounded-2xl border border-sky-400/25 bg-[#050e24] px-4 py-3 text-sm text-white transition outline-none placeholder:text-zinc-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 focus:bg-[#071536]"
                     />
                   </div>
                 )}
 
                 {(!isResetMode || resetStep === "submit") && (
                   <div className="space-y-2">
-                    <label htmlFor="password" className="text-sm font-medium text-white/70">
+                    <label htmlFor="password" className="text-sm font-medium text-zinc-300">
                       {isResetMode ? "New password" : "Password"}
                     </label>
                     <input
@@ -438,14 +438,14 @@ export default function SignIn({ onClose }) {
                       onChange={(e) => setPassword(e.target.value)}
                       autoComplete={isResetMode ? "new-password" : "current-password"}
                       placeholder={isResetMode ? "Enter a new password" : "Enter your password"}
-                      className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
+                      className="w-full rounded-2xl border border-sky-400/25 bg-[#050e24] px-4 py-3 text-sm text-white transition outline-none placeholder:text-zinc-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 focus:bg-[#071536]"
                     />
                   </div>
                 )}
 
                 {isResetMode && resetStep === "submit" && (
                   <div className="space-y-2">
-                    <label htmlFor="confirm-password" className="text-sm font-medium text-white/70">
+                    <label htmlFor="confirm-password" className="text-sm font-medium text-zinc-300">
                       Confirm new password
                     </label>
                     <input
@@ -457,23 +457,23 @@ export default function SignIn({ onClose }) {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       autoComplete="new-password"
                       placeholder="Re-enter your new password"
-                      className="w-full rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-white transition outline-none placeholder:text-white/25 focus:border-white/30 focus:bg-white/8"
+                      className="w-full rounded-2xl border border-sky-400/25 bg-[#050e24] px-4 py-3 text-sm text-white transition outline-none placeholder:text-zinc-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 focus:bg-[#071536]"
                     />
                   </div>
                 )}
 
                 <div className="flex items-center justify-between gap-4 pt-1 text-sm">
                   {isResetMode ? (
-                    <span className="text-white/40">
+                    <span className="text-zinc-400">
                       Use a strong password you do not reuse elsewhere.
                     </span>
                   ) : (
-                    <label className="flex items-center gap-2 text-white/60">
+                    <label className="flex items-center gap-2 text-zinc-300">
                       <input
                         type="checkbox"
                         checked={rememberMe}
                         onChange={(e) => setRememberMe(e.target.checked)}
-                        className="h-4 w-4 rounded border-white/20 bg-white/10 accent-white"
+                        className="h-4 w-4 rounded border-sky-400/30 bg-[#050e24] accent-sky-400"
                       />
                       Remember me
                     </label>
@@ -482,7 +482,7 @@ export default function SignIn({ onClose }) {
                   {isSignInMode ? (
                     <button
                       type="button"
-                      className="font-semibold text-gray-300 transition hover:text-white"
+                      className="font-semibold text-sky-400 transition hover:text-sky-300"
                       onClick={() => changeMode("reset")}
                     >
                       Forgot password?
@@ -490,20 +490,20 @@ export default function SignIn({ onClose }) {
                   ) : isResetMode ? (
                     <button
                       type="button"
-                      className="font-semibold text-gray-300 transition hover:text-white"
+                      className="font-semibold text-sky-400 transition hover:text-sky-300"
                       onClick={() => changeMode("signin")}
                     >
                       Back to sign in
                     </button>
                   ) : (
-                    <span className="text-white/35">Secure registration</span>
+                    <span className="text-zinc-400">Secure registration</span>
                   )}
                 </div>
 
-                {/* Primary CTA — matches hero's white button exactly ── */}
+                {/* Primary CTA — institutional vibrant gradient ── */}
                 <button
                   disabled={isSubmitting}
-                  className="mt-2 w-full rounded-full bg-white py-3.5 font-bold text-black shadow-lg shadow-black/20 transition hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-2 w-full rounded-full bg-gradient-to-r from-sky-400 to-blue-500 py-3.5 font-extrabold text-zinc-950 shadow-lg shadow-sky-500/25 transition hover:from-sky-300 hover:to-blue-400 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSubmitting
                     ? "Please wait..."
@@ -519,23 +519,23 @@ export default function SignIn({ onClose }) {
 
               {!isResetMode ? (
                 <>
-                  <div className="my-6 flex items-center gap-4 text-xs tracking-[0.32em] text-white/25 uppercase">
-                    <span className="h-px flex-1 bg-white/10" />
+                  <div className="my-6 flex items-center gap-4 text-xs tracking-[0.32em] text-zinc-400 uppercase">
+                    <span className="h-px flex-1 bg-sky-400/20" />
                     <span>Or continue with</span>
-                    <span className="h-px flex-1 bg-white/10" />
+                    <span className="h-px flex-1 bg-sky-400/20" />
                   </div>
 
-                  {/* Social buttons — glassmorphism matching hero's secondary button ── */}
+                  {/* Social buttons ── */}
                   <div className="grid gap-3 sm:grid-cols-3">
-                    <button className="flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">
+                    <button className="flex items-center justify-center gap-2 rounded-2xl border border-sky-400/20 bg-[#061230] px-4 py-3 text-sm font-semibold text-zinc-200 shadow-sm transition hover:border-sky-400/40 hover:bg-[#091b3e] hover:text-white">
                       <GoogleIcon />
                       Google
                     </button>
-                    <button className="flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">
+                    <button className="flex items-center justify-center gap-2 rounded-2xl border border-sky-400/20 bg-[#061230] px-4 py-3 text-sm font-semibold text-zinc-200 shadow-sm transition hover:border-sky-400/40 hover:bg-[#091b3e] hover:text-white">
                       <AppleIcon />
                       Apple
                     </button>
-                    <button className="flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">
+                    <button className="flex items-center justify-center gap-2 rounded-2xl border border-sky-400/20 bg-[#061230] px-4 py-3 text-sm font-semibold text-zinc-200 shadow-sm transition hover:border-sky-400/40 hover:bg-[#091b3e] hover:text-white">
                       <LinkedInIcon />
                       LinkedIn
                     </button>
@@ -543,13 +543,13 @@ export default function SignIn({ onClose }) {
                 </>
               ) : null}
 
-              <div className="mt-6 text-center text-sm text-white/55">
+              <div className="mt-6 text-center text-sm text-zinc-400">
                 {isResetMode ? (
                   <>
                     Remember your password?{" "}
                     <button
                       type="button"
-                      className="font-semibold text-white transition hover:text-gray-300"
+                      className="font-bold text-sky-400 transition hover:text-sky-300"
                       onClick={() => changeMode("signin")}
                     >
                       Sign in
@@ -560,7 +560,7 @@ export default function SignIn({ onClose }) {
                     Don&apos;t have an account?{" "}
                     <button
                       type="button"
-                      className="font-semibold text-white transition hover:text-gray-300"
+                      className="font-bold text-sky-400 transition hover:text-sky-300"
                       onClick={() => changeMode("signup")}
                     >
                       Create one
@@ -571,7 +571,7 @@ export default function SignIn({ onClose }) {
                     Already have an account?{" "}
                     <button
                       type="button"
-                      className="font-semibold text-white transition hover:text-gray-300"
+                      className="font-bold text-sky-400 transition hover:text-sky-300"
                       onClick={() => changeMode("signin")}
                     >
                       Sign in
