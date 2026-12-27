@@ -4,6 +4,7 @@ import PortalContrast from "./PortalContrast.jsx";
 import CoreCapabilities from "./CoreCapabilities.jsx";
 import PropertyDossier from "./PropertyDossier.jsx";
 import WorkflowSolutions from "./WorkflowSolutions.jsx";
+import MunicipalCoverage from "./MunicipalCoverage.jsx";
 import Faq from "./Faq.jsx";
 import Footer from "./Footer.jsx";
 import SignIn from "../auth/SignIn.jsx";
@@ -30,6 +31,7 @@ export default function LandingPage() {
         <CoreCapabilities />
         <PropertyDossier />
         <WorkflowSolutions />
+        <MunicipalCoverage />
         <Faq />
       </main>
       <Footer />
