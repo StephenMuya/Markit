@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Hero from "./Hero.jsx";
 import PortalContrast from "./PortalContrast.jsx";
 import CoreCapabilities from "./CoreCapabilities.jsx";
+import PropertyDossier from "./PropertyDossier.jsx";
 import Faq from "./Faq.jsx";
 import Footer from "./Footer.jsx";
 import SignIn from "../auth/SignIn.jsx";
@@ -26,6 +27,7 @@ export default function LandingPage() {
         <Hero onSignInClick={openSignIn} />
         <PortalContrast />
         <CoreCapabilities />
+        <PropertyDossier />
         <Faq />
       </main>
       <Footer />
