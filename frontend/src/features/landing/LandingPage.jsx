@@ -3,6 +3,7 @@ import Hero from "./Hero.jsx";
 import PortalContrast from "./PortalContrast.jsx";
 import CoreCapabilities from "./CoreCapabilities.jsx";
 import PropertyDossier from "./PropertyDossier.jsx";
+import WorkflowSolutions from "./WorkflowSolutions.jsx";
 import Faq from "./Faq.jsx";
 import Footer from "./Footer.jsx";
 import SignIn from "../auth/SignIn.jsx";
@@ -28,6 +29,7 @@ export default function LandingPage() {
         <PortalContrast />
         <CoreCapabilities />
         <PropertyDossier />
+        <WorkflowSolutions />
         <Faq />
       </main>
       <Footer />
